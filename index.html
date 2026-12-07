@@ -6,6 +6,15 @@
 <title>Kagami Ren — Konohagakure Shinobi Arşivi</title>
 <meta name="description" content="Kagami Ren · Konohagakure Shinobi Arşivi — Raiton kullanıcısı genin için özgeçmiş, galeri ve karakter gelişim kayıtları.">
 <meta name="theme-color" content="#050813">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23050813'/%3E%3Cpath fill='%2343c6ff' d='M12 2.4c5 3.4 7.3 8.2 5 13.2-1.2 2.6-3.3 3.9-5 4.6-1.7-.7-3.8-2-5-4.6C4.700 10.600 7 5.800 12 2.400z'/%3E%3Cpath d='M12.600 5.500 10 11.300l3.300 1.200-2.900 5.800' fill='none' stroke='%23050813' stroke-width='1.700' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kagami Ren — Konohagakure Shinobi Arşivi">
+<meta property="og:description" content="Köklü bir klanın mirası olmadan, yalnızca disiplin ve çabayla Konohagakure sokaklarından akademiye uzanan genç bir kılıç ve yıldırım shinobisi.">
+<meta property="og:image" content="https://eowinkick-afk.github.io/kagami-ren/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@500;600&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
@@ -45,6 +54,7 @@ a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--bolt-hi); outline-offset: 3px; }
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 .ico { width: 1em; height: 1em; fill: currentColor; flex: none; }
@@ -67,8 +77,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   53% { opacity: .7; } 55% { opacity: 1; }
 }
 @keyframes dash { to { stroke-dashoffset: -120; } }
-@keyframes drift { to { transform: rotate(360deg); } }
-@keyframes rain { to { background-position: -120px 240px; } }
 .bolt-svg path { stroke-dasharray: 26 14; animation: dash 2.4s linear infinite; filter: drop-shadow(0 0 6px var(--bolt)); }
 
 /* ---- Üst bant (hitai-ate) ---- */
@@ -82,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .plate::before, .plate::after { content: ''; position: absolute; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #1b2338; transform: translateY(-50%); }
 .plate::before { left: 5px; } .plate::after { right: 5px; }
-.plate svg { width: 22px; height: 22px; color: #0b1226; filter: none; }
+.plate svg { width: 28px; height: 28px; color: #0b1226; filter: none; }
 .brand b { display: block; font-family: var(--f-display); font-size: 20px; letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
 .brand small { display: block; margin-top: 3px; font: 500 10.5px var(--f-mono); letter-spacing: .12em; color: var(--bolt); }
 .nav { display: flex; gap: 6px; }
@@ -102,9 +110,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---- Hero ---- */
 .hero { position: relative; min-height: calc(100vh - 66px); display: grid; align-items: center; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
 .hero-sky { position: absolute; inset: 0; z-index: -3; background: radial-gradient(900px 500px at 70% 20%, rgba(67, 198, 255, .2), transparent 65%), linear-gradient(180deg, #060a1a 0%, #0a1330 55%, #0b1633 100%); }
-.hero-rain { position: absolute; inset: 0; z-index: -2; opacity: .35; background-image: repeating-linear-gradient(105deg, transparent 0 18px, rgba(160, 215, 255, .13) 18px 19px, transparent 19px 46px); background-size: 120px 240px; animation: rain .9s linear infinite; mask-image: linear-gradient(180deg, #000, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); }
 #bolts { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.hero-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 30%), rgba(67, 198, 255, .16), transparent 70%); }
 .hero-mtn { position: absolute; left: 0; right: 0; bottom: -1px; z-index: -1; width: 100%; height: 34%; min-height: 160px; pointer-events: none; }
 .kanji-mark { position: absolute; z-index: -1; right: 1%; top: -4%; font: 900 clamp(240px, 34vw, 520px)/1 var(--f-jp); color: transparent; -webkit-text-stroke: 1px rgba(67, 198, 255, .22); user-select: none; pointer-events: none; text-shadow: 0 0 60px rgba(67, 198, 255, .12); }
 .hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 150px; }
@@ -122,12 +128,11 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 .tagline { max-width: 52ch; color: #c8d5ef; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.75; border-left: 3px solid var(--ember); padding-left: 18px; margin: 0 0 32px; }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; }
 .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; font: 600 14px var(--f-body); letter-spacing: .06em; text-transform: uppercase; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition: transform .2s, filter .2s; }
-.btn:hover { transform: translateY(-2px); }
+.btn:hover { filter: brightness(1.1); }
 .btn.pri { color: #1b0c00; background: linear-gradient(135deg, #ffb04a, var(--ember-2)); filter: drop-shadow(0 0 14px rgba(255, 130, 30, .45)); }
 .btn.sec { color: var(--bolt-hi); background: rgba(67, 198, 255, .1); box-shadow: inset 0 0 0 1.5px var(--bolt); }
 .btn.sec:hover { background: rgba(67, 198, 255, .22); }
-.frame { position: relative; padding: 10px; background: linear-gradient(145deg, #14224f, #070b1b); border-radius: 8px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 60px -10px rgba(67, 198, 255, .35); transform: rotate(1.2deg); transition: transform .4s; }
-.frame:hover { transform: rotate(0) scale(1.01); }
+.frame { position: relative; padding: 10px; background: linear-gradient(145deg, #14224f, #070b1b); border-radius: 8px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 60px -10px rgba(67, 198, 255, .35); }
 .frame .pic { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 16/9; }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
 .frame .pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(5, 8, 19, .8)), linear-gradient(110deg, rgba(67, 198, 255, .14), transparent 40%); }
@@ -136,28 +141,20 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 .frame .bolt-svg { position: absolute; z-index: 4; pointer-events: none; color: var(--bolt-hi); }
 .frame .b1 { top: -34px; right: -26px; width: 120px; height: 120px; }
 .frame .b2 { bottom: 40px; left: -34px; width: 86px; height: 86px; color: var(--bolt); opacity: .85; }
-.shuri { position: absolute; z-index: -1; color: rgba(67, 198, 255, .1); animation: drift 24s linear infinite; pointer-events: none; }
-.scroll-hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; font: 500 10px var(--f-mono); letter-spacing: .3em; color: var(--muted); }
-.scroll-hint i { width: 1px; height: 34px; background: linear-gradient(var(--bolt), transparent); animation: scrollline 1.8s ease-in-out infinite; }
-@keyframes scrollline { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 @media (max-width: 960px) {
   .hero { min-height: 0; } .hero-inner { grid-template-columns: 1fr; gap: 44px; padding-bottom: 120px; }
-  .frame { transform: none; } .scroll-hint { display: none; }
-}
+  }
 
 /* ---- Bölüm başlıkları ---- */
 .section { position: relative; padding: 96px 0; }
 .section + .section { border-top: 1px solid var(--line); }
 .s-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
 .s-kicker { display: flex; align-items: center; gap: 12px; font: 500 12px var(--f-mono); letter-spacing: .22em; color: var(--ember); }
-.s-kicker .ico { color: var(--bolt); font-size: 16px; animation: drift 10s linear infinite; }
+.s-kicker .ico { color: var(--bolt); font-size: 16px; }
 .s-title { margin: 8px 0 12px; font: 700 clamp(34px, 5.2vw, 60px)/1.02 var(--f-display); text-transform: uppercase; letter-spacing: .015em; position: relative; }
 .s-title::after { content: ''; display: block; width: 120px; height: 3px; margin-top: 16px; background: linear-gradient(90deg, var(--bolt), transparent); box-shadow: 0 0 14px var(--bolt); }
 .s-desc { margin: 0; max-width: 64ch; color: var(--muted); font-size: 15.5px; }
 .tag-rai { font: 600 12px var(--f-mono); color: var(--bolt-hi); padding: 9px 16px; background: rgba(67, 198, 255, .1); box-shadow: inset 0 0 0 1px var(--line-2); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); white-space: nowrap; }
-.reveal { opacity: 1; transform: none; }
-.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
-.js .reveal.in { opacity: 1; transform: none; }
 
 /* ---- Galeri ---- */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -165,17 +162,16 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 .filter:hover { color: #fff; border-color: var(--bolt); }
 .filter[aria-pressed='true'] { color: #021018; font-weight: 700; background: linear-gradient(135deg, var(--bolt-hi), var(--bolt)); border-color: transparent; box-shadow: 0 0 18px rgba(67, 198, 255, .5); }
 .g-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
-.g-card { grid-column: span 4; position: relative; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--panel), var(--ink-2)); border-radius: 6px; overflow: hidden; cursor: pointer; transition: transform .3s, box-shadow .3s; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .7); }
+.g-card { grid-column: span 4; position: relative; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--panel), var(--ink-2)); border-radius: 6px; overflow: hidden; cursor: pointer; transition: box-shadow .3s; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .7); }
 .g-card.w6 { grid-column: span 6; }
-.g-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -14px rgba(0, 0, 0, .9), 0 0 36px -6px rgba(67, 198, 255, .5); }
+.g-card:hover { box-shadow: 0 24px 50px -14px rgba(0, 0, 0, .9), 0 0 36px -6px rgba(67, 198, 255, .5); }
 .g-card[hidden] { display: none; }
 .g-pic { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000; }
-.g-pic img, .g-pic video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-.g-card:hover .g-pic img { transform: scale(1.07); }
+.g-pic img, .g-pic video { width: 100%; height: 100%; object-fit: cover; }
 .g-pic::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 60%, rgba(5, 8, 19, .75)); }
 .g-card[data-cat='raiton'] .g-pic::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(circle at 50% 60%, rgba(67, 198, 255, .28), transparent 60%); animation: flicker 3s infinite; }
-.g-zoom { position: absolute; right: 12px; top: 12px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(5, 8, 19, .7); color: var(--bolt-hi); box-shadow: inset 0 0 0 1px var(--line-2); opacity: 0; transform: scale(.8); transition: .25s; font-size: 18px; }
-.g-card:hover .g-zoom { opacity: 1; transform: none; }
+.g-zoom { position: absolute; right: 12px; top: 12px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(5, 8, 19, .7); color: var(--bolt-hi); box-shadow: inset 0 0 0 1px var(--line-2); opacity: 0; transition: opacity .2s; font-size: 18px; }
+.g-card:hover .g-zoom { opacity: 1; }
 .g-body { padding: 18px 20px 22px; display: grid; gap: 8px; }
 .g-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .g-body h3 { margin: 0; font: 600 19px/1.2 var(--f-display); letter-spacing: .03em; text-transform: uppercase; }
@@ -209,7 +205,7 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 #gelisim { overflow: hidden; background: linear-gradient(180deg, transparent, rgba(12, 20, 48, .55) 30%, transparent); }
 #gelisim .bolt-svg.deco { position: absolute; top: 20px; right: 4%; width: 320px; height: 320px; color: var(--bolt); opacity: .25; pointer-events: none; }
 .dev-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
-.dev-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px; min-width: 0; flex: 1; scroll-behavior: smooth; mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.dev-chips { position: relative; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px; min-width: 0; flex: 1; scroll-behavior: smooth; mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 .dev-chips::-webkit-scrollbar { display: none; }
 .dchip { flex: none; min-width: 42px; height: 34px; padding: 0 10px; font: 600 12px var(--f-mono); color: var(--muted); background: rgba(12, 20, 48, .85); border: 1px solid var(--line); clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); transition: all .2s; }
 .dchip:hover { color: #fff; border-color: var(--bolt); }
@@ -217,15 +213,15 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 .dev-arrows { display: flex; align-items: center; gap: 12px; }
 .dev-arrows .cnt { font: 600 14px var(--f-mono); color: var(--bolt-hi); min-width: 74px; text-align: center; letter-spacing: .08em; }
 .arrow { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(12, 20, 48, .9); color: var(--bolt-hi); border: 1px solid var(--line-2); transition: all .2s; font-size: 22px; }
-.arrow:hover:not(:disabled) { background: var(--bolt); color: #021018; box-shadow: 0 0 22px var(--bolt); transform: scale(1.06); }
+.arrow:hover:not(:disabled) { background: var(--bolt); color: #021018; box-shadow: 0 0 22px var(--bolt); }
 .arrow:disabled { opacity: .3; cursor: default; }
 .dev-slider { --sw: min(1020px, 88vw); position: relative; }
 .dev-track { display: flex; gap: 28px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 18px calc((100% - var(--sw)) / 2) 34px; scroll-padding: 0 calc((100% - var(--sw)) / 2); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--bolt) rgba(255, 255, 255, .06); cursor: grab; -webkit-overflow-scrolling: touch; }
 .dev-track.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .dev-track::-webkit-scrollbar { height: 8px; } .dev-track::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05); border-radius: 8px; }
 .dev-track::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--ember), var(--bolt)); border-radius: 8px; }
-.slide { flex: 0 0 var(--sw); scroll-snap-align: center; height: clamp(520px, 76vh, 760px); display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(165deg, var(--panel-2), var(--ink-2) 70%); border-radius: 8px; opacity: .45; transform: scale(.955); transition: opacity .4s, transform .4s, box-shadow .4s; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9); }
-.slide.on { opacity: 1; transform: none; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .95), 0 0 50px -12px rgba(67, 198, 255, .45); }
+.slide { flex: 0 0 var(--sw); scroll-snap-align: center; height: clamp(520px, 76vh, 760px); display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(165deg, var(--panel-2), var(--ink-2) 70%); border-radius: 8px; opacity: .5; transition: opacity .3s, box-shadow .3s; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9); }
+.slide.on { opacity: 1; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .95), 0 0 50px -12px rgba(67, 198, 255, .45); }
 .slide-num { position: absolute; right: 24px; bottom: 8px; z-index: 0; font: 700 190px/1 var(--f-display); color: rgba(67, 198, 255, .06); pointer-events: none; }
 .slide-head { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 26px 32px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(67, 198, 255, .07), transparent); }
 .slide-head .kicker { font: 600 11.5px var(--f-mono); letter-spacing: .16em; color: var(--ember); text-transform: uppercase; }
@@ -243,15 +239,14 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 .prose p.sub.secondary { color: var(--ember); }
 .figs { display: grid; gap: 16px; }
 .figs:not(.manga) { position: sticky; top: 0; }
-.fig { position: relative; margin: 0; cursor: zoom-in; border-radius: 6px; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px var(--line-2), 0 10px 30px -10px rgba(0, 0, 0, .8); transition: transform .3s, box-shadow .3s; }
-.fig:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--bolt), 0 0 30px -4px rgba(67, 198, 255, .55); }
+.fig { position: relative; margin: 0; cursor: zoom-in; border-radius: 6px; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px var(--line-2), 0 10px 30px -10px rgba(0, 0, 0, .8); transition: box-shadow .3s; }
+.fig:hover { box-shadow: inset 0 0 0 1px var(--bolt), 0 0 30px -4px rgba(67, 198, 255, .55); }
 .fig img { width: 100%; height: auto; }
 .fig:not(.tall) img { aspect-ratio: 16/9; object-fit: cover; }
 .fig figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; font: 500 10.5px var(--f-mono); letter-spacing: .06em; color: var(--muted); background: rgba(5, 8, 19, .92); }
 .fig figcaption b { color: var(--bolt); font-weight: 500; white-space: nowrap; }
 .dev-hint { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 4px; font: 500 12px var(--f-mono); letter-spacing: .14em; color: var(--muted); }
-.dev-hint .ico { color: var(--bolt); animation: nudge 1.4s ease-in-out infinite; font-size: 18px; }
-@keyframes nudge { 50% { transform: translateX(8px); } }
+.dev-hint .ico { color: var(--bolt); font-size: 18px; }
 @media (max-width: 860px) {
   .slide { height: clamp(520px, 78vh, 720px); } .slide-head { padding: 20px 20px 14px; flex-direction: column; } .slide-scroll { padding: 20px; }
   .slide-body.has-figs { grid-template-columns: 1fr; } .figs:not(.manga) { position: static; }
@@ -281,8 +276,135 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 /* ---- Hareket azaltma ---- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  .js }
+
+/* ---- Yeni: arama, kişi etiketleri, kayıt araçları ---- */
+.dev-search { display: grid; gap: 14px; margin-bottom: 24px; }
+.sbox { position: relative; display: flex; align-items: center; max-width: 560px; background: rgba(12, 20, 48, .9); border: 1px solid var(--line-2); border-radius: 6px; transition: border-color .2s, box-shadow .2s; }
+.sbox:focus-within { border-color: var(--bolt); box-shadow: 0 0 22px -4px rgba(67, 198, 255, .55); }
+.sbox .ico { margin-left: 14px; color: var(--bolt); font-size: 18px; }
+.sbox input { flex: 1; min-width: 0; padding: 14px 14px; color: var(--text); background: transparent; border: 0; outline: none; font: 500 15px var(--f-body); }
+.sbox input::placeholder { color: var(--muted); }
+.sbox input::-webkit-search-cancel-button { display: none; }
+.sbox button { margin-right: 8px; padding: 6px 12px; font: 600 12px var(--f-mono); color: var(--bolt-hi); background: rgba(67, 198, 255, .12); border: 0; border-radius: 4px; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.who-l { font: 600 11px var(--f-mono); letter-spacing: .18em; color: var(--ember); margin-right: 4px; text-transform: uppercase; }
+.who-l + .who-l, .who .gap { margin-left: 12px; }
+.who button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font: 500 12.5px var(--f-body); color: var(--muted); background: rgba(12, 20, 48, .8); border: 1px solid var(--line); border-radius: 999px; transition: all .2s; }
+.who button i { font: 600 10.5px var(--f-mono); font-style: normal; color: var(--bolt); }
+.who button:hover { color: #fff; border-color: var(--bolt); }
+.who button[aria-pressed='true'] { color: #021018; background: linear-gradient(135deg, var(--bolt-hi), var(--bolt)); border-color: transparent; }
+.who button[aria-pressed='true'] i { color: #021018; }
+.sres { margin: 0; font: 500 13px var(--f-mono); color: var(--bolt-hi); }
+.resume { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; font: 600 12.5px var(--f-body); color: #ffc27a; background: rgba(255, 138, 31, .12); box-shadow: inset 0 0 0 1px rgba(255, 138, 31, .55); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.resume:hover { background: rgba(255, 138, 31, .22); }
+.slide-meta { display: grid; justify-items: end; gap: 8px; flex: none; }
+.read { font: 500 11px var(--f-mono); letter-spacing: .08em; color: var(--muted); }
+.copy { display: inline-flex; align-items: center; gap: 6px; padding: 0; font: 500 11px var(--f-mono); letter-spacing: .06em; color: var(--bolt); background: none; border: 0; border-bottom: 1px dashed rgba(67, 198, 255, .5); }
+.copy:hover { color: var(--bolt-hi); }
+.to-top { position: fixed; right: 22px; bottom: 24px; z-index: 55; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: var(--bolt-hi); background: rgba(8, 13, 29, .92); border: 1px solid var(--line-2); box-shadow: 0 0 20px -4px rgba(67, 198, 255, .5); opacity: 0; pointer-events: none; transition: opacity .25s; font-size: 22px; }
+.to-top svg { transform: rotate(-90deg); }
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { background: var(--bolt); color: #021018; }
+.lb-bar .lb-nav { display: flex; align-items: center; gap: 10px; }
+.lb-bar .lb-nav span { font: 500 12px var(--f-mono); color: var(--muted); min-width: 56px; text-align: center; }
+.lb-bar button { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .06); border: 1px solid var(--line-2); font-size: 20px; transition: .2s; }
+.lb-bar button:hover:not(:disabled) { background: var(--bolt); color: #021018; }
+.lb-bar button:disabled { opacity: .3; cursor: default; }
+.lb-img { overflow: auto; }
+.lb-img img.portrait { width: min(100%, 900px); max-height: none; }
+.div-wrap { padding: 0 24px; max-width: var(--maxw); margin: 0 auto; }
+@media (max-width: 860px) { .to-top { bottom: 76px; right: 14px; } .slide-meta { justify-items: start; grid-auto-flow: column; align-items: center; gap: 14px; } }
+
+/* =================== v3 · Kenjutsu × Raiton sinema teması =================== */
+:root { --seal: #e0303f; --steel: #aebbd6; }
+body { background: radial-gradient(1000px 520px at 85% 0%, rgba(67,198,255,.10), transparent 60%), linear-gradient(180deg, #04060f 0%, #060a18 40%, #03050b 100%); background-attachment: fixed; }
+
+/* üst bant: hero üzerinde şeffaf, kaydırınca koyu */
+.site-header { position: fixed; left: 0; right: 0; top: 0; background: linear-gradient(180deg, rgba(3,5,12,.85), transparent); border-bottom-color: transparent; backdrop-filter: none; transition: background .3s, border-color .3s; }
+.site-header.scrolled { background: rgba(4,7,16,.94); border-bottom-color: var(--line); backdrop-filter: blur(10px); }
+html { scroll-padding-top: 70px; }
+
+/* ---- Hero: tam ekran sinema ---- */
+.hero3 { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: #02040a; }
+.h3-stage { position: absolute; inset: 0; z-index: -2; }
+.h3-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 42%; transition: opacity .6s; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s; }
+.h3-stage.gl-on #gl { opacity: 1; } .h3-stage.gl-on .h3-img { opacity: 0; }
+.h3-shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(2,4,10,.9) 0%, rgba(2,4,10,.55) 22%, rgba(2,4,10,0) 44%),
+              linear-gradient(0deg, rgba(2,4,10,.9) 0%, rgba(2,4,10,.35) 18%, rgba(2,4,10,0) 38%),
+              linear-gradient(180deg, rgba(2,4,10,.5) 0%, transparent 14%); }
+.h3-content { position: relative; width: 100%; padding-top: 120px; padding-bottom: 80px; }
+.h3-copy { max-width: 520px; transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0); transition: transform .25s ease-out; }
+.hero3 .chips { margin-bottom: 20px; }
+.hero3 .eyebrow { color: var(--steel); }
+.hero3 .eyebrow::before { content: ''; width: 36px; height: 2px; background: var(--seal); box-shadow: 0 0 12px var(--seal); }
+.hero3 .eyebrow::after { background: linear-gradient(90deg, var(--steel), transparent); }
+.hero3 h1.name { font-size: clamp(64px, 8.6vw, 128px); line-height: .82; margin: 16px 0 26px; letter-spacing: -.005em; text-shadow: 0 6px 40px rgba(0,0,0,.65); }
+.hero3 h1.name span:first-child { color: #f4f7ff; }
+.hero3 h1.name .ren { text-shadow: 0 0 22px rgba(67,198,255,.9), 0 0 70px rgba(67,198,255,.5); }
+.hero3 .tagline { border-left-color: var(--seal); color: #dbe4f7; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+.hero3 .btn.pri { color: #fff; background: linear-gradient(135deg, #f0495a, #b0152a); filter: drop-shadow(0 0 16px rgba(224,48,63,.5)); }
+
+.h3-side { position: absolute; right: clamp(14px, 3vw, 44px); top: 50%; transform: translateY(-50%); z-index: 2; display: grid; gap: 14px; justify-items: center; pointer-events: none; }
+.h3-side .vt { writing-mode: vertical-rl; font: 900 clamp(26px, 3.4vw, 46px)/1.1 var(--f-jp); letter-spacing: .28em; color: rgba(236,244,255,.9); text-shadow: 0 0 20px rgba(67,198,255,.8); }
+.h3-side .line { width: 1px; height: 90px; background: linear-gradient(var(--bolt), transparent); }
+.hanko { display: grid; place-items: center; width: 54px; height: 54px; font: 900 30px/1 var(--f-jp); color: #fff; background: var(--seal); border-radius: 4px; transform: rotate(-6deg); box-shadow: 0 0 0 2px rgba(255,255,255,.12) inset, 0 8px 24px rgba(224,48,63,.45); }
+.h3-cap { position: absolute; z-index: 2; right: clamp(14px, 3vw, 44px); bottom: 26px; text-align: right; font-size: 12.5px; color: var(--steel); text-shadow: 0 1px 8px #000; }
+.h3-cap b { display: block; margin-top: 3px; font: 500 12px var(--f-mono); color: var(--bolt); }
+.h3-scroll { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font: 500 10.5px var(--f-mono); letter-spacing: .3em; color: var(--steel); }
+.h3-scroll i { width: 1px; height: 34px; background: linear-gradient(var(--bolt), transparent); animation: drip 2s ease-in-out infinite; }
+@keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (max-width: 860px) {
+  .hero3 { display: block; min-height: 0; } .h3-img { object-position: 50% 40%; }
+  .h3-stage { position: relative; inset: auto; height: 66svh; min-height: 420px; }
+  .h3-shade { background: linear-gradient(0deg, #02040a 0%, rgba(2,4,10,.7) 18%, rgba(2,4,10,0) 45%), linear-gradient(180deg, rgba(2,4,10,.6) 0%, transparent 16%); }
+  .h3-content { margin-top: -110px; padding-bottom: 56px; padding-top: 0; }
+  .hero3 h1.name { font-size: clamp(60px, 19vw, 96px); } .h3-side, .h3-cap, .h3-scroll { display: none; }
+  .hero3 .tagline { font-size: 14.5px; }
 }
+
+/* ---- Kanji bant ---- */
+.marq { overflow: hidden; border-block: 1px solid var(--line); background: linear-gradient(90deg, #070c1d, #0b1431 50%, #070c1d); }
+.marq div { display: flex; width: max-content; gap: 38px; padding: 12px 0; animation: mq 40s linear infinite; font: 700 15px var(--f-display); letter-spacing: .3em; color: var(--steel); text-transform: uppercase; white-space: nowrap; }
+.marq span:nth-child(3n+1) { color: var(--bolt-hi); text-shadow: 0 0 14px rgba(67,198,255,.6); }
+.marq span:nth-child(3n+2) { font-family: var(--f-jp); color: #f0495a; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* ---- Kılıç darbesi ayırıcı ---- */
+.div-wrap { max-width: none; padding: 0; line-height: 0; overflow: hidden; }
+.slash { display: block; width: 100%; height: 64px; }
+.slash path.glow { filter: drop-shadow(0 0 8px #43c6ff) drop-shadow(0 0 22px rgba(67,198,255,.6)); }
+
+/* ---- Bölüm başlıkları ---- */
+.section { padding: 110px 0; }
+.section + .section { border-top: 0; }
+.s-head { position: relative; }
+.s-head::before { content: attr(data-k); position: absolute; left: -8px; top: -70px; z-index: -1; font: 900 clamp(160px, 22vw, 300px)/1 var(--f-jp); color: transparent; -webkit-text-stroke: 1px rgba(67,198,255,.10); pointer-events: none; user-select: none; }
+.s-title { font-size: clamp(40px, 6.4vw, 84px); letter-spacing: -.005em; }
+.s-title::after { width: 160px; height: 4px; background: linear-gradient(90deg, var(--seal), var(--bolt) 60%, transparent); box-shadow: 0 0 16px rgba(67,198,255,.7); }
+.s-kicker { color: var(--steel); }
+
+/* ---- 3B eğilme (tilt) kartlar ---- */
+.g-grid, .bio .chapters { perspective: 1400px; }
+.tilt { transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .3s; will-change: transform; }
+.tilt.tilting { transition: transform .08s linear, box-shadow .3s; }
+.tilt::after { content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .25s; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(190,234,255,.22), transparent 55%); mix-blend-mode: screen; }
+.tilt:hover::after { opacity: 1; }
+.g-card { border-radius: 4px; background: linear-gradient(180deg, #0b1330, #060a18); }
+.g-body h3 { font-size: 21px; }
+.chapter { border-radius: 4px; border: 0; border-left: 4px solid var(--seal); background: linear-gradient(120deg, rgba(14,22,50,.92), rgba(6,10,24,.96)); box-shadow: 0 24px 60px -30px #000; }
+.chapter::after { color: rgba(224,48,63,.08); }
+.chapter .kicker { color: var(--seal); }
+.chapter .txt p:first-child::first-letter { color: var(--seal); text-shadow: 0 0 18px rgba(224,48,63,.5); }
+.slide { border-radius: 4px; }
+.slide-head .kicker, .who-l, .eyebrow { color: #ff6b79; }
+.hero3 .eyebrow { color: var(--steel); }
+.slide.on { box-shadow: 0 30px 80px -20px #000, 0 0 60px -10px rgba(67,198,255,.5); }
+.site-footer { background: #02040a; }
+@media (hover: none) { .tilt:hover::after { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .marq div, .h3-scroll i { animation: none !important; } .tilt { transform: none !important; } }
 
 </style>
 </head>
@@ -294,13 +416,14 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.3 1 3 2.8 1.6-.9 3.1 1.5 2.8-2.4 2.1-.3 3.2-3 1-1.6 2.8-3.1-.9L9 24l-2.1-2.4-3.2.3-1-3L0 17.3l.9-3.1L-.6 11.4 1.8 9.3l.3-3.2 3-1L6.7 2.3l3.1.9zM10.5 16.5l6-6-1.4-1.4-4.6 4.6-2-2-1.4 1.4z" transform="translate(1.2 0) scale(.95)"/></symbol>
 <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15.4 5.4L14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></symbol>
 <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M8.6 5.4L10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 105.2 11.7l4.5 4.5 1.4-1.4-4.5-4.5A7 7 0 0010 3zm0 2a5 5 0 110 10 5 5 0 010-10z"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.3 4l6.7 6.7L18.7 4 20 5.3 13.3 12 20 18.7 18.7 20 12 13.3 5.3 20 4 18.7 10.7 12 4 5.3z"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 11h13.2l-5.6-5.6L13 4l8 8-8 8-1.4-1.4 5.6-5.6H4z"/></symbol>
 </defs></svg>
 <header class="site-header">
   <div class="wrap">
     <a href="#genel-bakis" class="brand" aria-label="Başa dön">
-      <span class="plate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7.5 3 4 6.5 4 11c0 4.5 3.5 8 8 8 3.5 0 6.5-2.2 7.5-5.5"/><path d="M12 7a4 4 0 1 0 4 4"/><path d="M17.5 5.5 21 3l-1.5 4.5"/></svg></span>
+      <span class="plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8C17.6 5.6 20.2 11 17.6 16.6c-1.4 2.9-3.7 4.4-5.6 5.1-1.9-.7-4.2-2.2-5.6-5.1C3.8 11 6.4 5.6 12 1.8z"/><path d="M12.6 5 9.9 11.3l3.5 1.3-3.1 6.4" fill="none" stroke="#dff6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span><b lang="en">Kagami Ren</b><small>木ノ葉 · KONOHAGAKURE · ARTLINE RP</small></span>
     </a>
     <nav class="nav" aria-label="Sayfa bölümleri"><a href="#genel-bakis"><i>概要</i>Genel Bakış</a><a href="#galeri"><i>記録</i>Galeri</a><a href="#ozgecmis"><i>経歴</i>Özgeçmiş</a><a href="#gelisim"><i>成長</i>Gelişim</a></nav>
@@ -311,19 +434,14 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 
 <main>
 <!-- GENEL BAKIŞ -->
-<section id="genel-bakis" class="hero">
-  <div class="hero-sky"></div><div class="hero-rain"></div><canvas id="bolts" aria-hidden="true"></canvas><div class="hero-glow"></div>
-  <span class="kanji-mark" aria-hidden="true">雷</span>
-  <svg class="ico shuri" aria-hidden="true"><use href="#i-shuriken"/></svg>
-  <svg class="hero-mtn" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c62"/><stop offset="1" stop-color="#060a18"/></linearGradient>
-<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c44"/><stop offset="1" stop-color="#050813"/></linearGradient></defs>
-<path fill="url(#m1)" d="M0 300V170l70-36 60 22 90-70 70 48 80-58 100 76 70-30 110 84 80-60 90 40 100-74 90 62 90-48 110 70 100-52 90 52 80-40V300z" opacity=".9"/>
-<path fill="url(#m2)" d="M0 300V230l90-30 80 22 70-34 90 40 70-22 110 40 90-28 100 34 90-40 120 44 80-26 110 34 90-30 120 40 90-30 80 24V300z"/>
-<g fill="#050813"><path d="M700 232l22-20 22 20zM705 232h34v10h-34z"/><path d="M768 240l14-14 14 14zM771 240h22v8h-22z"/><path d="M650 242l12-12 12 12zM653 242h18v7h-18z"/></g>
-</svg>
-  <div class="wrap hero-inner">
-    <div class="reveal">
+<section id="genel-bakis" class="hero3">
+  <div class="h3-stage" id="stage">
+    <img class="h3-img" src="assets/hero-dojo-durus.jpg" alt="Kagami Ren dojo içinde katana duruşunda" fetchpriority="high">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="h3-shade"></div>
+  </div>
+  <div class="wrap h3-content">
+    <div class="h3-copy" id="h3-copy">
       <div class="chips">
         <span class="chip ok"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg>Onaylı Genin</span>
         <span class="chip rai"><svg class="ico " aria-hidden="true"><use href="#i-bolt"/></svg>雷遁 · Raiton (Yıldırım)</span>
@@ -336,43 +454,41 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
         <a href="#gelisim" class="btn sec"><svg class="ico " aria-hidden="true"><use href="#i-bolt"/></svg>Karakter Gelişimi</a>
       </div>
     </div>
-    <figure class="frame zap reveal">
-      <svg class="bolt-svg b1" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M94 4 L62 36 L75 40 L44 70 L57 74 L26 96" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <svg class="bolt-svg b2" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M6 94 L35 64 L24 60 L54 30 L42 26 L70 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="pic"><img src="assets/hero-dojo-durus.jpg" alt="Kagami Ren dojo içinde katana duruşunda"></div>
-      <figcaption><span>Dojo Kenjutsu Çalışması · Konohagakure</span><b>KAYIT #01 · 雷遁</b></figcaption>
-    </figure>
   </div>
-  <div class="scroll-hint" aria-hidden="true"><span>KAYDIR</span><i></i></div>
+  <div class="h3-side" aria-hidden="true"><span class="hanko">剣</span><span class="line"></span><span class="vt">雷遁剣術</span></div>
+  <div class="h3-cap"><span>Dojo Kenjutsu Çalışması · Konohagakure</span><b>KAYIT #01 · 雷遁</b></div>
+  <a class="h3-scroll" href="#galeri" aria-label="Aşağı kaydır"><span>SCROLL</span><i></i></a>
 </section>
+<div class="marq" aria-hidden="true"><div><span>雷遁</span><span>✦</span><span>RAITON</span><span>✦</span><span>剣術</span><span>✦</span><span>KENJUTSU</span><span>✦</span><span>木ノ葉</span><span>✦</span><span>KONOHAGAKURE</span><span>✦</span><span>雷遁</span><span>✦</span><span>ARTLINE RP</span><span>✦</span><span>雷遁</span><span>✦</span><span>RAITON</span><span>✦</span><span>剣術</span><span>✦</span><span>KENJUTSU</span><span>✦</span><span>木ノ葉</span><span>✦</span><span>KONOHAGAKURE</span><span>✦</span><span>雷遁</span><span>✦</span><span>ARTLINE RP</span><span>✦</span></div></div>
 
+<div class="div-wrap"><svg class="slash" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#43c6ff" stop-opacity="0"/><stop offset=".25" stop-color="#bfeaff"/><stop offset=".75" stop-color="#43c6ff"/><stop offset="1" stop-color="#e0303f" stop-opacity="0"/></linearGradient></defs><path class="glow" d="M0 54 L1440 8 L1440 11 L0 56 Z" fill="url(#sl)"/></svg></div>
 <!-- GALERİ -->
 <section id="galeri" class="section">
   <div class="wrap">
-    <div class="s-head reveal">
+    <div class="s-head" data-k="記">
       <div><span class="s-kicker"><svg class="ico " aria-hidden="true"><use href="#i-shuriken"/></svg>GÖRSEL ARŞİV · 記録</span>
         <h2 class="s-title">Karakter Görselleri &amp; Savaş Kayıtları</h2>
         <p class="s-desc">Kagami Ren’in dojo antrenmanlarından, gece Raiton patlamalarından ve saha karşılaşmalarından arşiv kareleri.</p></div>
       <div class="filters" role="group" aria-label="Galeri filtresi"><button type="button" class="filter" data-filter="all" aria-pressed="true">Tümü</button><button type="button" class="filter" data-filter="dojo" aria-pressed="false">Dojo &amp; Kılıç</button><button type="button" class="filter" data-filter="raiton" aria-pressed="false">⚡ Raiton</button><button type="button" class="filter" data-filter="saha" aria-pressed="false">Saha &amp; Video</button></div>
     </div>
     <div class="g-grid">
-<article class="g-card zap reveal w6" data-cat="raiton" role="button" tabindex="0" data-lb-src="assets/gece-yildirimi.jpg" data-lb-title="Gece Yıldırımı — Raiton Chakra Patlaması">
+<article class="g-card zap tilt w6" data-cat="raiton" role="button" tabindex="0" data-lb-src="assets/gece-yildirimi.jpg" data-lb-title="Gece Yıldırımı — Raiton Chakra Patlaması">
   <div class="g-pic"><img loading="lazy" src="assets/gece-yildirimi.jpg" alt="Gece orman açıklığında Kagami Ren&#x27;in Raiton yıldırım tekniği"><span class="g-zoom"><svg class="ico " aria-hidden="true"><use href="#i-zoom"/></svg></span></div>
   <div class="g-body"><div class="g-top"><h3>Gece Yıldırımı · Raiton Duruşu</h3><span class="g-badge">RAITON</span></div><p>Karanlıkta zemine yayılan yüksek yoğunluklu yıldırım chakra boşalması.</p></div>
 </article>
-<article class="g-card zap reveal w6" data-cat="dojo" role="button" tabindex="0" data-lb-src="assets/dojo-ustten-kesme.jpg" data-lb-title="Gümüş Saçlı Shinobi — Dojo Antrenmanı">
+<article class="g-card zap tilt w6" data-cat="dojo" role="button" tabindex="0" data-lb-src="assets/dojo-ustten-kesme.jpg" data-lb-title="Gümüş Saçlı Shinobi — Dojo Antrenmanı">
   <div class="g-pic"><img loading="lazy" src="assets/dojo-ustten-kesme.jpg" alt="Kagami Ren dojo içinde üstten kılıç kesme duruşunda"><span class="g-zoom"><svg class="ico " aria-hidden="true"><use href="#i-zoom"/></svg></span></div>
   <div class="g-body"><div class="g-top"><h3>Dojo Antrenmanı · Kılıç Disiplini</h3><span class="g-badge warm">KENJUTSU</span></div><p>Sabah ışığında tekrar edilen temel kesme açıları ve ayak dengesi.</p></div>
 </article>
-<article class="g-card zap reveal" data-cat="dojo" role="button" tabindex="0" data-lb-src="assets/hero-dojo-durus.jpg" data-lb-title="Alçak Saldırı Duruşu — Dojo">
+<article class="g-card zap tilt" data-cat="dojo" role="button" tabindex="0" data-lb-src="assets/hero-dojo-durus.jpg" data-lb-title="Alçak Saldırı Duruşu — Dojo">
   <div class="g-pic"><img loading="lazy" src="assets/hero-dojo-durus.jpg" alt="Kagami Ren alçak kenjutsu duruşunda"><span class="g-zoom"><svg class="ico " aria-hidden="true"><use href="#i-zoom"/></svg></span></div>
   <div class="g-body"><div class="g-top"><h3>Alçak Saldırı Duruşu</h3></div><p>Hızlı atılım öncesi ağırlık merkezini düşüren kılıç pozisyonu.</p></div>
 </article>
-<article class="g-card zap reveal" data-cat="saha" role="button" tabindex="0" data-lb-src="assets/kayalik-orman.jpg" data-lb-title="Kayalık Orman Karşılaşması">
+<article class="g-card zap tilt" data-cat="saha" role="button" tabindex="0" data-lb-src="assets/kayalik-orman.jpg" data-lb-title="Kayalık Orman Karşılaşması">
   <div class="g-pic"><img loading="lazy" src="assets/kayalik-orman.jpg" alt="Kayalık orman açıklığında siyah pelerinli bir shinobi ile yüzleşme"><span class="g-zoom"><svg class="ico " aria-hidden="true"><use href="#i-zoom"/></svg></span></div>
   <div class="g-body"><div class="g-top"><h3>Kayalık Orman Karşılaşması</h3></div><p>Köy dışı keşif görevinde gizemli bir gezginle yüzleşme anı.</p></div>
 </article>
-<article class="g-card zap reveal" data-cat="saha">
+<article class="g-card zap tilt" data-cat="saha">
   <div class="g-pic"><video controls playsinline preload="metadata" poster="assets/gece-yildirimi.jpg"><source src="assets/video-520de0.mp4" type="video/mp4"></video></div>
   <div class="g-body"><div class="g-top"><h3>Hareketli Saha Kaydı</h3><span class="g-badge">MP4</span></div><p>Kagami Ren’in oyun içi aksiyon ve teknik demonstrasyon videosu.</p></div>
 </article>
@@ -380,25 +496,26 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
   </div>
 </section>
 
+<div class="div-wrap"><svg class="slash" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#43c6ff" stop-opacity="0"/><stop offset=".25" stop-color="#bfeaff"/><stop offset=".75" stop-color="#43c6ff"/><stop offset="1" stop-color="#e0303f" stop-opacity="0"/></linearGradient></defs><path class="glow" d="M0 54 L1440 8 L1440 11 L0 56 Z" fill="url(#sl)"/></svg></div>
 <!-- ÖZGEÇMİŞ -->
 <section id="ozgecmis" class="section">
   <div class="wrap bio">
-    <aside class="reveal">
+    <aside class="hero-copy">
       <div><span class="s-kicker"><svg class="ico " aria-hidden="true"><use href="#i-shuriken"/></svg>BİYOGRAFİ · 経歴</span>
         <h2 class="s-title">Karakter Özgeçmişi</h2>
         <p class="s-desc">Konohagakure’nin sıradan bir mahallesinden akademi sıralarına uzanan yaşam öyküsü.</p></div>
       <div class="seals"><div class="seal"><b>BABA MİRASI</b><p>İkinci Büyük Ninja Savaşı sonrası lojistik görevlerinde bulunmuş eski bir shinobi; zaferden çok sorumluluğu öğretti.</p></div><div class="seal"><b>ANNE ETKİSİ</b><p>Köy halkının dertlerini dinleyen, yardıma koşan sakin bir kadın; Ren’e koruma arzusunu kazandırdı.</p></div><div class="seal"><b>DÖNÜM NOKTASI</b><p>Dış mahalledeki bir çatışmada yaralıların yanında çaresiz kalması, akademiye katılma kararını ateşledi.</p></div></div>
     </aside>
     <div class="chapters">
-<article class="chapter zap reveal" data-n="一">
+<article class="chapter zap tilt" data-n="一">
   <header><span class="kicker">BÖLÜM I · KÖKEN</span><h3>Mütevazı Başlangıç ve Aile</h3></header>
   <div class="txt"><p>Kagami Ren, Konohagakure'nin mütevazı mahallelerinden birinde dünyaya geldi. Herhangi bir shinobi klanına mensup olmayan ailesi, köyün sıradan insanları arasında yaşamını sürdürüyor ve kendi imkânlarıyla ayakta duruyordu. Ailesinin ne köklü bir shinobi geçmişi ne de kendisine miras bırakabileceği özel bir teknik vardı. Ren, daha çocuk yaşlarından itibaren diğerlerinin sahip olduğu avantajlara kendi çabasıyla ulaşması gerektiğini biliyordu.</p><p>Babası, İkinci Büyük Ninja Savaşı'nın ardından köyün yeniden toparlanmasına yardım etmiş, bir dönem lojistik ve malzeme taşımacılığı görevlerinde bulunmuş eski bir shinobiydi. Büyük savaşlarda adı duyulmamış, olağanüstü yetenekleriyle öne çıkmamıştı. Ancak görevlerini hiçbir zaman yarıda bırakmaması ve kendisine emanet edilen insanları korumak için elinden geleni yapmasıyla tanınırdı. Ren'e öğrettiği en önemli şey, bir shinobinin değerinin yalnızca savaşta kazandığı zaferlerle ölçülemeyeceğiydi.</p><p>Annesi ise köyde yaşayan insanlara yardım eden, sakin ve anlayışlı bir kadındı. İnsanların sıkıntılarını dinler, elinden geldiğince ihtiyaç sahiplerine destek olurdu. Ren, annesinin başkalarının acılarını kendi sorunu gibi görmesini küçük yaşlardan itibaren gözlemledi. İnsanların güçlü birine ihtiyaç duyduğu anlarda nasıl çaresiz kalabildiğini ilk kez onun sayesinde anlamaya başladı.</p></div>
 </article>
-<article class="chapter zap reveal" data-n="二">
+<article class="chapter zap tilt" data-n="二">
   <header><span class="kicker">BÖLÜM II · DÖNÜM NOKTASI</span><h3>Çaresizlik Anı ve Akademi Kararı</h3></header>
   <div class="txt"><p>Ren'in çocukluğu büyük kayıplarla veya efsanevi olaylarla şekillenmedi. Onun hikâyesini değiştiren şey, sıradan hayatın içinde gördüğü küçük ama unutulmaz anlardı. Bir gün, köyün dış mahallelerinden birinde çıkan bir çatışmanın ardından yaralanan shinobilerin ve korkuyla yardım bekleyen insanların hâlini gördü. O sırada henüz küçüktü ve elinden hiçbir şey gelmiyordu. Yardım etmek istese de ne gerekli bilgiye ne de onları koruyabilecek güce sahipti.</p><p>O gün hissettiği çaresizlik, Ren'in zihnine kazındı. Bir daha aynı durumda kalmamak için kendisini geliştirmeye karar verdi. Akademiye katılma isteği de zamanla bu karardan doğdu. Başlangıçta çevresindekiler onun sıradan bir aileden geldiğini ve büyük bir shinobi olmasının kolay olmayacağını düşünüyordu. Ren ise başkalarının beklentilerinden çok kendi eksiklerine odaklandı.</p></div>
 </article>
-<article class="chapter zap reveal" data-n="三">
+<article class="chapter zap tilt" data-n="三">
   <header><span class="kicker">BÖLÜM III · AMAÇ</span><h3>Disiplin ve Koruma Yemini</h3></header>
   <div class="txt"><p>Akademide bazı öğrencilerin köklü klanlardan gelen bilgi ve deneyim avantajına sahip olduğunu fark etti. Kendisinin böyle bir ayrıcalığı yoktu. Bu nedenle derslerini dikkatle takip etmeye, öğrendiği teknikleri tekrar tekrar çalışmaya ve yaptığı hataların nedenlerini anlamaya başladı. Başarısız olduğunda bahanelere sığınmak yerine nerede eksik kaldığını bulmaya çalıştı.</p><p>Ren, ailesinin kendisinden büyük bir kahraman olmasını beklediğini düşünmüyordu. Onların tek isteği, kendisini tehlikeye atmadan hayatını sürdürebilmesiydi. Ancak Ren'in zihninde farklı bir gelecek vardı. Bir gün ailesinin, arkadaşlarının ve köyündeki insanların güvenle yaşayabilmesi için gerektiğinde ön safta durabilecek bir shinobi olmak istiyordu.</p></div>
 </article>
@@ -406,17 +523,24 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
   </div>
 </section>
 
+<div class="div-wrap"><svg class="slash" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#43c6ff" stop-opacity="0"/><stop offset=".25" stop-color="#bfeaff"/><stop offset=".75" stop-color="#43c6ff"/><stop offset="1" stop-color="#e0303f" stop-opacity="0"/></linearGradient></defs><path class="glow" d="M0 54 L1440 8 L1440 11 L0 56 Z" fill="url(#sl)"/></svg></div>
 <!-- KARAKTER GELİŞİMİ -->
 <section id="gelisim" class="section">
   <svg class="bolt-svg deco" viewBox="0 0 300 300" fill="none" aria-hidden="true"><path d="M260 15 L195 95 L225 105 L145 195 L180 205 L105 285" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div class="wrap">
-    <div class="s-head reveal">
+    <div class="s-head" data-k="経">
       <div><span class="s-kicker"><svg class="ico " aria-hidden="true"><use href="#i-shuriken"/></svg>SHİNOBİ YOLU · 成長記録</span>
         <h2 class="s-title">Karakter Gelişimi</h2>
         <p class="s-desc">Akademi mezuniyetinden ilk saha sınavlarına, doğa araştırmalarına, Suna görevine, Kenjutsu dojosuna, ağır sakatlığa ve shinobi dünyasının gerçeklerine uzanan gelişim kayıtları.</p></div>
       <span class="tag-rai">⚡ 雷遁 · RAITON GELİŞİM ARŞİVİ</span>
     </div>
-    <div class="dev-ctrl reveal">
+    <div class="dev-search">
+      <div class="sbox"><svg class="ico " aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="dev-q">Kayıtlarda ara</label><input id="dev-q" type="search" placeholder="Kayıtlarda ara: isim, görev, yer…" autocomplete="off"><button type="button" id="dev-clear" hidden>Temizle</button></div>
+      <div class="who" role="group" aria-label="Kayıtlarda geçen kişiler ve konular"><span class="who-l">Kimler geçiyor</span><button type="button" data-q="Genzo" aria-pressed="false">Genzo <i>7</i></button><button type="button" data-q="Riki" aria-pressed="false">Riki <i>5</i></button><button type="button" data-q="Akayama" aria-pressed="false">Akayama <i>4</i></button><button type="button" data-q="Toshihiko" aria-pressed="false">Toshihiko <i>4</i></button><button type="button" data-q="Kota" aria-pressed="false">Kota <i>3</i></button><button type="button" data-q="Yorin" aria-pressed="false">Yorin <i>3</i></button><button type="button" data-q="Akio" aria-pressed="false">Akio <i>3</i></button><button type="button" data-q="Kuroame" aria-pressed="false">Kuroame <i>3</i></button><button type="button" data-q="Raku" aria-pressed="false">Raku <i>2</i></button><button type="button" data-q="Kazuma" aria-pressed="false">Kazuma <i>2</i></button><button type="button" data-q="Genjiro" aria-pressed="false">Genjiro <i>2</i></button><button type="button" data-q="Daigo" aria-pressed="false">Daigo <i>1</i></button><button type="button" data-q="Setomi" aria-pressed="false">Setomi <i>1</i></button><span class="who-l">Konular</span><button type="button" data-q="Kenjutsu" aria-pressed="false">Kenjutsu <i>10</i></button><button type="button" data-q="Raiton" aria-pressed="false">Raiton <i>7</i></button><button type="button" data-q="Suna" aria-pressed="false">Suna <i>6</i></button><button type="button" data-q="Hastane" aria-pressed="false">Hastane <i>5</i></button></div>
+      <p class="sres" id="dev-res" aria-live="polite" hidden></p>
+      <button type="button" class="resume" id="dev-resume" hidden><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg><span></span></button>
+    </div>
+    <div class="dev-ctrl">
       <div class="dev-chips" role="tablist" aria-label="Kayıt seç"><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="1. kayıt" data-i="0">01</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="2. kayıt" data-i="1">02</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="3. kayıt" data-i="2">03</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="4. kayıt" data-i="3">04</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="5. kayıt" data-i="4">05</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="6. kayıt" data-i="5">06</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="7. kayıt" data-i="6">07</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="8. kayıt" data-i="7">08</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="9. kayıt" data-i="8">09</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="10. kayıt" data-i="9">10</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="11. kayıt" data-i="10">11</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="12. kayıt" data-i="11">12</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="13. kayıt" data-i="12">13</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="14. kayıt" data-i="13">14</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="15. kayıt" data-i="14">15</button><button type="button" class="dchip" role="tab" aria-selected="false" aria-label="16. kayıt" data-i="15">16</button></div>
       <div class="dev-arrows">
         <button type="button" class="arrow" id="dev-prev" aria-label="Önceki kayıt"><svg class="ico " aria-hidden="true"><use href="#i-chev-l"/></svg></button>
@@ -429,21 +553,21 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
     <div class="dev-track" id="dev-track" tabindex="-1">
 <article class="slide zap" id="kayit-1" role="group" aria-roledescription="slayt" aria-label="1 / 16">
   <span class="slide-num" aria-hidden="true">01</span>
-  <header class="slide-head"><div><span class="kicker">1. KARAKTER GELİŞİMİ · İLK GÜN &amp; SENSEİ SEÇİMİ</span><h3>Mezuniyet, Genzo Kagutse ile Tanışma ve İlk Katon Yarası</h3></div><span class="badge">KAYIT #01 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">1. KARAKTER GELİŞİMİ · İLK GÜN &amp; SENSEİ SEÇİMİ</span><h3>Mezuniyet, Genzo Kagutse ile Tanışma ve İlk Katon Yarası</h3></div><div class="slide-meta"><span class="badge">KAYIT #01 · 雷遁</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="1"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body"><div class="prose"><p>Kagemi akademiden mezun olduktan sonra kendine sensei ararken köyden "Kota Mizaki" ile tanıştı kısa sürede iyi bir arkadaşlık kurdular ve beraber ilk derslerine girdiler. Mühürleme ustalığı konusunda ilk dersine girdikten sonra. Temel savaştan kaçınma becerileri dersinin ortasında sensei olmayanlar için bir çağrıda bulunuldu ve dersi terk etmek zorunda kaldı ardından gittiği geninin kendi hayalindeki sensei olmayacağına karar verip hocalığını istemedi. Kota ile köyde dolaşırken "Genzo Kagutse" adlı geninin bir öğrencisi sensei'nin köydeki yeni akademi mezunlarıyla ufak bir ders ve tanışma yaptığını öğrenerek ona katıldı.</p><p>ilk ders olarak tamamen rastgele bir şekilde çakra kontrolü ve su yüzeyinde durmayla ilgili yarı teorik yarı pratik bir ders aldı, buradaki ilk dersinde şaşırtıcı bir şekilde çakra kontrolü konusunda senseinden övgü aldı. Ardından Genzo Kagutse'nin onlara iyi bir shinobi olmak ve doğru ninja yolu seçmek konusundaki derslerini dinledi. Genzo'nun konuşmasından çok etkilenen Kagami ders çıkışına ona sensei olup olmayacağını sordu ve Genzo-san bunu kabul etti. Ardından köy binasının binasının önünde Genzo-san'ı beklerken diğer öğrencileriyle tanıştı ve Indra'nın toplantısı bittikten sonra sensei ile beraber ramen yemeye gittiler.</p><p>Burada sensei ona görev kartını vererek görevler alabileceğini söyledi ve anlattı. Genzo Kagutse'nin eski bir öğrencisi gelerek onunla antrenman yapmak istedi, hep beraber antrenman sahasına gittiler burada Kagami'nin sırtına yan antrenman sahasında olan bir antrenman Katon justsusu isabet etti ve ilk defa bu kadar büyük bir acı çekti. Sensei'nin antrenmanını pür dikkat izleyerek bir şeyler öğrenmeye çalıştı. Antrenman bitimi hastanaye giderek yarasını tedavi ettirdi.</p><p>İlk günü için çok dolu ve tecrübelerle dolu bir gün geçirdi aynı zamanda yeni arkadaşlıklar edinerek (özellikle Kota-kun) iletişimini güçlendirmeye çalıştı.</p></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-2" role="group" aria-roledescription="slayt" aria-label="2 / 16">
   <span class="slide-num" aria-hidden="true">02</span>
-  <header class="slide-head"><div><span class="kicker">2. KARAKTER GELİŞİMİ · DOSTLUKLAR, VADİ TATBİKATI &amp; CENAZE</span><h3>Arkadaş Grubu, Rehine Kurtarma Tatbikatı ve Shinobi Dünyasının Gerçeği</h3></div><span class="badge">KAYIT #02 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">2. KARAKTER GELİŞİMİ · DOSTLUKLAR, VADİ TATBİKATI &amp; CENAZE</span><h3>Arkadaş Grubu, Rehine Kurtarma Tatbikatı ve Shinobi Dünyasının Gerçeği</h3></div><div class="slide-meta"><span class="badge">KAYIT #02 · 雷遁</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="2"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Kagami Ren bugün kendisine yavaştan bir arkadaş grubu kurmaya başlamıştır. Derslerde tanıştığı arkadaşlarıyla dersten sonra konuşup hem iletişimini geliştiriyor hem de köy içinde tanınırlık kazanmaya başlamıştır. Gün içinde fuinjutsu ve çevre tanıma derslerine girerek shinobilik yolunda yeni bilgiler elde etmiştir. Dersten sonra @Genzo Kagetsu sensei ile B sınıfı bir görev yapmak için sözleşmiştir ama sensei'nin görevi olduğu için başka bir zamanda yapmak üzere anlaşmışlardır. Boş zamanını değerlendirmek için sınıftan tanıştığı yeni arkadaşları ile antrenman sahasına gidip ilk antrenman dövüşünü @Kota Mizaki ile yaparak onu yenmiştir. Bu antrenman dövüşünde tek bir tekniklikle karşısındaki alt ederek grubu içerisinde saygınlık kazanmıştır.</p><p>Derslerden birinde tanıştığı bir diğer arkadaşı da @Raku Teki-kun oldu ve onunla da bir bağının geliştiğini hissetti.</p><p>Genzo-san'ın eğitimi bittikten sonra karga ile haber yollatarak toplayabildiği tüm geninleri toplatıp köyün dışındaki vadiye çağırdı orada rehine kurtarma oyunu oynatmak amacıyla öğrencileri ikiye böldü, bir grup rehineyi savunacak bir grup ise rehineyi kaçıracaktı. Bu oyunun içinde rehine savunma tarafında yer aldı. Antrenman görevi başladığında karşısına çıkan ilk rakibine raiton jutsusu ve taijutsu kullanarak rehineden uzaklaştırdı ama ardından gelen kuvvetleri onu püskürttü, bu onu biraz tedirgin hale sokmuştu çünkü taijutsu konusunda diğer öğrencilerden geri kaldığını hissetmişti ve bunun üzerine çalışması gerektiğini düşündü. Görevin ardından toparlanma ve zihin yatıştırma için Genzo-san tüm öğrencileri etrafına toplayıp çember kurarak meditasyon yaptırdı.</p><p>Günün sonunda kötü bir haber aldı. @Hiruma Nakagawa 'nin ölüm haberi üzerine genzo san ve öğrencilerle beraber cenaze törenine katıldı. Onunla birebir tanışmasa da köyde 1-2 defa görmüşlüğü vardı. Bu olay ona ölümün shinobi dünyasında ne kadar bize yakın olduğunu hatırlattı ve çok güçlenmesi gerektiğini bir kere daha hatırladı.</p></div><div class="figs manga"><figure class="fig tall" role="button" tabindex="0" data-lb-src="assets/image_baa507.jpg" data-lb-title="MANGA SAYFASI · 2. GÜN GÜNLÜĞÜ"><img loading="lazy" src="assets/image_baa507.jpg" alt="2. Karakter Gelişimi Manga Sayfası"><figcaption><span>MANGA SAYFASI · 2. GÜN GÜNLÜĞÜ</span><b>MANGA #02</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-3" role="group" aria-roledescription="slayt" aria-label="3 / 16">
   <span class="slide-num" aria-hidden="true">03</span>
-  <header class="slide-head"><div><span class="kicker">3. KARAKTER GELİŞİMİ · DOĞA SEZGİSİ, TURNUVALAR &amp; KUYRUKLU SIRRI</span><h3>Orman Meditasyonu, Shi Hyuga Yenilgisi, Rai&#x27;nin Örümceği ve 3 Kuyruklu</h3></div><span class="badge">KAYIT #03 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">3. KARAKTER GELİŞİMİ · DOĞA SEZGİSİ, TURNUVALAR &amp; KUYRUKLU SIRRI</span><h3>Orman Meditasyonu, Shi Hyuga Yenilgisi, Rai&#x27;nin Örümceği ve 3 Kuyruklu</h3></div><div class="slide-meta"><span class="badge">KAYIT #03 · 雷遁</span><span class="read">≈ 3 dk okuma</span><button type="button" class="copy" data-i="3"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Kagami için oldukça yeniliklerin olduğu ve kendisini keşfetmesine adım adım ilerlediği zamanlara girmiş olduğunu farkında olduğu aylar geçirdi. Gündelik shinobi derslerine katılımı devam ederken ders takiplerini yaptığı ve görevlerini tamamlayarak kendisini tecrübelendirdiği bir dönem oldu bu. Başından geçen son olaylardan sonra doğa hakkında araştırmalara girişen Kagami gündelik görevlerini tamamladıktan köy halkına karşılaştığı yılan hakkında sorular sorarak merakını gidermeye çalıştı. Aradığı cevapları tam olarak bulamasa da @Rai Yashiro ile köyde yaptığı ufak bir sohbette Rai'nin kendisine konu hakkında bir bilgisi olmadığı ama bilgi edinirse ona da haber vermesi gerektiğini söyledi. Bunun üzerine Kagami gündelik antrenmanlarını tamamladıktan sonra gece geç bir vakitte aklına köydeki büyük genin kütüphanesine gitmek geldi, burada aradığı şey hakkında bilgi edinebileceğini inandı. Gece gizlice kütüphaneye girerek doğa ile ilgili kitapları araştırmaya başladı, tam konu ile alakalı kitapların olduğu kısma geldiğince gaz lambasının gazı bitmesi sonucu kütüphaneden ayrılmak zorunda kaldı. Ertesi gün Kagami köyünde dışındaki ormanın derinliklerine giderek meditasyon yapıp çakra yollarını daha da genişleterek doğayı hissetmeye çalıştı, burada bir şey fark etmişti doğanın içinde bedeni çimlere temas ediyorken adete çakrasını daha kontrollü ve keskin hissedebilip vücudunun istediği yerlerine yönlendirebiliyor ayrıca doğadaki kuşların sesini, rüzgarın akışını ve havayı daha güçlü sezgileyebiliyordu.</p><p>Köye döndüğünde ise geninler arasında ders niteliğinde ufak bir turnuva düzenlendiğinin haberi geldi. Yine çok heyecanlı bir hale bürünmüştü çünkü tekrardan kendisini kanıtlayabileceğine inanıyordu. Eşleşmeler sırasında @Shi Hyuga ile eşleşti, onu yeneceğinden kendi içerisinde çok emindi fakat dövüş başladığını andan itibaren ne kadar büyük bir yanılgıya düştüğünü fark etti, karşısında sanki bir genin yok ileri seviye bir chunin vardı. Tek bir kayde geçen hamle isabet ettiremeden müsabakayı kaybetti, bu onun aldığı ilk ciddi büyük yenilgiydi ve neye uğradığını şaşırdı ama bugünden itibaren anladı artık karşısındaki rakibe çok daha saygı göstermesi gerekiyordu kim olursa olsun ve kimseyi küçümsememesi lazımdı.</p><p>Kagami kendini tekrardan kütüphanenin tozlu rafları arasında buldu, yine gecenin bir vaktiydi. İşte orada aradığı doğa ile ilgili kitabı bulmuştu, kitabı kimonosunun arasında sıkıştırdığı gibi hastanenin çatıısına gitti burada uzun süre kitabı inceleyip araştırdıktan sonra aradığı ne aradığı yılanı ne de o türe benzeyen bir yılan ilgili bilgi bulamamıştı. Artık Rai sensei'in yanına gidip bunu paylaşması gerektiğini hissediyordu. Ertesi sabah olduğunu şans eseri Hokage binasının önünde rai ile denk geldi. Ona durumdan bahsetti ardından Rai onunla sohbete başladı. Rai-sensei ona daha önce hayvanlarla ilgili duymadığı çok önemli bilgiler verdi, yılanlarla fazla haşır neşir olmanın sonuçlarının ölüme kadar gideceğini ama aynı zamanda onlarla bir şekilde bağ kurmanın yolları olduğu üstü kapalı olsa da söyledi. Ardından Kagamiyi inanılmaz şaşırtacak bir şekilde bir anda Rai sensei büyük bir örümcek çağırdı kagami bu durum karşısında dona kalmıştı. Rai sensei doğdaki hayvanlarla bir şekilde bağ kurmanın yolları olduğunu söylemekle kalmayıp kanıtlamıştı. Bu olay kagaminin ilgisini çok daha net bir şekilde bu duruma çekti. Köye döndüğünde B görevi için genin arayan arkadaşı @Toshihiko Wakusaki ve beraber chunin olan @Junichi Kaori ile birlikte B seviye bir göreve çıktılar. Bu görevin zor olacağını biliyordu, görev esnasında elinden geleni yaptı ama çok kötü ve aşılamaz bir durumun içinde buldular bir anda kendilerini tam bu esnada Junichi sensei bir anda 3 kuyruklu olarak adlandırılan canavarı içinden serbest bırakarak bu durumdan kurtardı öğrencilerini.Kagami zaten yakın bir zamanda Rai sensei'nin doğadaki yaratıklar hakkında onlara söylediklerini ve gösterdiklerini aklından çıkaramazken ardından bir de bu durumu yaşadı. Görev bittikten sonra Junichi sensei onlara durumu açıkladı, kendisinin içine kuyruklu bir canavar mühürlendiği ve bu canavarla anlaşmak için ve onu zapt etmek için neler yaptığını paylaştı ve bu bilginin aralarında sır olarak kalacağına dair söz istedi.
                   Kısa sürede çok büyük bilgi seline maruz kalan Kagami Ren'in kafası çok karışıktı, ama köyündeki insanlara her anlamda yardım etmek için güçlenmesi gerektiğini farkındaydı ve bu yaşananlar shinobi dünyasında güç dengelerinin ne denli karmaşık olduğunu ona bir kere daha göstermiş oldu.</p></div><div class="figs manga"><figure class="fig tall" role="button" tabindex="0" data-lb-src="assets/image_baace1.jpg" data-lb-title="MANGA SAYFASI · DOĞA, TURNUVALAR &amp; 3 KUYRUKLU"><img loading="lazy" src="assets/image_baace1.jpg" alt="Doğa, Turnuva ve 3 Kuyruklu Manga Sayfası"><figcaption><span>MANGA SAYFASI · DOĞA, TURNUVALAR &amp; 3 KUYRUKLU</span><b>MANGA #03</b></figcaption></figure></div></div>
@@ -451,42 +575,42 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 </article>
 <article class="slide zap" id="kayit-4" role="group" aria-roledescription="slayt" aria-label="4 / 16">
   <span class="slide-num" aria-hidden="true">04</span>
-  <header class="slide-head"><div><span class="kicker">4. KARAKTER GELİŞİMİ · MADEN KEŞFİ &amp; SUNA S GÖREVİ</span><h3>Maden Bölgesi, Gizli Suna İstihbaratı ve Tokubetsu-Chūnin Reddi</h3></div><span class="badge">KAYIT #04 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">4. KARAKTER GELİŞİMİ · MADEN KEŞFİ &amp; SUNA S GÖREVİ</span><h3>Maden Bölgesi, Gizli Suna İstihbaratı ve Tokubetsu-Chūnin Reddi</h3></div><div class="slide-meta"><span class="badge">KAYIT #04 · 雷遁</span><span class="read">≈ 4 dk okuma</span><button type="button" class="copy" data-i="4"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Kagami, son aylarda öğrendiği yeni bilgiler ışığında maden bölgesini araştırmaya koyuldu. Konoha’nın ormanlarında gezerken bir yardım çağrısı duydu: @Yabe Bokoji, bir çatının kenarında kıyafeti takılmış halde kalmıştı. Kagami onu kurtarıp inmesine yardımcı oldu. Böyle rastgele zamanlarda yapılan iyiliklerin ve tanışılan insanların bir gün hayatında yeniden karşısına çıkacağına çok inanan bir shinobiydi.</p><p>Ormanın derinliklerine ilerleyerek maden bölgesine ulaştı. Madenin içinde ne aradığını bilmeden sağa sola bakınıyordu. Birkaç yılan izine rastlasa da aradığı büyüklükte bir yılanın izine rastlayamadı. Madenden çıkarken Konoha’dan gelen ders zilini duydu ve derse yetişmek için koşmaya başladı. Yine günlük derslerine girdi ve temel shinobi eğitimlerini almaya devam etti.</p><p>Sıkıcı derslerden birindeyken Hokage danışmanının gönderdiği, mühürle işaretlenmiş bir karga geldi. Kargadaki mesajda, acilen Hokage binasına gelmesi emrediliyordu. Bir anda inanılmaz heyecanlanan Kagami, sensei’den izin alarak Hokage binasının yolunu tuttu. Neye uğradığını anlamadan kendini @Akio Akasaki, @Gin Aburame, @Arata Fuma ve @Arata Yukira ile birlikte Hokage ofisinde buldu. Orada onlara S rütbesinde, gizli bir görev verildi: Sunagakure’ye gidip Kazekage’yi öğrenmek, köyün siyasi durumunu ve genel havasını değerlendirmek gibi bilgiler içeren bir istihbarat görevi.</p><p>Kagami çok şaşırmıştı. Neden bu kadar üst düzey bir görev için seçildiğini anlamamıştı, ancak o ortamda bunu sormaya cesaret edemedi. Tüm dikkatini Hokage danışmanının direktiflerine verdi. Binadan çıktıktan sonra Akio-san, görev hakkında konuşmak için onları ramenciye götürdü. Burada görevle ilgili kısa bilgiler verdi, herkesin birbiriyle tanışmasını sağladı ve görev sırasında birbirlerine nasıl yardımcı olabilecekleri hakkında kısa bir konuşma yaptı.</p><p>Ardından sabaha karşı göreve çıkmak üzere Tanrıça Vadisi’ne doğru yola koyuldular. Orada Suna’da tanınmamak için kıyafetlerini değiştirdiler ve Hokage binasında verilen maskeleri taktılar. Sonrasında görev hakkında daha ayrıntılı bir toplantı yaptılar ve Suna’ya gezgin bir tüccar ailesi olarak gitmeye karar verdiler. Kagami’ye burada “Kar” takma adı verildi. Hazırlıklarını tamamlayıp Suna’ya doğru yola çıktılar.</p><p>Çimen Ülkesi’ne geldiklerinde, tüccar rolünü sürdürmek amacıyla elindeki iki adet algılama parşömenini Akio’ya verdi ve orada ticaret yaptılar. Suna’ya vardıklarında gözlerine inanamadı: burası Konohagakure gibi sakin ve düzenli değil, tam tersine kaos ve karmaşa içinde bir köydü. Köyün içinde, güvenliği “Kuklacı” adındaki birinin sağladığını gördü. Ardından Akio-san ile birlikte polis eşliğinde Kazekage binasına alındılar. Gerekli istihbaratı edindikten sonra Konoha’ya dönüş yoluna koyuldular.</p><p>Dönüş yolunda, Çimen Ülkesi’ndeyken, ticaret sırasında Suna’nın üst düzey yöneticilerinden biri onlara bir eser vermişti ve bu eserin suya atılması gerekiyordu. Akio eseri suya attıktan sonra yola devam ederlerken Kagami hızlıca o eseri alıp çantasına koydu. Bu, ilk defa bir emre karşı gelişiydi. Nedeni, eser üzerinde bir çakra izi veya araştırılabilecek başka bir iz olabileceğini düşünüp onu mühür birimine teslim etmekti. Ancak bunu yaparken çok yanlış bir şey yaptığını fark etti; çünkü bir genin aklına gelen bu fikir, takımındaki chunin komutan yardımcısı Akio Akasaki’nin zaten çoktan düşündüğü bir şey olmalıydı.</p><p>Başlarına bir olay gelmeden ve kayıp vermeden kervana kadar ulaştılar ve güvenli bir şekilde Konoha topraklarına girdiler. Çantasında Akio'nun attığı eser olduğu için kendini çok gergin hissetmeye başladı ve kampa döndüklerinde yaptığı şeyin yanlış olduğunu düşünerek Akio-san'a bu durumu söyledi. Emrine itaatsizlik yaptığını duyan akio o an çok sinirlendi ve Kagamiye ufak bir ders vermek için sadece tek bir hafif vuruşla Kagamiyi metrelerce geriye fırlattı. Bu vuruş canını acıtmak için değil yaptığı itaatsizliğin ileriki rütbelerde ona ne kadar sıkıntı verebileceğini hatırlatmak amaçlıydı.</p><p>Kampta üstlerini değiştirdikten sonra hiç vakit kaybetmeden Konoha hokage binasına gittiler. Görevlerini başarılı bir şekilde gerçekleştirdiğini bildirmek üzere Hokage ofisine çıktılar. Burada görev raporunu kimin verileceğini soruldu. Kagami sıraya geçmeye çalışırken öne çıktığı zannedilerek raporu onun sunmasını istediler. Şaşkın ve heyecanlı bir şekilde kalan Kagami raporu sunmaya başladı ama daha en başında Kazagake demesi lazımken Hokage dedi ve Hokage danışman yardımıcısı onu uyurarak geriye çekilmesini istedi raporu Akio'ya sundurttular. Akio-san görev raporunu başarılı ile sunduktan sonra sıra ödüllere geçti. Hiç beklemediği bir şekilde Tokubetsu-Chuninliğe terfi edildi. Bu duruma inanılmaz şaşırmıştı çünkü bu tahmin bile edemeyeceği bir ödüldü daha 12 yaşında olmasına rağmen böyle bir rütbenin altında ezilmek istemiyordu. Hokage binasından çıktıktan sonra Akio-san'ın yanına giderek bu rütbe için gereksinimlerine ne olduğunu ve nasıl altından kalkabileceği yönünde sorular sordu. Akio ile sohbetlerinden sonra chunin kıyafeti almak için terzinin yanına gitti tam bu sırada arkasında Hokage Danışmanı belirdi ve kendisiyle konuşmak istediğini söyledi. Konuşma esnasında bu rütbenin altından kalkıp kalkmayacağı hakkında soru sordu, Kagami bu rütbe için kendisini hazır hissetmediğini ve arkadaşlarının arasında farklı bir gözle bakılabileceğinden korktu ve rütbesini Onaylı Genin seviyesine düşürülmesini istedi. Bu hareket anlayışla karşılandı ve rütbesi düşürüldü.</p><p>Bu zorlu rütbede böyle bir zorlu görevi başarılı ile tamamlayan Kagami artık kendine daha çok güveniyor ve yoluna çok daha emin adımlarla devam etmeye başlamıştır.</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_baad40.jpg" data-lb-title="SUNA İSTİHBARAT GÖREVİ · &quot;KAR&quot; TAKMA ADI"><img loading="lazy" src="assets/image_baad40.jpg" alt="Suna İstihbarat Görevi Maskeli Shinobi"><figcaption><span>SUNA İSTİHBARAT GÖREVİ · &quot;KAR&quot; TAKMA ADI</span><b>GÖRSEL #04</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-5" role="group" aria-roledescription="slayt" aria-label="5 / 16">
   <span class="slide-num" aria-hidden="true">05</span>
-  <header class="slide-head"><div><span class="kicker">5. KARAKTER GELİŞİMİ · ÜÇLÜ TAKIM, MADEN GENJUTSU&#x27;SU &amp; HAFIZA KAYBI</span><h3>Kenjutsu-Raiton Üçlüsü, Gece Madeni ve Satomi&#x27;nin Kurtarışı</h3></div><span class="badge">KAYIT #05 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">5. KARAKTER GELİŞİMİ · ÜÇLÜ TAKIM, MADEN GENJUTSU&#x27;SU &amp; HAFIZA KAYBI</span><h3>Kenjutsu-Raiton Üçlüsü, Gece Madeni ve Satomi&#x27;nin Kurtarışı</h3></div><div class="slide-meta"><span class="badge">KAYIT #05 · 雷遁</span><span class="read">≈ 2 dk okuma</span><button type="button" class="copy" data-i="5"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body"><div class="prose"><p>Kagami son yaşananlardan sonra çok etkilense de shinobi hayatına düzgün bir şekilde devam etmek için elinden geleni yapmaktadır. Görevlerini en kısa sürede bitiyor, derslerine oldukça yoğun ilgiyle takip edip derste de söz alarak sorulan soruları cevaplıyordur. Derslerden sonra Kota ile antrenman sahasında antrenman yapmak için gittiklerinde sahada başklarının olduğunu fark ettiler ve kimin sahayı kullanacağına dair ufak bir tartışma yaşadılar, bunu kısa bir antrenman dövüşü ile çözmeye karar verdiler. Tam bu sırada orada olan @Raku Teki de bu sohbete kulak misafiri olup bu antrenman maçına katılmayı teklif eder. Üçe üç bir antrenman maçına başlarlar, Raku'nun katon elementine hakimliği, Kota'nın suiton ile yatkınlığı ve Kagami'nin kejutsu raiton karışımı dövüş stiline karşı koyamazlar ve karşı takım antrenmanı kaybeder. Bu üçlü birliktelikten çok etkilenirler ve bundan sonra bu takım işini sık sık yapmaya karar verirler. Havanın kararmasına yakın Kagami, maden bölgesinin yakınlarındaki tepelik bir alanda meditasyon yapmayı sürdürmek üzere köyün dışına çıkar. Burada zamanın nasıl geçtiğini fark etmez ve meditasyonu bittikten sonra kapıların kapanma saatinin geçtiğini fark eder. Ardından hazır maden bölgesine yakın olduğu için gece geç saatlerde madene girmeye karar verir. Tam madene girdiği esnada karşısına maskeli bir adam çıkıp çok kalın ve sert bir ses tonuyla ona "çabuk içeri geçip yüzünü duvara daya" der. Karşındaki adamdan son derece korkan Kagami adeta büyülenmiş bir şekilde adamın dediğini yapar ve madenin derinliklerine doğru ilerler, madenin derinlerine geldiği sırada bir sürü maskeli adamla karşılaşır ve onlar Kagami gördüğü gibi kılıçlarını çekip Kagami doğrultup onun neden bu saatte burada olduğunu sorgulamaya başlar. Kagami klasik yılan hikayesini anlatır, maskeli adamlar ona pek inanmasa da madenin dışarısını çıkartır ve bir maskeli adam Kagami üzerinden çok güçlü genjutsu uygular.</p><p>Bunun ardından Kagami o bir kaç saatte yaşadığı her şeyi unutarak köyüne doğru yola çıkar ama başı çok dönmektedir ve orada nasıl olduğunu hatırlayamaz, tam köyün girişine gelirken yığılıp kalır. Ardından sabah kapılar açana kadar hareketsiz bir şekilde baygın halde yatar. Sabah olduğunda @Satomi Sugino onu köyün girişinde bulup sırtına alıp hastaneye yetiştirir. Burada tedavisini olduktan sonra bilinci kendine gelir ama hiçbir şey hatırlamaz. Bir kaç saat sonra fiziksel olarak bir sorunu olmadan normal bir şekilde eğitimlerine devam eder.</p><p>Kota ile birlikte B seviye göreve çıkmayı beklerken görevci ablanın orada, @Misaki Tanaki ve @Sakai Gondo ile karşılaşırlar, onlar da B seviye görev için senseilerini beklemektedirler. Uzun bekleyişlerin ardından sıkılan ekip Sakai'nin önerisi üzerine köyün içerisinde sessiz sakin ama doğayla iç içe bir yer meditasyon mekanına bakmaya doğru yola çıkarlar. Burada güzel bir sohbet geçirdikten sonra arkadaşlıklarının pekiştiğini hisseder.</p><p>Uzun ve yorucu bir ayın ardından Kagami ile Kota her zaman buluştukları Kage binasının karşısındaki evin çatısında hoş bir sohbet edip gelecek hakkında konuşurlar.</p></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-6" role="group" aria-roledescription="slayt" aria-label="6 / 16">
   <span class="slide-num" aria-hidden="true">06</span>
-  <header class="slide-head"><div><span class="kicker">6. KARAKTER GELİŞİMİ · HOKAGE İNDRA&#x27;NIN KAYBI &amp; ÇAKRA EMİLİMİ</span><h3>Konoha Çanları, Kenjutsu Dojosu Hedefi ve Kuşun Çakrasının Tükenişi</h3></div><span class="badge">KAYIT #06 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">6. KARAKTER GELİŞİMİ · HOKAGE İNDRA&#x27;NIN KAYBI &amp; ÇAKRA EMİLİMİ</span><h3>Konoha Çanları, Kenjutsu Dojosu Hedefi ve Kuşun Çakrasının Tükenişi</h3></div><div class="slide-meta"><span class="badge">KAYIT #06 · 雷遁</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="6"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Kagami güne çok yoğun antrenmanlar ve sıkı derslerle başladı. Tempolu bir şekilde shinobi eğitimini sürdürdüğü esnada Konoha'nın çanları çalmaya başladı ve herkesi ivedi bir şekilde mezarlık alanına gelmesi istendi. Oraya gittiğinde gözlerine inanamadı çünkü karşısında Indra Uchiha'nın naaşı duruyordu, evet Hokage Indra ölmüştü! Bu olayın şokunu atlatamayan Kagami cenaze töreni sırasındaki konuşmalardan da etkilenerek kendisinin nasıl acımasız ve beklenmedik bir dünyada olduğunu tekrardan hatırladı, bu ölüm onu o kadar yıkmıştı ki o ilahi gücü ve asla yenilmeyecek gibi gözüne gelen Indra Uchiha'nın da bir ölümlü olduğunu en acı şekilde anladı.</p><p>Sıradan geçen eğitim günlerinin ardından Hokage binasını orada karşılaştığı @Kuroame Hoshigaki ile sohbetinde kendisinin yeni bir kenjutsu dojosu kurduğunu ve buna katılmak isteyip istemediğini sordu. Bu haberi alan Kagami çok heyecanlandı çünkü kendisi katanasına çok bağlı ve kenjutsu üzerinde ustalaşmak isteyen bir genindi ama şöyle bir engel vardı önünde bu dojoya seçimler yapılarak sınırlı kişi alınacaktı, işte karşısında aşması gereken gerçek bir engel burada artık takılmaması ve ilerlemesi gerekiyordu tüm odağını bunun üzerine vermeye başladı.</p><p>Dojo alımları haberinden sonra istikrarlı kenjutsu antrenmanlarını yaptıktan sonra her zaman meditasyon yaptığı yere giderek burada yine kendi kendine çakra hakimiyeti ve meditasyon üzerine çalışmaya başladı. Tam bu esnada omzuna bir kuş konuda ve meditasyon halinde olduğu için o kuşun çakrasını hissetmeye başladı. Gözlerini açıp kuşu elini alıp severken çok tuhaf ve acı dolu bir şey yaşadı. Kuşun içindeki çakrayı parmaklarından kendisine aktığını hissetti ve bir süre sonra kuşun içindeki tüm çakrayı emerek kuşun ölümüne yol açtı. Bu duruma çok şaşırdı ve ne yapacağını bilemeyerek olduğu yerden uzaklaştı. Belki de Kagami Ren'in içinde yeni bir şeyler doğuyordu.</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bab02c.jpg" data-lb-title="DOĞA &amp; ÇAKRA HAKİMİYETİ · KONOHAGAKURE"><img loading="lazy" src="assets/image_bab02c.jpg" alt="Hokage Kayalıkları Karşısında Doğa ve Çakra Meditasyonu"><figcaption><span>DOĞA &amp; ÇAKRA HAKİMİYETİ · KONOHAGAKURE</span><b>GÖRSEL #06</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-7" role="group" aria-roledescription="slayt" aria-label="7 / 16">
   <span class="slide-num" aria-hidden="true">07</span>
-  <header class="slide-head"><div><span class="kicker">7. KARAKTER GELİŞİMİ · CHŪNİNSİZ B GÖREVİ &amp; ÖZGÜVEN</span><h3>Kaçak Shinobilere Karşı Kenjutsu-Raiton Saldırısı ve Dönüm Noktası</h3></div><span class="badge">KAYIT #07 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">7. KARAKTER GELİŞİMİ · CHŪNİNSİZ B GÖREVİ &amp; ÖZGÜVEN</span><h3>Kaçak Shinobilere Karşı Kenjutsu-Raiton Saldırısı ve Dönüm Noktası</h3></div><div class="slide-meta"><span class="badge">KAYIT #07 · 雷遁</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="7"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body"><div class="prose"><p>Bugün Kagami için çok sıradan bir gün olarak geçiyordu. D ve C seviye görevlerini yapıyor, gündelik derslerine katılıyor, arkadaşlarıyla sosyalleşiyor ve köyde daha iyi bir shinobi olmak için senseilerine ve köy halkına karşı her zaman güvenilir olmaya çalışıyordu. Genzo-sensei önderliğinde  @Akayama Nagagumi ve @Toshihiko Wakusaki beraber B seviye bir göreve çıkmak için Konoha köy kapısının önünde beklerken Genzo-san'ın aniden ortaya kaybolması ile birlikte 2 tane genin arkadaşıyla elinde bir görev kartı varken ortada kalmıştı.</p><p>Bir süre Genzo-san'ın ortaya çıkmasını beklerken görev yerine doğru da yola çıktılar, görev bölgesine geldikten sonra ise aralarında ufak bir tartışma yaşandı. Bu tartışma B seviye bir görevin yanlarında chunin olmadan yapmanın ne kadar tehlikeli ve yasak olduğu hakkındaydı ama Kagami kendisine güveniyordu ve arkadaşlarını bir şekilde ikna etmeyi başardı. İlk defa yanlarında üst rütbe bir shinobi olmadan bu derece tehlikeli bir göreve girişiler. Ardından kaçak ninjalar belirmeye başladı ve Kagami hiç tereddüt etmeden katanasını kınından çıkartıp çakrasını yoğunlaştırdığı gibi raiton tekniklerine kullanarak bu gruba saldırdı arkasından da Toshihiko'da katıldı ve ninjaları bir anda alt ettiler. Bu olanlara çok şaşırmıştı çünkü kendi gücünün arttığını ve de bu seviye bir görevi tek başına yapabileceğini öğrenmişti. Bugün onun için büyük bir dönüm noktası niteliğindeydi bundan sonra artık omuz omuza savaştığı arkadaşları ve kendine olan kocaman güveni ile shinobi yoluna devam edecekti.</p></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-8" role="group" aria-roledescription="slayt" aria-label="8 / 16">
   <span class="slide-num" aria-hidden="true">08</span>
-  <header class="slide-head"><div><span class="kicker">8. KARAKTER GELİŞİMİ · ŞELALE DENGE TESTİ &amp; İÇSEL YOLCULUK</span><h3>Kütük Üzerinde Tek Ayak, &quot;En Yakın Arkadaş&quot; Sorusu ve Çakra Emilimi İtirafı</h3></div><span class="badge">KAYIT #08 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">8. KARAKTER GELİŞİMİ · ŞELALE DENGE TESTİ &amp; İÇSEL YOLCULUK</span><h3>Kütük Üzerinde Tek Ayak, &quot;En Yakın Arkadaş&quot; Sorusu ve Çakra Emilimi İtirafı</h3></div><div class="slide-meta"><span class="badge">KAYIT #08 · 雷遁</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="8"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Genzo-san tüm öğrencilerine birer karga yollayarak onları köyün dışında şelalenin oraya bir düşünce denge eğitimine çağırdı. Burada fiziksel açıda zorlanırken zihinsel bir testten geçmeleri istendi. Şelalenin ortasına dikilen uzun ve ince kütüklerin üzerinde tek ayak üzerinde durmaları istendi burada tek ayağının üzerinde gözleri kapalı aşırı dengeli bir şekilde duran Kagami testin fiziksel kısmını geçtiğini düşünüyordu ama tam bu sırada Kawanari-san gelerek ona bir soru sordu.</p><p>"Bir görev sırasında köyün için en yakın arkadaşını öldürür müsün?"</p><p>Bu soruya cevap vermekte zorlansa da Kagami net bir şekilde "Öldürürüm." cevabını verdi. Kawanari-san sorusunu tekrar etse de Kagami aynı cevabı tekrarladı. Kawanari bir sonraki öğrenciye doğru ilerlerken arkasından @Yura Hanakai geldi ve onu tek ayak üzerinden düşürmek için bir anda Raiton tekneği kullandı buna rağmen dengesini koruyan Kagami testi kendi içinde başarılı bir şekilde geçti fakat kendisine iletilen o soruya takılı kalmıştı. Gerçekten köy içinde sevdiklerini öldürebilir miydi? Sanırım evet çünkü Kagami için köy ve içindeki sivillerin korunması en önemli şeydi. Onun için Konohagakure bir evdi ve köy için hem ölür hem öldürür yine bu sorunun cevabını verirken kalbinin derinliklerinde bir yerde bir şey acıdı.</p><p>Eğitim ardından Genzo-san öğrencileri etrafına toplayıp konuşma yapmak istedi ama Kagami, Genzo'ya anlatacağı özel bir konu için kendisini kenara çağırdı ve geçen gün meditasyon sırasında başına gelen olayı anlattı. Kuşun eline konduğunu ve çakrasını emerek onun canını aldığı o hadiseyi anlattı. Genzo-san bu konu hakkında bir bilgiye sahip olmadığını ama köy kütüphanesinde bu konu hakkında bir şeyler olabileceğini sordu ve önümüzdeki günlerde de bu konu hakkında bilgi sahibi olan birisi varsa kendisine yönlendireceğini söyledi.</p><p>Şu sıralar çok sakin ve içsel yolculuğuna çıktığı dönemlere girdiğini hisseden Kagami eğitimlerine de ara vermeden shinobi yolu hakkında kafasında soru işaretleri oluşmaya başladığını hissetti.</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bab4fd.jpg" data-lb-title="ŞELALE DÜŞÜNCE &amp; DENGE EĞİTİMİ"><img loading="lazy" src="assets/image_bab4fd.jpg" alt="Yağmurlu Şelale Üzerinde Tek Ayak Denge ve Düşünce Eğitimi"><figcaption><span>ŞELALE DÜŞÜNCE &amp; DENGE EĞİTİMİ</span><b>GÖRSEL #08</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-9" role="group" aria-roledescription="slayt" aria-label="9 / 16">
   <span class="slide-num" aria-hidden="true">09</span>
-  <header class="slide-head"><div><span class="kicker">9. KARAKTER GELİŞİMİ · KENJUTSU MASTER</span><h3>Mesafe, Denge, Zamanlama · 35 KG Doton Kılıç ve Riki&#x27;nin Dersleri</h3></div><span class="badge">KAYIT #09 · 剣術</span></header>
+  <header class="slide-head"><div><span class="kicker">9. KARAKTER GELİŞİMİ · KENJUTSU MASTER</span><h3>Mesafe, Denge, Zamanlama · 35 KG Doton Kılıç ve Riki&#x27;nin Dersleri</h3></div><div class="slide-meta"><span class="badge">KAYIT #09 · 剣術</span><span class="read">≈ 2 dk okuma</span><button type="button" class="copy" data-i="9"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Köydeki derslerime girmiş gündelik D ve C seviye görevlerimi yaptıktan sonra köyde aylak aylak gezerken @Kazuma Senju  B seviye görev yapmayan geninler ararken bana denk geldi ve göreve katılmak isteyip istemediğimi sordu. Bir senju klan üyesini bu teklifini asla reddedemezdim ve can atarak göreve katıldım. Basit geçen B seviye görevin ardından Kenzuma-sanla muhabbet ettikten sonra @Kuroame Hoshigaki 'nin yaptığı kenjutsu dojosu seçmesine katılmam gerektiğini ileterek yanından ayrılmam gerektiğini söyledim ama şansa bak ki Kenzuma-san'da o dojodaki sensilerden biriymiş ve oraya beraber gidebileceğimizi söyledi.</p><p>Köy arenasında toplandıktan sonra kenjutsu dojosunun yolunu tutmak üzere ben ve aşağı yukarı 15 genin denizin arasına gizlenmiş bir mağarada bulunan kenjutsu dojosuna vardık burada ilk öğrendiğim şey Kenjutsu'nun 3 temel ülkesi oldu.</p><p>Mesafe<br/>
                   Denge<br/>
@@ -495,49 +619,49 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
 </article>
 <article class="slide zap" id="kayit-10" role="group" aria-roledescription="slayt" aria-label="10 / 16">
   <span class="slide-num" aria-hidden="true">10</span>
-  <header class="slide-head"><div><span class="kicker">10. KARAKTER GELİŞİMİ · ÖFKE - KEDER - BUHRAN</span><h3>Orman Suyu, Hamam Ruhu ve Yorin Mugen İhaneti Sarsıntısı</h3></div><span class="badge">KAYIT #10 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">10. KARAKTER GELİŞİMİ · ÖFKE - KEDER - BUHRAN</span><h3>Orman Suyu, Hamam Ruhu ve Yorin Mugen İhaneti Sarsıntısı</h3></div><div class="slide-meta"><span class="badge">KAYIT #10 · 雷遁</span><span class="read">≈ 2 dk okuma</span><button type="button" class="copy" data-i="10"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body"><div class="prose"><p>@Kazuma Senju tekardan beni @Genjiro Tsuranagi ve @Akayama Nagagumi 'yi B seviye göreve çıkardı. Artık B seviye görevler görece basit gelmeye başlamıştı, buradaki kaçak shonibileri adete biçebiliyordum. Görev bittikten sonra savaş yeteneklerimizi test atmak amacıyla sırayla Kazuma-san'a saldırdık ve bize nerelerde eksik kaldığımızı söyledi. Kenjutsu konusunda ilerlediğimi söyledi ve gayet başarılı olduğumu belirtti ama Raiton konusunda geri kaldığımı ve gelişmem gerektiğini belirtti.</p><p>Görevin ardından ninja yolumuz hakkında sohbet ederek köye geri döndük. Köye döndüğümüzde bize senju klan evini gösterdi sonrasında köy hamamına ilerledik. Burada uzun süredir duymadığım hisleri duydum tüm shinobi dünyasının ağırlığı ve kasvetini arkada bırakarak gönlümüzce dans edip eğlendik. Görev sonrası hamama girip temizlenirken Kazuma-san bize kendi yaptığı Orman Suyu  adlı içkiden ikram edip içerken bir anda yokluktan bir ses geldi " BURADAN ÇIKIIIN " hamam'ın hayaleti bize seslendi ve buradan acilen çıkmamız gerektiğini söyledi, Kazuma-san hamam ruhuyla konuşarak onun kim olduğunu öğrenmeye çalıştı ama bir anda karga gelerek acilen çağırıldı ve bu görevi bize devretti. Ardından tam ruhla konuşurken @Kesshin Hagame geldi ve bize bu ruhun büyük dedesi olduğunu söyledi. Biraz konuşup ruhu tanımaya başladıktan sonra onu sinirlendirmemek için hamamdan çıktık. Görevin ardından yaralarımı iyileştirmek için medikal birimlerin yanına uğrayıp tedavi olurken bir anda gördüğüm şeyler karşısında gözlerime inanamadım. Akuma-san gelmişti ve göğsünde pençe şeklinde derin bir yara vardı. Genjiro dizlerinin üzerine çökmüş ağlıyordu ona olan biteni sordum o da tam bilmiyordu. Akayama bana bir karga gönderdi ve köy kapısına çağırdı. Öğrendiklerim karşısında tekrardan şok geçirmiştim. Yorin mugen köye ihanet edip Hokage-Sama'yı öldürmeye çalışmış ve kendisine maskeli özel bir birim kurmuş aynı zamanda Sunagakure ajani olduğu hakkında biilgiler edindim. Hem bu olaya çok sinirlenmiş hem de çok kafam karışmıştı. Sürekli köyde büyük klanların siyasi oyunları yüzünden Konoha zayıflıyor ve iç çatışmalarından dolayı düzen sağlanamıyordu.</p><p>Hiçbir chunin olan biten hakkında geninlere açıklama yapmıyordu aksine bizi salak yerine koyup bir şey yok bir şey yok diyerek geçiştirmeye çalışıyordu. Daha olayların şokunu atlatamamışken ders zili çanları çaldı. Bize derste bir açıklanır umudu ile derse koştum ama çocuk uyutur gibi bize giriş seviyesi çakra dersi verildi. Bu duruma çok sinirlendim bizler konohanın birer genini olsak da aynı zaman da askerleriyiz de dersin teorik kısmı bittikten sonra pratik kısmına geçerken ilk defa asla yapmayacağım bir şey yaptım ve dersten kaçtım. Konoha'nın iç yönetiminde iyi şeyler olmadığına artık emindim ve bir şeylerin de düzelmesi lazımdı.</p></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-11" role="group" aria-roledescription="slayt" aria-label="11 / 16">
   <span class="slide-num" aria-hidden="true">11</span>
-  <header class="slide-head"><div><span class="kicker">11. KARAKTER GELİŞİMİ · GÖLGE KAGE · ÇELİĞİN İRADESİ · GENİN BİRLİĞİ</span><h3>Siyasi Gölge, 3&#x27;e 3 Takım Uyumu ve Raiton: Jinrai Senbon</h3></div><span class="badge">KAYIT #11 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">11. KARAKTER GELİŞİMİ · GÖLGE KAGE · ÇELİĞİN İRADESİ · GENİN BİRLİĞİ</span><h3>Siyasi Gölge, 3&#x27;e 3 Takım Uyumu ve Raiton: Jinrai Senbon</h3></div><div class="slide-meta"><span class="badge">KAYIT #11 · 雷遁</span><span class="read">≈ 2 dk okuma</span><button type="button" class="copy" data-i="11"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p class="sub secondary">Gölge Kage</p><p>Uzun arada sonra @Genzo Kagetsu sensei ve @Akayama Nagagumi ile B seviye görev çıktık. Her geçen gün bu B seviye görevler daha da kolaylaşıyor benim için. Görevi başarıyla tamamladıktan sonra köyü tepeden gören bir yükseklikte Genzo-san ile köyün son olan biten olayları hakkında konuştuk. Öğrendiğim şeyler beni pek de şaşırtmadı @Yorin Mugen-sama ile Hokage sama aslında Kagelik için bir duelloya tutuşmuşlar ama işin sonunda bir şekilde Yorin-san hain ve suna ajanı ilan edilmiş. Köyün içerisinde dönen siyasi oyunlardan sıkılmış olsam da mevcut köy idaresinin daha güçlü bir shinobide olmaası fikri aklıma daha çok yatmıştı ve bir noktada Yorin-san'ın hakkının yendiğini düşünüyorum. Bu koşullarda fikrimi açıkça dile getiremesem de olan olayları gözlemleyip köyün gidişatına göre bir pozisyon almam sanırım en doğrusu olacaktır. Bu yaşımda bu kadar köy siyasetini bilmem ve istikrarsız bir konohada yaşamak içimi oldukça huzursuz ediyor.</p><p class="sub secondary">Çeliğin İradesi</p><p>Köye döndükten sonra antrenman alanında @Toshihiko Wakusaki ile karşılaştık, antrenman sahası oldukça kalabalıktı. Bu sırayı beklemeye hiç niyetim yoktu aklıma bir fikir geldi karşıda sohbet eden 3 tane yeşil taytlı genin vardı onlara 3 e 3 antrenman yapmayı teklif ettik, başta birazcık yanaşmasalar da bu teklife sonrasında teklifimizi kabul ettiler. İnsanlar sürekli 1 e 1 antrenman yapıyor ama gerçek bir savaş durumunda takım halinde hareket edip uyum yakalamak bence en önemli şeylerden biridir. Belki de bu köy için ileride @Akayama Nagagumi ve @Toshihiko Wakusaki ile sırt sırta dövüşeceğim için onların stilini de kavramak ve savaşımızı bir ahenk içerisinde uygulamamız lazımdı. Antrenman başladı, ben ve Akayama kenjutsu stillerimiz benzer olduğu için doğal bir uyumumuz vardı ama bizim stilimizi tamamlayan Toshihiko-kun oldu. Karşımızdaki rakipleri basit bir şekilde yendikten sonra antrenman alanından gururlu bir şekilde uzaklaştık. Artık genin rütbesini fazlasıyla taşıyıp sonlarına doğru geldiğimizi hissetmeye başlamıştım.</p><p class="sub">Genin Birliği</p><p>Son yaşanan olaylardan sonra köyde geninlerin eğitimleri aksamaya başlamıştı bunu herkes farkındaydı. Köyde gezinirken köy kapısının yakınlarında geninler arasında bir antrenman kulübü kurulacağı tarzında haberler duydum. Kapıya gittiğimde @Riki Homichi ve @Gintaro Fukami önderliğinde taijutsu ve kenjutsu antrenmanı yapmak için bir ekip kurduklarını gördüm. Riki zaten tanıdığım bir kenjutsucuydu ve nasıl genin olduğunu hala anlamadığım biriydi çünkü dövüş kabiliyeti çok ileri düzeydedi bence. Köyün dışarısında ufak bir antrenman alanında kenjutsucular ve taijutsucular olarak ikiye ayrılıp antrenman yapmaya başladık. Riki raiton ve kenjutsu konusunda ustalıklarını yeni katana kullanmaya başlamış kişilere öğretti, bu temel seviye bilgileri ben zaten biliyordum. Rikiye raiton üzerinde bir kaç soru sordum ve bana katanamı sallarken nasıl Raiton: Jinrai Senbon kullanabileceğimi gösterdi, kendime yeni bir teknik daha katmıştım artık kenjutscum konusunda çoğu kişiden daha ileri seviyeye geldiğimi hissetmeye başlamıştım.</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bab845.jpg" data-lb-title="GÖLGE KAGE · BAKIŞ"><img loading="lazy" src="assets/image_bab845.jpg" alt="Uçurum Kenarında Takım Sohbeti"><figcaption><span>GÖLGE KAGE · BAKIŞ</span><b>GÖRSEL #11A</b></figcaption></figure><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bab867.jpg" data-lb-title="ÇELİĞİN İRADESİ · ARENA"><img loading="lazy" src="assets/image_bab867.jpg" alt="Arenada Karşılaşma ve Takım Dizilimi"><figcaption><span>ÇELİĞİN İRADESİ · ARENA</span><b>GÖRSEL #11B</b></figcaption></figure><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bab8a1.jpg" data-lb-title="GENİN BİRLİĞİ · KEŞİF"><img loading="lazy" src="assets/image_bab8a1.jpg" alt="Su Kenarında Sessiz Durum Değerlendirmesi"><figcaption><span>GENİN BİRLİĞİ · KEŞİF</span><b>GÖRSEL #11C</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-12" role="group" aria-roledescription="slayt" aria-label="12 / 16">
   <span class="slide-num" aria-hidden="true">12</span>
-  <header class="slide-head"><div><span class="kicker">12. KARAKTER GELİŞİMİ · ÇAKRA GİZLEME, KAPI NÖBETİ &amp; CHŪNİN ADAYLIĞI</span><h3>10 KG Ağırlıklar, Suna&#x27;ya Karşı Kapı Savunması ve Genzo&#x27;nun Varlık Silme Tekniği</h3></div><span class="badge">KAYIT #12 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">12. KARAKTER GELİŞİMİ · ÇAKRA GİZLEME, KAPI NÖBETİ &amp; CHŪNİN ADAYLIĞI</span><h3>10 KG Ağırlıklar, Suna&#x27;ya Karşı Kapı Savunması ve Genzo&#x27;nun Varlık Silme Tekniği</h3></div><div class="slide-meta"><span class="badge">KAYIT #12 · 雷遁</span><span class="read">≈ 3 dk okuma</span><button type="button" class="copy" data-i="12"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Haftaya her zamanki gibi arkadaşlarımla antrenman yapıp gelişimimi sürdürmek amacıyla köyün dışında yüksek bir tepede antrenman yapmak üzere köyden ayrıldık. Köyden ayrılırken Genzo-san'ın ben istirahat ederken çakra gizleme konusunda Akayama ve Toshihikoya teorik olarak öğrettiği teknikten bahsettiler. Çok ilgimi çekmişti çünkü bugüne kadar her zaman çakramı yaymak için meditasyonlar yapmıştım, bu sefer bunun tam tersi bastırmak ve varlığımı gizlemek için çalışmam gerektiğini öğrendim. Tepeye vardığımızda hep beraber meditasyon yaparak çakramızı bastırmaya ve sönümlemeye çalıştık. Bu antrenmanda ilk denememde başarılı olamadım aşırı derece mide bulantısı ve soğuk terleme etkisi yarattı, ben de meditasyonumu yarıda keserek fiziksel antrenmanımı ve kenjutsu becerilerimi geliştirmek üzere bölgede çalışmaya başladım. Kenjutsu dojosunda olduğumdan dolayı bunları yaparken bileklerim 10'ar kiloluk ağırlıklar takılıydı. Artık kendimi eskisine göre daha kuvvetli hissetmeye başlamıştım ve vuruşlarım çok daha keskinleşmeye başladı.</p><p>Ardından köye döndüğümüzde kapıda Konoha'nın tüm rütbelilerinin ve büyüklerinin olduğu bir topluluk gördük. Suna ile olan savaşımızda ard arda aldığımız mağlubiyetlerden sonra Sunagakure jonin ve chuninleri Tanrıça Vadesine kadar gelmişlerdi ve topraklarımızı savunmak için köyümüzde büyük bir güç toplanmıştı. İvedilik bir şekilde köyden çıkan üst rütbelilerimizin ardından köyde sadece bir kaç chunin kalmıştı. Bu durum beni çok rahatsız etti ve hemen @Riki Homichi-kun'a karga yolladım "Toplayabildiğin kadar bileğine güvendiğim tüm adamları topla".</p><p>Çok vakit geçmeden Riki-kun ve arkadaşları köy kapısının etrafında toplanıp köyümüze gelecek olası tehditlere karşı savunma yapmak maksadıyla nöbet tutmaya başladık. Bizi gören diğer geninler de yanlarımızda saf tutmaya başladı. Kapıdaki diğer chuninler bizi görüp yanımıza geldi ve dağılmamızı söyledi ama biz reddettik ardından madem bu kadar durmak istiyorsunuz durun bakalım bu kapıdan içeri kuş uçmasın dendi. Uzun bir nöbetin ardından çevre yerleşkelerden gelen haberlere göre Konoha kuvvetleri Sunagakureli askerleri ezici bir üstünlükle yendiğini haberini aldık. Bu sevinçli haberle beraber tüm geninler olarak kahraman Konoha joninlerimizi karşılamak için köyün girişinde şaşalı bir giriş düzeni aldık. Aldığımız haberlere göre @Makumo Aksaki-san suna birliklerinin çoğunu tarumar ederek bu zafere önderlik etmiş. Köye geldiği gibi "Akio-samaaaaa" diye bağırarak tüm geninlerin coşkunu ateşledik ve Akio samanın etrafına toplanarak kutlamara başladık.</p><p>Büyük bir kutlamanın ardından @Kuroame Hoshigaki -san ile kenjutsu dojosunda az kişiyle eğitim yapmaya gittik. Buradaki eğitimde ikişerli gruplar halinde Kuroame-san'a karşı hünerlerimizi gösterdik. İlk aşamayı geçtikten sonra kazananlar arasında mini bir turnuva düzenlendi bu turnuvada elendik maalesef. Hala kendimden çok daha güçlü geninlerin olduğunu farkındaydım ama çalışmalarıma asla ara vermeden güçlü bir Kenjutsu Usta olmak için emin adımlarla çalışmalarıma devam etme isteği içimdeki ateşte daha da harlandı.</p><p>Köye dönmemizin ardından artık bitkin haldeydim biraz yıkanıp kendime gelmek için Akayama ve Toshihiko ile hamama gittik. Hamamdan çıktıktan sonra görevi ablanın önünde @Genzo Kagetsu-san ile karşılaştık ve ben yokken olan eğitim hakkında konuştuk. Beni Köyün ilerisindeki şelalelere getirip tekniğini gerçek manada gösterdi. Sanki karşımda olan Genzo-san bir anda buhar olup uçmuştu normalde çakraları hissetme konusunda kendime güvenirdim ama orada adete varlığını silmişti Genzo-san. Bu tekniğin karşısında çok etkilendim öğrenmek için yanıp tutuşmaya başladım. Genzo-san yakında bir chunin sınavı olacağını ve orada beni aday göstereceğini söyledi hemen akabinde. Bu beni çok heyecanlandırdı ama acaba başarılı olabilecek nitelikte miydim kafamda hala soru işaretiydi.</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bab8bf.jpg" data-lb-title="DOJO TOPLULUK KAYDI · KONOHAGAKURE"><img loading="lazy" src="assets/image_bab8bf.jpg" alt="Dojo İçinde Shinobi Ekibi ve Sensei Karşısında Duruş"><figcaption><span>DOJO TOPLULUK KAYDI · KONOHAGAKURE</span><b>GÖRSEL #12</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-13" role="group" aria-roledescription="slayt" aria-label="13 / 16">
   <span class="slide-num" aria-hidden="true">13</span>
-  <header class="slide-head"><div><span class="kicker">13. KARAKTER GELİŞİMİ · ÇÖKÜŞ</span><h3>10 Ham Çelik, Devasa Kartal Saldırısı ve Bel Kırığı Ameliyatı</h3></div><span class="badge">KAYIT #13 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">13. KARAKTER GELİŞİMİ · ÇÖKÜŞ</span><h3>10 Ham Çelik, Devasa Kartal Saldırısı ve Bel Kırığı Ameliyatı</h3></div><div class="slide-meta"><span class="badge">KAYIT #13 · 雷遁</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="13"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Haftaya iyi başlayamamıştım. Hem dersleri kaçırdım hem de eğitimleri. kendi başıma haftalık görevleri tamamlamaya çalışırken, kenjutsu antrenmanı, çevre yerleşkelere parşomen teslim etme, kedi yakalama gibi rutin işler oldukça tatsız bir zaman içerisindeyim. Köy kapısının önünde tüccarlar olduğu haberi geldi. Henüz daha genin seviyesi gerekli ekipmanlarımı tamamlayamamıştım ve tüccarlar benim için fırsattı koşarak yanlarına gidip genin ekipmanları olup olmadığını sordum ama maalesef ekipmanlar yoktu onun yerine onları yaptırabileceğim ham madde olup olmadığını sordum. Çok şanslıydım tanesi 100 RYO'dan 10 adet ham çelik aldım.</p><p>Tüccarlarla sohbet ederken köy kapısının hemen dışında büyük bir kartal görüldüğü haberi geldi ama ben pek ciddiye almadım sanırım. Bazı insanlar korku içinde ondan kaçıyordu bazılarıysa onu yakalamaya çalışıyordu. Tam köye döneceğim esnada ufuktan karga belirdi devasa boyutlarda olan çok sivri gagalı bir kartaldı onu görür görmez köye doğru hızlı adımlarla uzaklaşmaya başladım ama üzerime geldi. Ben de bir anlık panikle çöküp onunla konuşmaya çalıştım, tüm ilgisini yanlışlıkla üzerine çektim. Tam onunla konuşup sakinleştiriyormuş gibi olsam da beni tuttuğu gibi göğe yükselmeye başladı.</p><p>Gözlerime açtığımda yüzüstü hastanede yatıyordum. Belim kırılmıştı ve ciddi ağrılarım vardı @Kagami Tsukumo-san yanıma gelerek o kartalın beni çok yükseklerden yere doğru sertçe bıraktığını öğrendim ve çok ciddi bir ameliyat geçirdiğimin haberini aldım. Neyse ki kalıcı bir hasar olmamıştı belli bir süre yürüme zorluğu ve bi ihtimalde olsa kalıcı ağrılar olabileceği de söylendi. Korktuğum başıma gelmişti daha büyük bir shinobi olmadan fiziksel olarak kısıtlanmış olabilirdim. Ahmakça davrandım...</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bac30e.jpg" data-lb-title="ÇÖKÜŞ · HASTANE TEDAVİ KAYDI"><img loading="lazy" src="assets/image_bac30e.jpg" alt="Hastanede Yüzüstü Tedavi Süreci ve Ziyaret"><figcaption><span>ÇÖKÜŞ · HASTANE TEDAVİ KAYDI</span><b>GÖRSEL #13</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-14" role="group" aria-roledescription="slayt" aria-label="14 / 16">
   <span class="slide-num" aria-hidden="true">14</span>
-  <header class="slide-head"><div><span class="kicker">14. KARAKTER GELİŞİMİ · MENTAL KALKIŞ</span><h3>Setomi&#x27;nin Balıkları, Daigo Moriyama&#x27;nın Taijutsu Daveti ve Genjiro&#x27;nun Özverisi</h3></div><span class="badge">KAYIT #14 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">14. KARAKTER GELİŞİMİ · MENTAL KALKIŞ</span><h3>Setomi&#x27;nin Balıkları, Daigo Moriyama&#x27;nın Taijutsu Daveti ve Genjiro&#x27;nun Özverisi</h3></div><div class="slide-meta"><span class="badge">KAYIT #14 · 雷遁</span><span class="read">≈ 2 dk okuma</span><button type="button" class="copy" data-i="14"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Hastaneden taburcu olduktan sonra @Setomi Aoyama ile beraber köyde yürürken Setomi bana balık tuttuğunu ve bunları yemek isteyip istemeyeceğimi sordu. Ben de beraber yemeyelim antrenman sahasının oraya gidelim belki aç olan geninler vardır onlarla beraber yiyebiliriz diye konuşurken karşıdan @Daigo Moriyama ile beraber öğrencileri geliyordu, yürüyüşümdeki aksamayı gören Daigo-san bu durumun nasıl olduğunu sordu. Durumu anlattıktan sonra antrenman yapmaya gideceklerini ve onunla gelip gelmeyeceğimi sordu ben de setomiyle beraber Daigo-san'a eşlik ettim Konoha antrenman sahasının yukarısındaki yeşillik alanda antrenman yapmak üzere vardık. Daigo-san öğrencilerine antrenmanı anlatırken setomi de balıkları hazırlamak için çalışmalara başladı. Ben de uzun süredir Daigo-san ile konuşamadığım için orada biraz sohbet ettik, kendisi bana fiziksel gücümü arttırarak kenjutsu üzerindeki hakimiyetimi arttırabileceğimi söyledi ve iyileştikten sonra kendisinin yanına gidip onunla beraber taijutsu antrenmanı yapmamı istedi. Bu teklif beni çok mutlu etmişti çünkü Daigo-san gibi büyük bir shinobi ve savaş kahramanının bana taijutsu eğitimi vermesi beni gerçekten çok mutlu ederdi ve onun sert antrenmanları beni saf güç konusunda çokça güçlendirebilirdi.</p><p>Bir süre Daigo-san'ın öğrencilerini izledikten sonra cuhnin sınavı varken geninler için de ufak bir genin turnuvası olacağı haberi kargalarla bize iletildi. Daigo-san'ın öğrencileri turnuvaya katılmak üzere sınavdan ayrıldı biz de setomi ve Daigo-san ile beraber balıkları pişirip afiyetle yedik. Daigo-san ile böyle uzun süreli zaman geçirmek beni mental olarak çok yükseltti, çünkü belimin durumu canımı gerçekten sıkıyordu.</p><p>Yemeği afiyetle yedikten sonra chunin sınavının final etabını izlemek üzere Ölüm ormanına yola çıktık. Belimden dolayı çok uzun mesafeler yürüyemiyordum, ölüm ormanına giderken @Genjiro Tsuranagi ile karşılaştık kendisi chunin sınavından elenmişti onun adına çok üzüldüm ama ben de bu sınavlara katılacaktım böyle bir talihsizlik başıma gelmeseydi o yüzden bu beni çok daha derinden yaralıyordu. Genjiro beni sırtına alıp ölüm ormanına sınavın son etabını izlemeye getirdi. Bu benim için bir yandan iyi olmuştu çünkü kendi seviyemdeki insanların bu sınavın son etabında ne kadar özverili olabileceği görmüş oldum.</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bac346.jpg" data-lb-title="MENTAL KALKIŞ · YEŞİLLİK ALAN BULUŞMASI"><img loading="lazy" src="assets/image_bac346.jpg" alt="Yeşillik Alanda Setomi ve Daigo ile Sohbet ve Balık Hazırlığı"><figcaption><span>MENTAL KALKIŞ · YEŞİLLİK ALAN BULUŞMASI</span><b>GÖRSEL #14</b></figcaption></figure></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-15" role="group" aria-roledescription="slayt" aria-label="15 / 16">
   <span class="slide-num" aria-hidden="true">15</span>
-  <header class="slide-head"><div><span class="kicker">15. KARAKTER GELİŞİMİ · ÇELİĞİN HÜKMÜ</span><h3>Kenjutsu Turnuvasında Riki Homichi ve Genzo Kagetsu Düellosu</h3></div><span class="badge">KAYIT #15 · 剣術</span></header>
+  <header class="slide-head"><div><span class="kicker">15. KARAKTER GELİŞİMİ · ÇELİĞİN HÜKMÜ</span><h3>Kenjutsu Turnuvasında Riki Homichi ve Genzo Kagetsu Düellosu</h3></div><div class="slide-meta"><span class="badge">KAYIT #15 · 剣術</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="15"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body"><div class="prose"><p>Sınavları izleyip köye döndük. Tam köye döndüğümüz esnada kenjutsu kullanıcıları için büyük ödülü olan bir turnuva olduğuna dair haber aldık onu izlemek üzere köy arenasına doğru yola çıktım. Yavaş da olsa arenaya vardım, ilk eşleşme @Riki Homichi ile @Genzo Kagetsu oldu. Riki çok sevdiğim ve bana katana hakimiyetim üzerinden bolca eğitimler verip çok yardımcı olmuş bir arkadaşımdı hem de kendisi yeni chunin olmuştu ama karşısında benim senseim vardı gönlüm senseimden yanaydı ve onun kazanacağını da düşünüyordum açıkçası. Heyecanlı bir şekilde maçlarını izlemeye başladım, çok çekişmeli ve kafa kafaya giden bir duelloydu ama Genzo-san beni şok edecek bir şey yaptı ve duelloyu kaybetti gözlerime inanamıyordum Genzo-san gibi tecrübeli bir chunin nasıl olurdu Tokubetsu bir chunine kaybederdi. Bu olay bana shinobi dünyasının gerçekten ön görülemez olduğunu anlamama yardımcı olmuştu. Genzo-san'ın kaybıyla beraber çok moralim bozuldu ve arenadan ayrıldım.</p></div></div>
   </div>
 </article>
 <article class="slide zap" id="kayit-16" role="group" aria-roledescription="slayt" aria-label="16 / 16">
   <span class="slide-num" aria-hidden="true">16</span>
-  <header class="slide-head"><div><span class="kicker">16. KARAKTER GELİŞİMİ · BEKLENMEDİK ZİYARET</span><h3>Bitki Toplama Görevi ve Yorin Mugen&#x27;in Çağrısı</h3></div><span class="badge">KAYIT #16 · 雷遁</span></header>
+  <header class="slide-head"><div><span class="kicker">16. KARAKTER GELİŞİMİ · BEKLENMEDİK ZİYARET</span><h3>Bitki Toplama Görevi ve Yorin Mugen&#x27;in Çağrısı</h3></div><div class="slide-meta"><span class="badge">KAYIT #16 · 雷遁</span><span class="read">≈ 1 dk okuma</span><button type="button" class="copy" data-i="16"><span>Bağlantıyı kopyala</span></button></div></header>
   <div class="slide-scroll" tabindex="0" aria-label="Kayıt metni, aşağı kaydırılabilir">
     <div class="slide-body has-figs"><div class="prose"><p>Hastaneden çıktığımdan beri görev yapabilecek durumda değildim ama yürüyüşüm artık daha sağlıklı bir haldeydi basit görevleri tamamlayabilirdim artık. Görevci abladan bitki toplama görevi aldım ve yavaş yavaş köyün dışarısına çıkıp benden istediği bitkileri toplamaya başladım. Zar zor da olsa istediği bitkileri bulup topladım ardından köyü yolunu tuttum. Derin düşüncelere dalmış köye doğru giderken @Yorin Mugen-san bir anda yanımda belirdi ve neden böyle güçlükle yürüdüğünü sordu. Ben de başımdan geçen olayları anlattım sonra tekrardan bir soru yöneletti. "Sen Akio ile beraber Suna'ya göreve giden genindin değil mi?" O an çok heyecanlandım çünkü Yorin-san gibi güçlü ve büyük bir shinobinin hatrında kalmak beni çok mutlu etmişti, ben de evet efendim diyerek cevapladım "Evet efendim bilgi edinme görevine gitmiştik" Kendisi o zaman bana Tokubetsu chuninlik verildiğini bunu neden reddettiğimi sordu ben de kendimce durumu açıkladım peşine neden hala genin rütbesinde kaldığımı sordu ben de durumu anlattım sıranın bana gelmediğini bu chunin sınavlara aslında gireceğimi ama bel sakatlığım yüzünden bunu da kaçırdığımı söyledim. Beni anlayıp kafa salladıktan sonra iyileşmem tamamlandıktan sonra kendisine karga yollayıp ulaşmamı emretti. Bu durum beni heyecanlandırsa da Yorin-san gibi bir shinobinin benimle temas kurması ve kendisine ulaşmamı istemesi kafamda bir sürü soru işaretleri de uyandırdı</p></div><div class="figs"><figure class="fig" role="button" tabindex="0" data-lb-src="assets/image_bac3c2.jpg" data-lb-title="BEKLENMEDİK ZİYARET · KÖY YOLU KARŞILAŞMASI"><img loading="lazy" src="assets/image_bac3c2.jpg" alt="Açık Alanda Siyah Pelerinli Figür ile Karşılaşma"><figcaption><span>BEKLENMEDİK ZİYARET · KÖY YOLU KARŞILAŞMASI</span><b>GÖRSEL #16</b></figcaption></figure></div></div>
   </div>
@@ -555,9 +679,11 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
   </div>
 </footer>
 
+<button type="button" class="to-top" id="to-top" aria-label="Sayfanın başına dön"><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></button>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title">
   <div class="lb-card zap">
-    <div class="lb-bar"><h3 id="lb-title">Görsel</h3><button type="button" class="lb-x" id="lb-x" aria-label="Kapat"><svg class="ico " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="lb-bar"><h3 id="lb-title">Görsel</h3><div class="lb-nav"><button type="button" id="lb-prev" aria-label="Önceki görsel"><svg class="ico " aria-hidden="true"><use href="#i-chev-l"/></svg></button><span id="lb-n"></span><button type="button" id="lb-next" aria-label="Sonraki görsel"><svg class="ico " aria-hidden="true"><use href="#i-chev-r"/></svg></button><button type="button" class="lb-x" id="lb-x" aria-label="Kapat"><svg class="ico " aria-hidden="true"><use href="#i-close"/></svg></button></div></div>
     <div class="lb-img"><img id="lb-img" src="" alt=""></div>
   </div>
 </div>
@@ -584,24 +710,8 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Görünürlükte belirme ---------- */
-  var rev = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.08 });
-    rev.forEach(function (el) { io.observe(el); });
-  } else { rev.forEach(function (el) { el.classList.add('in'); }); }
-
   /* ---------- Hero: Raiton yıldırım kanvası ---------- */
   var hero = $('.hero'), cv = $('#bolts');
-  if (hero) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  }
   if (cv && !reduce) {
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1;
     var bolts = [], sparks = [], flash = 0, next = 900, last = performance.now(), visible = true;
@@ -681,40 +791,80 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
     });
   });
 
-  /* ---------- Lightbox ---------- */
-  var lb = $('#lb'), lbImg = $('#lb-img'), lbT = $('#lb-title');
-  function openLb(src, title) {
-    if (!src) return;
-    lbImg.src = src; lbImg.alt = title || 'Görsel'; lbT.textContent = title || 'Görsel';
-    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  /* ---------- Lightbox (önceki/sonraki + uzun görsellerde kaydırma) ---------- */
+  var lb = $('#lb'), lbImg = $('#lb-img'), lbT = $('#lb-title'), lbBox = $('.lb-img'), lbN = $('#lb-n');
+  var lbPrev = $('#lb-prev'), lbNext = $('#lb-next'), lbX = $('#lb-x'), lbList = [], lbIdx = -1, lbOpener = null;
+  function lbOpen() { return lb.classList.contains('open'); }
+  function showLb(i) {
+    var el = lbList[i]; if (!el) return; lbIdx = i;
+    var title = el.getAttribute('data-lb-title') || 'Görsel';
+    lbImg.classList.remove('portrait'); lbBox.scrollTop = 0;
+    lbImg.onload = function () { lbImg.classList.toggle('portrait', lbImg.naturalHeight > lbImg.naturalWidth * 1.1); };
+    lbImg.src = el.getAttribute('data-lb-src'); lbImg.alt = title; lbT.textContent = title;
+    lbN.textContent = (i + 1) + ' / ' + lbList.length;
+    lbPrev.disabled = i === 0; lbNext.disabled = i === lbList.length - 1;
   }
-  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.src = ''; }
+  function openLb(el) {
+    lbList = $$('[data-lb-src]').filter(function (x) { return !x.closest('[hidden]'); });
+    var i = lbList.indexOf(el); if (i < 0) return;
+    lbOpener = el; showLb(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbX.focus();
+  }
+  function closeLb() {
+    lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.src = '';
+    if (lbOpener && lbOpener.focus) lbOpener.focus({ preventScroll: true });
+  }
   $$('[data-lb-src]').forEach(function (el) {
-    var go = function () { openLb(el.getAttribute('data-lb-src'), el.getAttribute('data-lb-title')); };
+    var go = function () { openLb(el); };
     el.addEventListener('click', go);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
-  $('#lb-x').addEventListener('click', closeLb);
+  lbX.addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', function () { showLb(lbIdx - 1); });
+  lbNext.addEventListener('click', function () { showLb(lbIdx + 1); });
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lbOpen()) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+    else if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+  });
+
+  /* ---------- Yukarı çık düğmesi ---------- */
+  var topB = $('#to-top');
+  if (topB) {
+    window.addEventListener('scroll', function () { topB.classList.toggle('show', window.scrollY > 900); }, { passive: true });
+    topB.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  }
 
   /* ---------- Karakter Gelişimi slider ---------- */
   var track = $('#dev-track'), slides = $$('.slide', track), chips = $$('.dchip'), cnt = $('#dev-cnt');
-  var prev = $('#dev-prev'), nextB = $('#dev-next'), chipBox = $('.dev-chips'), cur = 0;
+  var prev = $('#dev-prev'), nextB = $('#dev-next'), chipBox = $('.dev-chips');
+  var vis = slides.slice(), cur = 0;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function target(i) { var s = slides[i]; return s.offsetLeft - (track.clientWidth - s.clientWidth) / 2; }
-  function go(i) {
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ left: target(i), behavior: reduce ? 'auto' : 'smooth' });
+  function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').toLowerCase(); }
+  var texts = slides.map(function (s) { return norm(s.textContent); });
+  function target(s) { return s.offsetLeft - (track.clientWidth - s.clientWidth) / 2; }
+  function go(i, instant) {
+    if (!vis.length) return;
+    i = Math.max(0, Math.min(vis.length - 1, i));
+    track.scrollTo({ left: target(vis[i]), behavior: (reduce || instant) ? 'auto' : 'smooth' });
   }
-  function setActive(i) {
-    if (i === cur && slides[i].classList.contains('on')) return;
+  function setActive(i, silent) {
+    if (!vis.length) return;
+    var same = i === cur && vis[i].classList.contains('on');
+    if (same) return;
     cur = i;
-    slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-    chips.forEach(function (c, k) { c.classList.toggle('on', k === i); c.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-    cnt.textContent = pad(i + 1) + ' / ' + pad(slides.length);
-    prev.disabled = i === 0; nextB.disabled = i === slides.length - 1;
-    var c = chips[i]; chipBox.scrollTo({ left: c.offsetLeft - (chipBox.clientWidth - c.clientWidth) / 2, behavior: 'smooth' });
+    slides.forEach(function (s) { s.classList.toggle('on', s === vis[i]); });
+    var ci = slides.indexOf(vis[i]);
+    chips.forEach(function (c, k) { c.classList.toggle('on', k === ci); c.setAttribute('aria-selected', k === ci ? 'true' : 'false'); });
+    cnt.textContent = pad(i + 1) + ' / ' + pad(vis.length);
+    prev.disabled = i === 0; nextB.disabled = i === vis.length - 1;
+    var c = chips[ci];
+    if (c) chipBox.scrollTo({ left: c.offsetLeft - (chipBox.clientWidth - c.clientWidth) / 2, behavior: 'smooth' });
+    if (!silent) {
+      try { localStorage.setItem('kr-last', String(ci + 1)); } catch (e) {}
+      try { history.replaceState(null, '', '#kayit-' + (ci + 1)); } catch (e) {}
+    }
   }
   var raf = 0;
   track.addEventListener('scroll', function () {
@@ -722,33 +872,363 @@ h1.name .ren svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 
     raf = requestAnimationFrame(function () {
       raf = 0;
       var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
-      slides.forEach(function (s, k) { var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      vis.forEach(function (s, k) { var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
       setActive(best);
     });
   }, { passive: true });
   prev.addEventListener('click', function () { go(cur - 1); });
   nextB.addEventListener('click', function () { go(cur + 1); });
-  chips.forEach(function (c, k) { c.addEventListener('click', function () { go(k); }); });
+  chips.forEach(function (c, k) { c.addEventListener('click', function () { var i = vis.indexOf(slides[k]); if (i >= 0) go(i); }); });
   $('.dev-slider').addEventListener('keydown', function (e) {
-    if (e.target.closest('input,textarea')) return;
+    if (lbOpen() || e.target.closest('input,textarea')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  /* fareyle sürükleyerek kaydırma (metin alanı hariç) */
-  var down = false, sx = 0, sl = 0, moved = 0;
+  var down = false, sx = 0, sl = 0;
   track.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.slide-scroll')) return;
-    down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; track.classList.add('drag');
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.slide-scroll,button')) return;
+    down = true; sx = e.clientX; sl = track.scrollLeft; track.classList.add('drag');
   });
-  window.addEventListener('pointermove', function (e) {
-    if (!down) return; moved = Math.abs(e.clientX - sx); track.scrollLeft = sl - (e.clientX - sx);
+  window.addEventListener('pointermove', function (e) { if (down) track.scrollLeft = sl - (e.clientX - sx); });
+  window.addEventListener('pointerup', function () { if (!down) return; down = false; track.classList.remove('drag'); go(cur); });
+  window.addEventListener('resize', function () { go(cur, true); });
+
+  /* kayıtlarda arama + kişi/konu etiketleri */
+  var qIn = $('#dev-q'), qClr = $('#dev-clear'), qRes = $('#dev-res'), qBtns = $$('.who button');
+  function applyFilter(q) {
+    var nq = norm(q.trim());
+    slides.forEach(function (s, k) { var ok = !nq || texts[k].indexOf(nq) >= 0; s.hidden = !ok; chips[k].hidden = !ok; });
+    vis = slides.filter(function (s) { return !s.hidden; });
+    qClr.hidden = !nq;
+    qBtns.forEach(function (b) { b.setAttribute('aria-pressed', nq && norm(b.getAttribute('data-q')) === nq ? 'true' : 'false'); });
+    if (nq) {
+      qRes.hidden = false;
+      qRes.textContent = vis.length
+        ? vis.length + ' kayıt bulundu: ' + vis.map(function (s) { return pad(slides.indexOf(s) + 1); }).join(', ')
+        : 'Eşleşen kayıt yok.';
+    } else { qRes.hidden = true; }
+    prev.disabled = nextB.disabled = !vis.length;
+    if (vis.length) { cur = -1; setActive(0, true); go(0, true); } else { cnt.textContent = '00 / 00'; }
+  }
+  qIn.addEventListener('input', function () { applyFilter(qIn.value); });
+  qClr.addEventListener('click', function () { qIn.value = ''; applyFilter(''); qIn.focus(); });
+  qBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-q');
+      qIn.value = (b.getAttribute('aria-pressed') === 'true') ? '' : v; applyFilter(qIn.value);
+    });
   });
-  window.addEventListener('pointerup', function () {
-    if (!down) return; down = false; track.classList.remove('drag'); go(cur);
+
+  /* kayıt bağlantısını kopyala */
+  $$('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-i'), url = location.href.split('#')[0] + '#kayit-' + id, lab = $('span', b), old = lab.textContent;
+      function done(t) { lab.textContent = t; setTimeout(function () { lab.textContent = old; }, 2200); }
+      try { history.replaceState(null, '', '#kayit-' + id); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done('Kopyalandı'); }, function () { done('Adres çubuğundan kopyala'); });
+      } else { done('Adres çubuğundan kopyala'); }
+    });
   });
-  window.addEventListener('resize', function () { go(cur); });
-  setActive(0); slides[0].classList.add('on');
+
+  /* doğrudan bağlantı (#kayit-5) ve kaldığın yerden devam */
+  function recFromHash() { var m = /^#kayit-(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) - 1 : -1; }
+  function openRecord(k, scrollPage) {
+    if (k < 0 || k >= slides.length) return;
+    if (slides[k].hidden) { qIn.value = ''; applyFilter(''); }
+    var i = vis.indexOf(slides[k]);
+    cur = -1; setActive(i, true); go(i, true);
+    if (scrollPage) $('#gelisim').scrollIntoView();
+  }
+  setActive(0, true); slides[0].classList.add('on');
+  var h0 = recFromHash();
+  if (h0 >= 0) { window.addEventListener('load', function () { openRecord(h0, true); }); openRecord(h0, false); }
+  window.addEventListener('hashchange', function () { var k = recFromHash(); if (k >= 0) openRecord(k, true); });
+  var resume = $('#dev-resume'), last = 0;
+  try { last = parseInt(localStorage.getItem('kr-last') || '0', 10) || 0; } catch (e) {}
+  if (resume && h0 < 0 && last > 1 && last <= slides.length) {
+    resume.hidden = false; $('span', resume).textContent = 'Kaldığın yerden devam et · ' + pad(last);
+    resume.addEventListener('click', function () { openRecord(last - 1, false); resume.hidden = true; });
+  }
 })();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hd = document.querySelector('.site-header');
+  function sc() { if (hd) hd.classList.toggle('scrolled', window.scrollY > 40); }
+  addEventListener('scroll', sc, { passive: true }); sc();
+  if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  /* hero metni hafif paralaks */
+  var hero = document.querySelector('.hero3'), copy = document.getElementById('h3-copy');
+  if (hero && copy) hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    copy.style.setProperty('--hx', (-((e.clientX - r.left) / r.width - .5) * 14).toFixed(1) + 'px');
+    copy.style.setProperty('--hy', (-((e.clientY - r.top) / r.height - .5) * 8).toFixed(1) + 'px');
+  }, { passive: true });
+  /* 3B eğilme + parıltı */
+  var raf = 0;
+  document.addEventListener('pointermove', function (e) {
+    var el = e.target.closest && e.target.closest('.tilt');
+    document.querySelectorAll('.tilt.tilting').forEach(function (t) { if (t !== el) { t.classList.remove('tilting'); t.style.transform = ''; } });
+    if (!el) return;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      var big = r.height > 420, m = big ? 2.2 : 7;
+      el.classList.add('tilting');
+      el.style.transform = 'rotateX(' + ((.5 - y) * m).toFixed(2) + 'deg) rotateY(' + ((x - .5) * m * 1.4).toFixed(2) + 'deg) translateZ(0)';
+      el.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); el.style.setProperty('--gy', (y * 100).toFixed(0) + '%');
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { document.querySelectorAll('.tilt').forEach(function (t) { t.classList.remove('tilting'); t.style.transform = ''; }); }, true);
+})();
+
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const stage = document.getElementById('stage');
+const cv = document.getElementById('gl');
+const img = stage && stage.querySelector('.h3-img');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (stage && cv) {
+  try { start(); } catch (err) { console.warn('3B hero kapalı:', err); cv.style.display = 'none'; }
+}
+
+function start() {
+  THREE.ColorManagement.enabled = false;
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+  renderer.setPixelRatio(DPR);
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.OrthographicCamera(0, 1, 1, 0, -10, 10); // piksel uzayı, y yukarı
+  let W = 1, H = 1;
+
+  /* ---- Karakter görseli: derinlik-paralaks düzlemi ---- */
+  const FOCUS = { x: 0.35, y: 0.42 };
+  const narrow = () => window.innerWidth <= 860;   // object-position ile aynı
+  const SWORD = { u: 0.722, v: 0.158 };  // katana ucu (görsel uv, üstten)
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { map: { value: null }, mouse: { value: new THREE.Vector2() }, flash: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `
+      uniform sampler2D map; uniform vec2 mouse; uniform float flash; varying vec2 vUv;
+      void main(){
+        vec3 c0 = texture2D(map, vUv).rgb;
+        float l0 = dot(c0, vec3(.299,.587,.114));
+        vec2 uv = vUv + mouse * (l0 - .32) * .022;
+        vec3 c = texture2D(map, uv).rgb;
+        float l = dot(c, vec3(.299,.587,.114));
+        c = mix(c, c * vec3(.86,.96,1.16), .3);
+        c += vec3(.30,.62,1.0) * flash * (.22 + pow(l, 1.4) * 1.1);
+        gl_FragColor = vec4(c, 1.0);
+      }`
+  });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+  scene.add(plane);
+  let imgW = 1024, imgH = 576, ready = false;
+  let rect = { x: 0, y: 0, w: 1, h: 1 };
+
+  new THREE.TextureLoader().load(img ? img.currentSrc || img.src : 'assets/hero-dojo-durus.jpg', (tex) => {
+    tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+    imgW = tex.image.width; imgH = tex.image.height; mat.uniforms.map.value = tex; ready = true;
+    layout(); draw(0);
+    stage.classList.add('gl-on');
+  });
+
+  /* ---- Raiton şimşeği: parlayan şerit geometrisi ---- */
+  const boltMat = new THREE.ShaderMaterial({
+    transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation,
+    uniforms: { fade: { value: 0 } },
+    vertexShader: 'attribute float side; attribute float a; varying float vS; varying float vA; void main(){ vS = side; vA = a; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `
+      uniform float fade; varying float vS; varying float vA;
+      void main(){
+        float d = abs(vS);
+        float core = smoothstep(.30, .0, d);
+        float glow = exp(-d * 3.4) * .6;
+        vec3 col = vec3(.80,.94,1.0) * core * 1.5 + vec3(.20,.62,1.0) * glow;
+        float k = fade * vA;
+        gl_FragColor = vec4(col * k, 1.0);
+      }`
+  });
+  function ribbon(group) { // group: [{pts:[[x,y]..], w, a}]
+    const pos = [], side = [], al = [], idx = [];
+    group.forEach((pl) => {
+      const n = pl.pts.length; if (n < 2) return;
+      const base = pos.length / 3;
+      for (let i = 0; i < n; i++) {
+        const p = pl.pts[i], q0 = pl.pts[Math.max(0, i - 1)], q1 = pl.pts[Math.min(n - 1, i + 1)];
+        let dx = q1[0] - q0[0], dy = q1[1] - q0[1]; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+        const t = i / (n - 1), taper = pl.taper ? (1 - t * 0.85) : 1, hw = pl.w * 0.5 * taper;
+        pos.push(p[0] - dy * hw, p[1] + dx * hw, 0, p[0] + dy * hw, p[1] - dx * hw, 0);
+        side.push(-1, 1); al.push(pl.a, pl.a);
+        if (i < n - 1) { const b = base + i * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+      }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('side', new THREE.Float32BufferAttribute(side, 1));
+    g.setAttribute('a', new THREE.Float32BufferAttribute(al, 1));
+    g.setIndex(idx);
+    return g;
+  }
+  function bolt(p0, p1, rough, depth, out) { // orta nokta kaydırma
+    let pts = [p0, p1], d = rough;
+    for (let i = 0; i < depth; i++) {
+      const np = [pts[0]];
+      for (let j = 0; j < pts.length - 1; j++) {
+        const a = pts[j], b = pts[j + 1], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+        const o = (Math.random() - 0.5) * d;
+        np.push([mx - dy / L * o, my + dx / L * o], b);
+      }
+      pts = np; d *= 0.55;
+    }
+    out.push(pts); return pts;
+  }
+  function makeStrike(from, to, scale) {
+    const group = [], main = [];
+    const len = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const pts = bolt(from, to, len * 0.22, 6, main);
+    group.push({ pts, w: 34 * scale, a: 0.6 }, { pts, w: 12 * scale, a: 1, taper: false });
+    const nb = 4 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < nb; i++) {
+      const k = 6 + Math.floor(Math.random() * (pts.length - 14)), s = pts[k];
+      const ang = Math.atan2(to[1] - from[1], to[0] - from[0]) + (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.7);
+      const bl = len * (0.12 + Math.random() * 0.18), e = [s[0] + Math.cos(ang) * bl, s[1] + Math.sin(ang) * bl];
+      const o = []; const bp = bolt(s, e, bl * 0.3, 4, o);
+      group.push({ pts: bp, w: 9 * scale, a: 0.5 }, { pts: bp, w: 3.2 * scale, a: 0.95, taper: true });
+    }
+    return group;
+  }
+  const strikeMesh = new THREE.Mesh(new THREE.BufferGeometry(), boltMat);
+  strikeMesh.frustumCulled = false; scene.add(strikeMesh);
+  const arcMat = boltMat.clone(); arcMat.uniforms = { fade: { value: 0.0 } };
+  const arcMesh = new THREE.Mesh(new THREE.BufferGeometry(), arcMat);
+  arcMesh.frustumCulled = false; scene.add(arcMesh);
+
+  /* ---- Kıvılcımlar ---- */
+  const PN = 110, ppos = new Float32Array(PN * 3), pvel = new Float32Array(PN * 2), pcol = new Float32Array(PN * 3), psz = new Float32Array(PN), pph = new Float32Array(PN);
+  const pgeo = new THREE.BufferGeometry();
+  pgeo.setAttribute('position', new THREE.BufferAttribute(ppos, 3));
+  pgeo.setAttribute('color', new THREE.BufferAttribute(pcol, 3));
+  pgeo.setAttribute('size', new THREE.BufferAttribute(psz, 1));
+  const pmat = new THREE.ShaderMaterial({
+    transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation,
+    uniforms: { dpr: { value: DPR } },
+    vertexShader: 'attribute vec3 color; attribute float size; varying vec3 vC; uniform float dpr; void main(){ vC = color; gl_PointSize = size * dpr; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vC; void main(){ float d = length(gl_PointCoord - .5) * 2.0; float a = pow(max(0.0, 1.0 - d), 2.2); gl_FragColor = vec4(vC * a, 1.0); }'
+  });
+  const points = new THREE.Points(pgeo, pmat); points.frustumCulled = false; scene.add(points);
+  function spawn(i, anywhere) {
+    ppos[i * 3] = Math.random() * W; ppos[i * 3 + 1] = anywhere ? Math.random() * H : Math.random() * H * 0.35;
+    pvel[i * 2] = (Math.random() - 0.5) * 8; pvel[i * 2 + 1] = 10 + Math.random() * 28;
+    const warm = Math.random() < 0.22;
+    pcol[i * 3] = warm ? 1 : 0.55; pcol[i * 3 + 1] = warm ? 0.6 : 0.85; pcol[i * 3 + 2] = warm ? 0.25 : 1;
+    psz[i] = 2 + Math.random() * 5; pph[i] = Math.random() * 6.28;
+  }
+
+  /* ---- Yerleşim (CSS object-fit: cover + object-position ile birebir) ---- */
+  function layout() {
+    const r = stage.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    renderer.setSize(W, H, false);
+    cam.left = 0; cam.right = W; cam.bottom = 0; cam.top = H; cam.updateProjectionMatrix();
+    const s = Math.max(W / imgW, H / imgH) * 1.07;
+    const w = imgW * s, h = imgH * s;
+    rect = { x: (W - w) * (narrow() ? 0.5 : FOCUS.x), y: (H - h) * FOCUS.y, w, h };
+    plane.scale.set(w, h, 1);
+    for (let i = 0; i < PN; i++) spawn(i, true);
+  }
+  function swordPt() { return [rect.x + SWORD.u * rect.w + px, H - (rect.y + SWORD.v * rect.h) + py]; }
+
+  /* ---- Fare / otomatik salınım ---- */
+  let tx = 0, ty = 0, mx = 0, my = 0, px = 0, py = 0, hasPtr = false;
+  stage.parentElement.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect(); hasPtr = true;
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+  }, { passive: true });
+  stage.parentElement.addEventListener('pointerleave', () => { hasPtr = false; }, { passive: true });
+
+  /* ---- Çakma zamanlayıcısı ---- */
+  let strike = null, nextStrike = 1.3, arcT = 0, shake = 0;
+  function fire(t, forceSword) {
+    const sw = swordPt();
+    const toSword = forceSword || Math.random() < 0.6;
+    const from = [toSword ? sw[0] + (Math.random() - 0.5) * W * 0.18 : Math.random() * W, H + 20];
+    const to = toSword ? sw : [Math.random() * W, H * (0.08 + Math.random() * 0.25)];
+    strike = { t0: t, from, to, dur: 0.62, rej: false, scale: Math.min(1.25, Math.max(0.7, W / 1300 + 0.4)) };
+    strikeMesh.geometry.dispose(); strikeMesh.geometry = ribbon(makeStrike(from, to, strike.scale));
+    shake = 1;
+  }
+
+  let t = 0, last = performance.now(), running = true, vis = true;
+  function draw(dt) {
+    t += dt;
+    if (!reduce) {
+      const sx = hasPtr ? tx : Math.sin(t * 0.25) * 0.55, sy = hasPtr ? ty : Math.cos(t * 0.2) * 0.3;
+      mx += (sx - mx) * Math.min(1, dt * 3); my += (sy - my) * Math.min(1, dt * 3);
+    }
+    px = -mx * 14 + (shake > 0 ? (Math.random() - 0.5) * 9 * shake : 0); py = my * 9 + (shake > 0 ? (Math.random() - 0.5) * 9 * shake : 0);
+    shake = Math.max(0, shake - dt * 5);
+    plane.position.set(rect.x + rect.w / 2 + px, H - (rect.y + rect.h / 2) + py, -1);
+    mat.uniforms.mouse.value.set(mx, -my);
+
+    let fl = 0;
+    if (strike) {
+      const a = t - strike.t0, k = a / strike.dur;
+      if (k >= 1) { strike = null; boltMat.uniforms.fade.value = 0; }
+      else {
+        if (a > 0.11 && !strike.rej) { strike.rej = true; strikeMesh.geometry.dispose(); strikeMesh.geometry = ribbon(makeStrike(strike.from, strike.to, strike.scale)); }
+        const f = (k < 0.14 ? 1 : Math.max(0, 1 - (k - 0.14) / 0.86)) * (0.72 + 0.28 * Math.sin(a * 90));
+        boltMat.uniforms.fade.value = f; fl = f;
+      }
+    }
+    if (!strike && !reduce && t > nextStrike) { fire(t, nextStrike < 2); nextStrike = t + 3 + Math.random() * 3.5; }
+    mat.uniforms.flash.value = fl * 0.55;
+
+    /* katana ucunda sürekli elektrik arkları */
+    if (!reduce) {
+      arcT -= dt;
+      if (arcT <= 0 && ready) {
+        arcT = 0.07 + Math.random() * 0.12; const sw = swordPt(), grp = [], n = 1 + Math.floor(Math.random() * 3), sc = Math.min(1, W / 1200 + 0.35);
+        for (let i = 0; i < n; i++) {
+          const ang = Math.random() * 6.28, l = (50 + Math.random() * 110) * sc, e = [sw[0] + Math.cos(ang) * l, sw[1] + Math.sin(ang) * l], o = [];
+          const p = bolt(sw, e, l * 0.5, 4, o); grp.push({ pts: p, w: 9 * sc, a: 0.45 }, { pts: p, w: 2.6 * sc, a: 1, taper: true });
+        }
+        arcMesh.geometry.dispose(); arcMesh.geometry = ribbon(grp);
+      }
+      arcMat.uniforms.fade.value = 0.55 + 0.45 * Math.sin(t * 40) * Math.sin(t * 13);
+    } else arcMat.uniforms.fade.value = 0;
+
+    if (!reduce) {
+      for (let i = 0; i < PN; i++) {
+        ppos[i * 3] += pvel[i * 2] * dt + Math.sin(t * 1.3 + pph[i]) * 6 * dt; ppos[i * 3 + 1] += pvel[i * 2 + 1] * dt;
+        if (ppos[i * 3 + 1] > H + 10 || ppos[i * 3] < -10 || ppos[i * 3] > W + 10) spawn(i, false);
+      }
+      pgeo.attributes.position.needsUpdate = true;
+    }
+    renderer.render(scene, cam);
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!running || !vis || document.hidden || !ready) return;
+    draw(dt);
+  }
+  layout();
+  new ResizeObserver(() => { layout(); if (ready) draw(0); }).observe(stage);
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
+  if (!reduce) requestAnimationFrame(frame);
+  window.__hero3d = { fire: () => fire(t, true), get ready() { return ready; } };
+}
 
 </script>
 </body>
