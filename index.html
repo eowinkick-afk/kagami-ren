@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kagami Ren — Konohagakure Shinobi Arşivi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#8ED5FF',
+            'on-primary': '#00354A',
+            'primary-container': '#38BDF8',
+            'on-primary-container': '#004965',
+            'secondary': '#FFB95F',
+            'on-secondary': '#472A00',
+            'secondary-container': '#EE9800',
+            'tertiary': '#4EE6AA',
+            'on-tertiary': '#003825',
+            'background': '#090D14',
+            'surface': '#0D121A',
+            'surface-container-lowest': '#070B11',
+            'surface-container-low': '#131923',
+            'surface-container': '#18202C',
+            'surface-container-high': '#212B3B',
+            'on-surface': '#E6ECF7',
+            'on-surface-variant': '#B2C0CE',
+            'outline': '#7A8999',
+            'outline-variant': '#2A3748',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'serif'],
+            'headline': ['"Cormorant Garamond"', 'serif'],
+            'title': ['"DM Sans"', 'sans-serif'],
+            'body': ['"DM Sans"', 'sans-serif'],
+            'label': ['"DM Sans"', 'sans-serif'],
+            'mono': ['"Fira Code"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..600,0..1&display=block" rel="stylesheet">
+  <style>
+    body {
+      background-color: #090D14;
+      background-image: 
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 12% 55%, rgba(142, 213, 255, 0.08) 0%, transparent 38%),
+        linear-gradient(180deg, #090D14 0%, #0D131D 50%, #080C12 100%);
+    }
+
+    @keyframes raiton-arc {
+      0%, 100% { stroke-dashoffset: 0; opacity: 0.9; filter: drop-shadow(0 0 6px #38BDF8); }
+      35% { stroke-dashoffset: -36; opacity: 0.4; filter: drop-shadow(0 0 2px #8ED5FF); }
+      40% { stroke-dashoffset: -42; opacity: 1; filter: drop-shadow(0 0 12px #38BDF8); }
+      70% { stroke-dashoffset: -78; opacity: 0.85; filter: drop-shadow(0 0 8px #38BDF8); }
+    }
+
+    @keyframes raiton-flicker {
+      0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(56, 189, 248, 0.75); }
+      48% { opacity: 0.85; text-shadow: 0 0 4px rgba(56, 189, 248, 0.3); }
+      50% { opacity: 1; text-shadow: 0 0 16px rgba(142, 213, 255, 0.95); }
+      52% { opacity: 0.75; }
+      54% { opacity: 1; }
+    }
+
+    @keyframes raiton-border-glow {
+      0%, 100% { box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.25), inset 0 0 12px rgba(56, 189, 248, 0.08); }
+      50% { box-shadow: 0 0 28px -2px rgba(56, 189, 248, 0.45), inset 0 0 18px rgba(142, 213, 255, 0.14); }
+    }
+
+    .raiton-bolt {
+      stroke-dasharray: 22 12;
+      animation: raiton-arc 2.2s linear infinite;
+    }
+
+    .raiton-bolt-fast {
+      stroke-dasharray: 14 8;
+      animation: raiton-arc 1.5s linear infinite;
+    }
+
+    .raiton-text-glow {
+      animation: raiton-flicker 3.5s infinite;
+    }
+
+    .raiton-card {
+      animation: raiton-border-glow 4s ease-in-out infinite;
+      transition: transform 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out;
+    }
+
+    .raiton-card:hover {
+      border-color: #8ED5FF;
+      box-shadow: 0 0 32px -2px rgba(56, 189, 248, 0.55), inset 0 0 20px rgba(56, 189, 248, 0.15);
+    }
+
+    .shinobi-grid-bg {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .raiton-bolt, .raiton-bolt-fast, .raiton-text-glow, .raiton-card { animation: none; }
+    }
+  </style>
+</head>
+<body class="text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary shinobi-grid-bg">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY KONOHAGAKURE HITAI-ATE HEADER -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-md border-b border-primary/30 shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <a href="#genel-bakis" class="flex items-center gap-3 group">
+          <div class="relative w-12 h-9 rounded-sm bg-gradient-to-b from-surface-container-high to-surface-container-lowest border border-primary/70 text-primary flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(56,189,248,0.3)] group-hover:border-primary transition-colors">
+            <span class="absolute left-1 top-1/2 -translate-y-1/2 flex flex-col gap-1">
+              <span class="w-1 h-1 rounded-full bg-primary/60"></span>
+              <span class="w-1 h-1 rounded-full bg-primary/60"></span>
+            </span>
+            <span class="absolute right-1 top-1/2 -translate-y-1/2 flex flex-col gap-1">
+              <span class="w-1 h-1 rounded-full bg-primary/60"></span>
+              <span class="w-1 h-1 rounded-full bg-primary/60"></span>
+            </span>
+            <svg class="w-5 h-5 raiton-text-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3C7.5 3 4 6.5 4 11c0 4.5 3.5 8 8 8 3.5 0 6.5-2.2 7.5-5.5"></path>
+              <path d="M12 7a4 4 0 1 0 4 4"></path>
+              <path d="M17.5 5.5 21 3l-1.5 4.5"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title font-bold text-base sm:text-lg text-on-surface tracking-tight leading-none">Kagami Ren</span>
+            <span class="font-mono text-[11px] sm:text-xs text-primary mt-0.5">木ノ葉 · KONOHAGAKURE · ARTLINE RP</span>
+          </div>
+        </a>
+
+        <nav aria-label="Sayfa Bölümleri" class="hidden md:flex items-center gap-6">
+          <a href="#genel-bakis" class="font-label text-sm font-medium text-on-surface hover:text-primary transition-colors">Genel Bakış</a>
+          <a href="#galeri" class="font-label text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Galeri</a>
+          <a href="#ozgecmis" class="font-label text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Özgeçmiş</a>
+          <a href="#gelisim" class="font-label text-sm font-medium text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-base text-primary">bolt</span>
+            Gelişim
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs text-primary bg-surface-container border border-primary/50 px-2.5 py-1 rounded-sm shadow-[0_0_10px_rgba(56,189,248,0.2)]">
+            ⚡ LV. 61
+          </span>
+        </div>
+      </div>
+
+      <nav aria-label="Mobil Bölüm Menüsü" class="md:hidden px-4 py-1.5 border-t border-outline-variant/60 flex items-center justify-between bg-surface-container-low/90 text-xs font-medium">
+        <a href="#genel-bakis" class="text-primary">Genel Bakış</a>
+        <a href="#galeri" class="text-on-surface-variant hover:text-primary">Galeri</a>
+        <a href="#ozgecmis" class="text-on-surface-variant hover:text-primary">Özgeçmiş</a>
+        <a href="#gelisim" class="text-on-surface-variant hover:text-primary">Gelişim</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- BÖLÜM 1: RAITON HERO & SHİNOBİ BİLGİ KARTI -->
+      <section id="genel-bakis" class="relative border-b border-primary/25 overflow-hidden">
+        <svg class="pointer-events-none absolute -top-10 -right-10 w-[520px] h-[520px] text-primary-container opacity-35" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+          <path class="raiton-bolt" d="M460 15 L370 120 L415 132 L295 265 L350 280 L210 440" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="raiton-bolt-fast" d="M380 35 L290 155 L330 165 L235 290 L270 300 L185 410" stroke="#8ED5FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="raiton-bolt" d="M415 132 L475 185 L445 215 L490 270" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="pointer-events-none absolute bottom-0 left-0 w-[340px] h-[340px] text-primary opacity-20" viewBox="0 0 340 340" fill="none" aria-hidden="true">
+          <path class="raiton-bolt-fast" d="M10 310 L95 235 L70 220 L165 135 L140 120 L230 35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 bg-tertiary/15 text-tertiary border border-tertiary/50 px-3 py-1 rounded-sm font-label text-xs font-semibold">
+                <span class="material-symbols-outlined text-sm">verified</span>
+                Onaylı Genin
+              </span>
+
+              <span class="inline-flex items-center gap-1.5 bg-primary-container/15 text-primary border border-primary/60 px-3 py-1 rounded-sm font-label text-xs font-semibold shadow-[0_0_15px_rgba(56,189,248,0.25)]">
+                <span class="material-symbols-outlined text-sm text-primary raiton-text-glow">bolt</span>
+                雷遁 · Raiton (Yıldırım)
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2 font-mono text-xs text-primary/80 tracking-widest uppercase">
+                <span>KONOHA BİNGO &amp; ARŞİV KAYDI</span>
+                <span class="h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent"></span>
+              </div>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold text-on-surface leading-tight tracking-tight">
+                Kagami <span class="text-primary raiton-text-glow">Ren</span>
+              </h1>
+              <p class="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                Köklü bir klanın mirası olmadan, yalnızca disiplin ve çabayla Konohagakure sokaklarından akademiye uzanan genç bir kılıç ve yıldırım shinobisi.
+              </p>
+            </div>
+
+            <div class="raiton-card bg-surface-container-lowest/90 border border-primary/45 rounded-md p-4 sm:p-5 grid grid-cols-2 gap-4 relative overflow-hidden">
+              <div class="col-span-2 pb-2.5 border-b border-outline-variant flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-primary flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+                  SHİNOBİ BİLGİ KARTI
+                </span>
+                <span class="font-mono text-xs text-on-surface-variant" title="Chakra Doğaları: Ateş, Rüzgar, Yıldırım (Aktif), Toprak, Su">
+                  火 · 風 · <strong class="text-primary bg-primary/15 px-1.5 py-0.5 rounded border border-primary/50">[雷]</strong> · 土 · 水
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Köken &amp; Klan</span>
+                <span class="font-title font-semibold text-sm sm:text-base text-on-surface">Konoha · Klansız</span>
+              </div>
+
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Yaş &amp; Durum</span>
+                <span class="font-title font-semibold text-sm sm:text-base text-on-surface tabular-nums">12 · Aktif</span>
+              </div>
+
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Seviye</span>
+                <span class="font-mono font-semibold text-sm text-primary tabular-nums">Lv. 61</span>
+              </div>
+
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Oyun Süresi</span>
+                <span class="font-mono font-semibold text-sm text-on-surface tabular-nums">62 saat</span>
+              </div>
+
+              <div class="col-span-2 pt-3 border-t border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-label text-on-surface-variant">Genin Deneyim İlerlemesi</span>
+                  <span class="font-mono text-secondary tabular-nums">%41 · 4050 / 9887 XP</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden p-0.5 border border-outline-variant/60">
+                  <div class="h-full bg-gradient-to-r from-primary-container via-primary to-white rounded-full shadow-[0_0_10px_#38BDF8]" style="width: 41%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#ozgecmis" class="inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-semibold px-5 py-2.5 rounded-sm font-label text-sm shadow-[0_0_20px_rgba(56,189,248,0.4)] hover:bg-primary transition-all">
+                <span>Özgeçmişi Oku</span>
+              </a>
+              <a href="#gelisim" class="inline-flex items-center justify-center gap-2 bg-surface-container-low text-on-surface border border-primary/50 px-5 py-2.5 rounded-sm font-label text-sm hover:bg-surface-container hover:border-primary transition-all">
+                <span class="material-symbols-outlined text-base text-primary">bolt</span>
+                <span>Karakter Gelişimi</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <figure class="raiton-card relative bg-surface-container-lowest border border-primary/60 rounded-md overflow-hidden group">
+              <svg class="pointer-events-none absolute top-2 right-2 z-10 w-28 h-28 text-primary" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <path class="raiton-bolt-fast" d="M94 4 L62 36 L75 40 L44 70 L57 74 L26 96" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="pointer-events-none absolute bottom-10 left-2 z-10 w-20 h-20 text-primary-container opacity-80" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <path class="raiton-bolt" d="M6 94 L35 64 L24 60 L54 30 L42 26 L70 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+              <div class="aspect-video w-full bg-surface-container overflow-hidden relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDae0jSo1tdJ8VM_kK2jIO9bs3VFz7PHcBvTZMMFjvOFa0714zi3wDarx8FgV3BVoIz4sgvS2F-p6bNMewulkQ3NqTQNHr-oWdJuutczBY-64a0C-VE9t4_awgY17_qvztCR95_RAs4w4kXIgV3DyPvm4GIvas_6SEL4YOk09Raib7Lfr4O5dOtfSVssCVPrB4jrTDKtDS0weqld91D7OeYhqvAMPl_xehS-6RYHFk6WwufhfdtevflqRc" alt="Kagami Ren dojo içinde katana duruşunda" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-container-lowest/70 via-transparent to-transparent"></div>
+              </div>
+
+              <figcaption class="px-4 py-2.5 border-t border-primary/30 flex items-center justify-between gap-4 bg-surface-container-low">
+                <span class="font-label text-xs text-on-surface-variant">Dojo Kenjutsu Çalışması · Konohagakure</span>
+                <span class="font-mono text-xs text-primary">KAYIT #01 · 雷遁</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BÖLÜM 2: KARAKTER GALERİSİ & VİDEO -->
+      <section id="galeri" class="border-b border-primary/20 bg-surface-container-low/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col gap-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-xs text-primary tracking-wider">GÖRSEL ARŞİV · 記録</span>
+              <h2 class="font-headline text-3xl sm:text-4xl font-bold text-on-surface">Karakter Görselleri &amp; Savaş Kayıtları</h2>
+              <p class="font-body text-sm text-on-surface-variant">
+                Kagami Ren’in dojo antrenmanlarından, gece Raiton patlamalarından ve saha karşılaşmalarından arşiv kareleri.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Galeri Filtresi">
+              <button type="button" data-filter="all" aria-pressed="true" class="gallery-filter inline-flex items-center bg-primary-container text-on-primary font-semibold border border-primary px-3.5 py-1.5 rounded-sm font-label text-xs shadow-[0_0_12px_rgba(56,189,248,0.35)] transition-all">
+                Tümü
+              </button>
+              <button type="button" data-filter="dojo" aria-pressed="false" class="gallery-filter inline-flex items-center bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 rounded-sm font-label text-xs hover:border-primary/60 transition-all">
+                Dojo &amp; Kılıç
+              </button>
+              <button type="button" data-filter="raiton" aria-pressed="false" class="gallery-filter inline-flex items-center bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 rounded-sm font-label text-xs hover:border-primary/60 transition-all">
+                ⚡ Raiton
+              </button>
+              <button type="button" data-filter="saha" aria-pressed="false" class="gallery-filter inline-flex items-center bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 rounded-sm font-label text-xs hover:border-primary/60 transition-all">
+                Saha &amp; Video
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <div role="button" tabindex="0" data-category="raiton" data-lightbox-src="https://lh3.googleusercontent.com/aida/ALJJyrB8xZBNeWHEMo6DVW-agKyebUExaF37wvI3Zy87qE5I7sB9nX76cHRX5UK8HiQeKJz_RfQWcYgPwFnv-1UHlsy6CZa0uUG5YVXY9hHBMzf4hkSN2EN782P7hQSuWMJs60YuWlWBuMgVfD3wZi2QzDsolFxxVO_UcTliq7qdNnphfCQ5t5DbkrGPB1FaAcykM3qfNmhoD5eoAF8Hfa8A-4PKi3QzPAp-dlz0snToMHKGpRzjwl5alxyblMw" data-lightbox-title="Gece Yıldırımı — Raiton Chakra Patlaması" class="gallery-item raiton-card md:col-span-6 bg-surface-container-lowest border border-primary/40 rounded-md overflow-hidden flex flex-col cursor-pointer group">
+              <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8xZBNeWHEMo6DVW-agKyebUExaF37wvI3Zy87qE5I7sB9nX76cHRX5UK8HiQeKJz_RfQWcYgPwFnv-1UHlsy6CZa0uUG5YVXY9hHBMzf4hkSN2EN782P7hQSuWMJs60YuWlWBuMgVfD3wZi2QzDsolFxxVO_UcTliq7qdNnphfCQ5t5DbkrGPB1FaAcykM3qfNmhoD5eoAF8Hfa8A-4PKi3QzPAp-dlz0snToMHKGpRzjwl5alxyblMw" alt="Gece orman açıklığında Kagami Ren'in Raiton yıldırım tekniği" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-title font-semibold text-base text-on-surface">Gece Yıldırımı · Raiton Duruşu</h3>
+                  <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-2 py-0.5 rounded">RAITON</span>
+                </div>
+                <p class="font-body text-sm text-on-surface-variant">
+                  Karanlıkta zemine yayılan yüksek yoğunluklu yıldırım chakra boşalması.
+                </p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-category="dojo" data-lightbox-src="https://lh3.googleusercontent.com/aida/ALJJyrCKBo-bofbsq4VYQXUjNzAamCYriJzKG68odBMqHoICMqFKeU4BmbrTZfeG1axA3GJptdH7eeeiMUvFcpdh9ldi3PlnsKvufZB42WDVGj4-hFLCenqVpWNkyznoMBh9m8uX5gkiMp-Te1Su9virn3LEg9AdZThJ-XikBbePIj0fl1zwFZJjp1M705V-1mLthTLFoFJMNfdK1juFDpwmrc3TiKAEHqTJDFzEjtndjaS1vWuyZFVE0i5q_Rs" data-lightbox-title="Gümüş Saçlı Shinobi — Dojo Antrenmanı" class="gallery-item raiton-card md:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer group">
+              <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKBo-bofbsq4VYQXUjNzAamCYriJzKG68odBMqHoICMqFKeU4BmbrTZfeG1axA3GJptdH7eeeiMUvFcpdh9ldi3PlnsKvufZB42WDVGj4-hFLCenqVpWNkyznoMBh9m8uX5gkiMp-Te1Su9virn3LEg9AdZThJ-XikBbePIj0fl1zwFZJjp1M705V-1mLthTLFoFJMNfdK1juFDpwmrc3TiKAEHqTJDFzEjtndjaS1vWuyZFVE0i5q_Rs" alt="Kagami Ren dojo içinde üstten kılıç kesme duruşunda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-title font-semibold text-base text-on-surface">Dojo Antrenmanı · Kılıç Disiplini</h3>
+                  <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-2 py-0.5 rounded">KENJUTSU</span>
+                </div>
+                <p class="font-body text-sm text-on-surface-variant">
+                  Sabah ışığında tekrar edilen temel kesme açıları ve ayak dengesi.
+                </p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-category="dojo" data-lightbox-src="https://lh3.googleusercontent.com/aida/ALJJyrDae0jSo1tdJ8VM_kK2jIO9bs3VFz7PHcBvTZMMFjvOFa0714zi3wDarx8FgV3BVoIz4sgvS2F-p6bNMewulkQ3NqTQNHr-oWdJuutczBY-64a0C-VE9t4_awgY17_qvztCR95_RAs4w4kXIgV3DyPvm4GIvas_6SEL4YOk09Raib7Lfr4O5dOtfSVssCVPrB4jrTDKtDS0weqld91D7OeYhqvAMPl_xehS-6RYHFk6WwufhfdtevflqRc" data-lightbox-title="Alçak Saldırı Duruşu — Dojo" class="gallery-item raiton-card md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer group">
+              <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDae0jSo1tdJ8VM_kK2jIO9bs3VFz7PHcBvTZMMFjvOFa0714zi3wDarx8FgV3BVoIz4sgvS2F-p6bNMewulkQ3NqTQNHr-oWdJuutczBY-64a0C-VE9t4_awgY17_qvztCR95_RAs4w4kXIgV3DyPvm4GIvas_6SEL4YOk09Raib7Lfr4O5dOtfSVssCVPrB4jrTDKtDS0weqld91D7OeYhqvAMPl_xehS-6RYHFk6WwufhfdtevflqRc" alt="Kagami Ren alçak kenjutsu duruşunda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title font-semibold text-base text-on-surface">Alçak Saldırı Duruşu</h3>
+                <p class="font-body text-sm text-on-surface-variant">
+                  Hızlı atılım öncesi ağırlık merkezini düşüren kılıç pozisyonu.
+                </p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-category="saha" data-lightbox-src="https://lh3.googleusercontent.com/aida/ALJJyrCXVXRTSZr0jJuUtf2aVOfBWBGumdhEm7oYmYNCYkjMDN_smldVOhYeND9RWtxr4x95yWwD8eMprqLx59WgvsfvsiYFxYE9McdyAsd-YjRAx3zhEDvEdMeuBSxgLs0DOKNpzuG-Xf6fOB-dsYKnj2HfmMSkOzXf40mCrPhpBkzgxQMi6gQue0ieMdBw9BzeHYb0anRQIKFQVsWKH2RBQl31Gr2xc8UmmcB53ktvJO5y_e8s5EI3tb1gXU4" data-lightbox-title="Kayalık Orman Karşılaşması" class="gallery-item raiton-card md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer group">
+              <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXVXRTSZr0jJuUtf2aVOfBWBGumdhEm7oYmYNCYkjMDN_smldVOhYeND9RWtxr4x95yWwD8eMprqLx59WgvsfvsiYFxYE9McdyAsd-YjRAx3zhEDvEdMeuBSxgLs0DOKNpzuG-Xf6fOB-dsYKnj2HfmMSkOzXf40mCrPhpBkzgxQMi6gQue0ieMdBw9BzeHYb0anRQIKFQVsWKH2RBQl31Gr2xc8UmmcB53ktvJO5y_e8s5EI3tb1gXU4" alt="Kayalık orman açıklığında siyah pelerinli bir shinobi ile yüzleşme" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 class="font-title font-semibold text-base text-on-surface">Kayalık Orman Karşılaşması</h3>
+                <p class="font-body text-sm text-on-surface-variant">
+                  Köy dışı keşif görevinde gizemli bir gezginle yüzleşme anı.
+                </p>
+              </div>
+            </div>
+
+            <article data-category="saha" class="gallery-item raiton-card md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+              <div class="aspect-video w-full bg-black overflow-hidden">
+                <video controls playsinline preload="metadata" poster="https://lh3.googleusercontent.com/aida/ALJJyrB8xZBNeWHEMo6DVW-agKyebUExaF37wvI3Zy87qE5I7sB9nX76cHRX5UK8HiQeKJz_RfQWcYgPwFnv-1UHlsy6CZa0uUG5YVXY9hHBMzf4hkSN2EN782P7hQSuWMJs60YuWlWBuMgVfD3wZi2QzDsolFxxVO_UcTliq7qdNnphfCQ5t5DbkrGPB1FaAcykM3qfNmhoD5eoAF8Hfa8A-4PKi3QzPAp-dlz0snToMHKGpRzjwl5alxyblMw" class="w-full h-full object-cover">
+                  <source src="../../uploads/video-520de0.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-title font-semibold text-base text-on-surface">Hareketli Saha Kaydı</h3>
+                  <span class="font-mono text-xs text-primary">MP4</span>
+                </div>
+                <p class="font-body text-sm text-on-surface-variant">
+                  Kagami Ren’in oyun içi aksiyon ve teknik demonstrasyon videosu.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3: ÖZGEÇMİŞ / KARAKTER HİKAYESİ -->
+      <section id="ozgecmis" class="border-b border-primary/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-xs text-primary tracking-wider">BİYOGRAFİ · 経歴</span>
+              <h2 class="font-headline text-3xl sm:text-4xl font-bold text-on-surface">Karakter Özgeçmişi</h2>
+              <p class="font-body text-sm text-on-surface-variant">
+                Konohagakure’nin sıradan bir mahallesinden akademi sıralarına uzanan yaşam öyküsü.
+              </p>
+            </div>
+
+            <div class="raiton-card bg-surface-container-low border border-primary/35 rounded-md p-5 flex flex-col gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-primary">BABA MİRASI</span>
+                <p class="font-body text-sm text-on-surface">
+                  İkinci Büyük Ninja Savaşı sonrası lojistik görevlerinde bulunmuş eski bir shinobi; zaferden çok sorumluluğu öğretti.
+                </p>
+              </div>
+              <div class="border-t border-outline-variant pt-4 flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-primary">ANNE ETKİSİ</span>
+                <p class="font-body text-sm text-on-surface">
+                  Köy halkının dertlerini dinleyen, yardıma koşan sakin bir kadın; Ren’e koruma arzusunu kazandırdı.
+                </p>
+              </div>
+              <div class="border-t border-outline-variant pt-4 flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-secondary">DÖNÜM NOKTASI</span>
+                <p class="font-body text-sm text-on-surface">
+                  Dış mahalledeki bir çatışmada yaralıların yanında çaresiz kalması, akademiye katılma kararını ateşledi.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="lg:col-span-8 flex flex-col gap-6">
+            <article class="bg-surface-container-lowest/90 border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-4 hover:border-primary/40 transition-colors">
+              <div class="flex flex-col gap-1 border-b border-outline-variant pb-3">
+                <span class="font-mono text-xs text-secondary">BÖLÜM I · KÖKEN</span>
+                <h3 class="font-headline text-2xl font-semibold text-on-surface">Mütevazı Başlangıç ve Aile</h3>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 leading-relaxed">
+                <p>
+                  Kagami Ren, Konohagakure'nin mütevazı mahallelerinden birinde dünyaya geldi. Herhangi bir shinobi klanına mensup olmayan ailesi, köyün sıradan insanları arasında yaşamını sürdürüyor ve kendi imkânlarıyla ayakta duruyordu. Ailesinin ne köklü bir shinobi geçmişi ne de kendisine miras bırakabileceği özel bir teknik vardı. Ren, daha çocuk yaşlarından itibaren diğerlerinin sahip olduğu avantajlara kendi çabasıyla ulaşması gerektiğini biliyordu.
+                </p>
+                <p>
+                  Babası, İkinci Büyük Ninja Savaşı'nın ardından köyün yeniden toparlanmasına yardım etmiş, bir dönem lojistik ve malzeme taşımacılığı görevlerinde bulunmuş eski bir shinobiydi. Büyük savaşlarda adı duyulmamış, olağanüstü yetenekleriyle öne çıkmamıştı. Ancak görevlerini hiçbir zaman yarıda bırakmaması ve kendisine emanet edilen insanları korumak için elinden geleni yapmasıyla tanınırdı. Ren'e öğrettiği en önemli şey, bir shinobinin değerinin yalnızca savaşta kazandığı zaferlerle ölçülemeyeceğiydi.
+                </p>
+                <p>
+                  Annesi ise köyde yaşayan insanlara yardım eden, sakin ve anlayışlı bir kadındı. İnsanların sıkıntılarını dinler, elinden geldiğince ihtiyaç sahiplerine destek olurdu. Ren, annesinin başkalarının acılarını kendi sorunu gibi görmesini küçük yaşlardan itibaren gözlemledi. İnsanların güçlü birine ihtiyaç duyduğu anlarda nasıl çaresiz kalabildiğini ilk kez onun sayesinde anlamaya başladı.
+                </p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest/90 border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-4 hover:border-primary/40 transition-colors">
+              <div class="flex flex-col gap-1 border-b border-outline-variant pb-3">
+                <span class="font-mono text-xs text-secondary">BÖLÜM II · DÖNÜM NOKTASI</span>
+                <h3 class="font-headline text-2xl font-semibold text-on-surface">Çaresizlik Anı ve Akademi Kararı</h3>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 leading-relaxed">
+                <p>
+                  Ren'in çocukluğu büyük kayıplarla veya efsanevi olaylarla şekillenmedi. Onun hikâyesini değiştiren şey, sıradan hayatın içinde gördüğü küçük ama unutulmaz anlardı. Bir gün, köyün dış mahallelerinden birinde çıkan bir çatışmanın ardından yaralanan shinobilerin ve korkuyla yardım bekleyen insanların hâlini gördü. O sırada henüz küçüktü ve elinden hiçbir şey gelmiyordu. Yardım etmek istese de ne gerekli bilgiye ne de onları koruyabilecek güce sahipti.
+                </p>
+                <p>
+                  O gün hissettiği çaresizlik, Ren'in zihnine kazındı. Bir daha aynı durumda kalmamak için kendisini geliştirmeye karar verdi. Akademiye katılma isteği de zamanla bu karardan doğdu. Başlangıçta çevresindekiler onun sıradan bir aileden geldiğini ve büyük bir shinobi olmasının kolay olmayacağını düşünüyordu. Ren ise başkalarının beklentilerinden çok kendi eksiklerine odaklandı.
+                </p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest/90 border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-4 hover:border-primary/40 transition-colors">
+              <div class="flex flex-col gap-1 border-b border-outline-variant pb-3">
+                <span class="font-mono text-xs text-primary">BÖLÜM III · AMAÇ</span>
+                <h3 class="font-headline text-2xl font-semibold text-on-surface">Disiplin ve Koruma Yemini</h3>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 leading-relaxed">
+                <p>
+                  Akademide bazı öğrencilerin köklü klanlardan gelen bilgi ve deneyim avantajına sahip olduğunu fark etti. Kendisinin böyle bir ayrıcalığı yoktu. Bu nedenle derslerini dikkatle takip etmeye, öğrendiği teknikleri tekrar tekrar çalışmaya ve yaptığı hataların nedenlerini anlamaya başladı. Başarısız olduğunda bahanelere sığınmak yerine nerede eksik kaldığını bulmaya çalıştı.
+                </p>
+                <p>
+                  Ren, ailesinin kendisinden büyük bir kahraman olmasını beklediğini düşünmüyordu. Onların tek isteği, kendisini tehlikeye atmadan hayatını sürdürebilmesiydi. Ancak Ren'in zihninde farklı bir gelecek vardı. Bir gün ailesinin, arkadaşlarının ve köyündeki insanların güvenle yaşayabilmesi için gerektiğinde ön safta durabilecek bir shinobi olmak istiyordu.
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BÖLÜM 4: KARAKTER GELİŞİMİ -->
+      <section id="gelisim" class="relative bg-surface-container-low/70 overflow-hidden">
+        <svg class="pointer-events-none absolute top-0 right-10 w-80 h-80 text-primary opacity-20" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+          <path class="raiton-bolt" d="M260 15 L195 95 L225 105 L145 195 L180 205 L105 285" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col gap-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-xs text-primary tracking-wider">SHİNOBİ YOLU · 成長記録</span>
+              <h2 class="font-headline text-3xl sm:text-4xl font-bold text-on-surface">Karakter Gelişimi</h2>
+              <p class="font-body text-sm text-on-surface-variant">
+                Akademi mezuniyetinden ilk saha sınavlarına, doğa araştırmalarına, Suna görevine, Kenjutsu dojosuna, ağır sakatlığa ve shinobi dünyasının gerçeklerine uzanan gelişim kayıtları.
+              </p>
+            </div>
+            <span class="font-mono text-xs text-primary bg-surface-container-lowest border border-primary/50 px-3 py-1.5 rounded-sm shadow-[0_0_12px_rgba(56,189,248,0.2)]">
+              ⚡ 雷遁 · RAITON GELİŞİM ARŞİVİ
+            </span>
+          </div>
+
+          <div id="development-archive" class="flex flex-col gap-8">
+
+            <!-- 1. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">1. KARAKTER GELİŞİMİ · İLK GÜN &amp; SENSEİ SEÇİMİ</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Mezuniyet, Genzo Kagutse ile Tanışma ve İlk Katon Yarası</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #01 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Kagemi akademiden mezun olduktan sonra kendine sensei ararken köyden "Kota Mizaki" ile tanıştı kısa sürede iyi bir arkadaşlık kurdular ve beraber ilk derslerine girdiler. Mühürleme ustalığı konusunda ilk dersine girdikten sonra. Temel savaştan kaçınma becerileri dersinin ortasında sensei olmayanlar için bir çağrıda bulunuldu ve dersi terk etmek zorunda kaldı ardından gittiği geninin kendi hayalindeki sensei olmayacağına karar verip hocalığını istemedi. Kota ile köyde dolaşırken "Genzo Kagutse" adlı geninin bir öğrencisi sensei'nin köydeki yeni akademi mezunlarıyla ufak bir ders ve tanışma yaptığını öğrenerek ona katıldı.
+                </p>
+                <p>
+                  ilk ders olarak tamamen rastgele bir şekilde çakra kontrolü ve su yüzeyinde durmayla ilgili yarı teorik yarı pratik bir ders aldı, buradaki ilk dersinde şaşırtıcı bir şekilde çakra kontrolü konusunda senseinden övgü aldı. Ardından Genzo Kagutse'nin onlara iyi bir shinobi olmak ve doğru ninja yolu seçmek konusundaki derslerini dinledi. Genzo'nun konuşmasından çok etkilenen Kagami ders çıkışına ona sensei olup olmayacağını sordu ve Genzo-san bunu kabul etti. Ardından köy binasının binasının önünde Genzo-san'ı beklerken diğer öğrencileriyle tanıştı ve Indra'nın toplantısı bittikten sonra sensei ile beraber ramen yemeye gittiler.
+                </p>
+                <p>
+                  Burada sensei ona görev kartını vererek görevler alabileceğini söyledi ve anlattı. Genzo Kagutse'nin eski bir öğrencisi gelerek onunla antrenman yapmak istedi, hep beraber antrenman sahasına gittiler burada Kagami'nin sırtına yan antrenman sahasında olan bir antrenman Katon justsusu isabet etti ve ilk defa bu kadar büyük bir acı çekti. Sensei'nin antrenmanını pür dikkat izleyerek bir şeyler öğrenmeye çalıştı. Antrenman bitimi hastanaye giderek yarasını tedavi ettirdi.
+                </p>
+                <p>
+                  İlk günü için çok dolu ve tecrübelerle dolu bir gün geçirdi aynı zamanda yeni arkadaşlıklar edinerek (özellikle Kota-kun) iletişimini güçlendirmeye çalıştı.
+                </p>
+              </div>
+            </article>
+
+            <!-- 2. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">2. KARAKTER GELİŞİMİ · DOSTLUKLAR, VADİ TATBİKATI &amp; CENAZE</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Arkadaş Grubu, Rehine Kurtarma Tatbikatı ve Shinobi Dünyasının Gerçeği</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #02 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Kagami Ren bugün kendisine yavaştan bir arkadaş grubu kurmaya başlamıştır. Derslerde tanıştığı arkadaşlarıyla dersten sonra konuşup hem iletişimini geliştiriyor hem de köy içinde tanınırlık kazanmaya başlamıştır. Gün içinde fuinjutsu ve çevre tanıma derslerine girerek shinobilik yolunda yeni bilgiler elde etmiştir. Dersten sonra @Genzo Kagetsu sensei ile B sınıfı bir görev yapmak için sözleşmiştir ama sensei'nin görevi olduğu için başka bir zamanda yapmak üzere anlaşmışlardır. Boş zamanını değerlendirmek için sınıftan tanıştığı yeni arkadaşları ile antrenman sahasına gidip ilk antrenman dövüşünü @Kota Mizaki ile yaparak onu yenmiştir. Bu antrenman dövüşünde tek bir tekniklikle karşısındaki alt ederek grubu içerisinde saygınlık kazanmıştır.
+                </p>
+                <p>
+                  Derslerden birinde tanıştığı bir diğer arkadaşı da @Raku Teki-kun oldu ve onunla da bir bağının geliştiğini hissetti.
+                </p>
+                <p>
+                  Genzo-san'ın eğitimi bittikten sonra karga ile haber yollatarak toplayabildiği tüm geninleri toplatıp köyün dışındaki vadiye çağırdı orada rehine kurtarma oyunu oynatmak amacıyla öğrencileri ikiye böldü, bir grup rehineyi savunacak bir grup ise rehineyi kaçıracaktı. Bu oyunun içinde rehine savunma tarafında yer aldı. Antrenman görevi başladığında karşısına çıkan ilk rakibine raiton jutsusu ve taijutsu kullanarak rehineden uzaklaştırdı ama ardından gelen kuvvetleri onu püskürttü, bu onu biraz tedirgin hale sokmuştu çünkü taijutsu konusunda diğer öğrencilerden geri kaldığını hissetmişti ve bunun üzerine çalışması gerektiğini düşündü. Görevin ardından toparlanma ve zihin yatıştırma için Genzo-san tüm öğrencileri etrafına toplayıp çember kurarak meditasyon yaptırdı.
+                </p>
+                <p>
+                  Günün sonunda kötü bir haber aldı. @Hiruma Nakagawa 'nin ölüm haberi üzerine genzo san ve öğrencilerle beraber cenaze törenine katıldı. Onunla birebir tanışmasa da köyde 1-2 defa görmüşlüğü vardı. Bu olay ona ölümün shinobi dünyasında ne kadar bize yakın olduğunu hatırlattı ve çok güçlenmesi gerektiğini bir kere daha hatırladı.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-manga-2" src="assets/image_baa507.jpg" alt="2. Karakter Gelişimi Manga Sayfası" class="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>MANGA SAYFASI · 2. GÜN GÜNLÜĞÜ</span>
+                    <span class="text-primary">MANGA #02</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 3. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">3. KARAKTER GELİŞİMİ · DOĞA SEZGİSİ, TURNUVALAR &amp; KUYRUKLU SIRRI</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Orman Meditasyonu, Shi Hyuga Yenilgisi, Rai'nin Örümceği ve 3 Kuyruklu</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #03 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Kagami için oldukça yeniliklerin olduğu ve kendisini keşfetmesine adım adım ilerlediği zamanlara girmiş olduğunu farkında olduğu aylar geçirdi. Gündelik shinobi derslerine katılımı devam ederken ders takiplerini yaptığı ve görevlerini tamamlayarak kendisini tecrübelendirdiği bir dönem oldu bu. Başından geçen son olaylardan sonra doğa hakkında araştırmalara girişen Kagami gündelik görevlerini tamamladıktan köy halkına karşılaştığı yılan hakkında sorular sorarak merakını gidermeye çalıştı. Aradığı cevapları tam olarak bulamasa da @Rai Yashiro ile köyde yaptığı ufak bir sohbette Rai'nin kendisine konu hakkında bir bilgisi olmadığı ama bilgi edinirse ona da haber vermesi gerektiğini söyledi. Bunun üzerine Kagami gündelik antrenmanlarını tamamladıktan sonra gece geç bir vakitte aklına köydeki büyük genin kütüphanesine gitmek geldi, burada aradığı şey hakkında bilgi edinebileceğini inandı. Gece gizlice kütüphaneye girerek doğa ile ilgili kitapları araştırmaya başladı, tam konu ile alakalı kitapların olduğu kısma geldiğince gaz lambasının gazı bitmesi sonucu kütüphaneden ayrılmak zorunda kaldı. Ertesi gün Kagami köyünde dışındaki ormanın derinliklerine giderek meditasyon yapıp çakra yollarını daha da genişleterek doğayı hissetmeye çalıştı, burada bir şey fark etmişti doğanın içinde bedeni çimlere temas ediyorken adete çakrasını daha kontrollü ve keskin hissedebilip vücudunun istediği yerlerine yönlendirebiliyor ayrıca doğadaki kuşların sesini, rüzgarın akışını ve havayı daha güçlü sezgileyebiliyordu.
+                </p>
+                <p>
+                  Köye döndüğünde ise geninler arasında ders niteliğinde ufak bir turnuva düzenlendiğinin haberi geldi. Yine çok heyecanlı bir hale bürünmüştü çünkü tekrardan kendisini kanıtlayabileceğine inanıyordu. Eşleşmeler sırasında @Shi Hyuga ile eşleşti, onu yeneceğinden kendi içerisinde çok emindi fakat dövüş başladığını andan itibaren ne kadar büyük bir yanılgıya düştüğünü fark etti, karşısında sanki bir genin yok ileri seviye bir chunin vardı. Tek bir kayde geçen hamle isabet ettiremeden müsabakayı kaybetti, bu onun aldığı ilk ciddi büyük yenilgiydi ve neye uğradığını şaşırdı ama bugünden itibaren anladı artık karşısındaki rakibe çok daha saygı göstermesi gerekiyordu kim olursa olsun ve kimseyi küçümsememesi lazımdı.
+                </p>
+                <p>
+                  Kagami kendini tekrardan kütüphanenin tozlu rafları arasında buldu, yine gecenin bir vaktiydi. İşte orada aradığı doğa ile ilgili kitabı bulmuştu, kitabı kimonosunun arasında sıkıştırdığı gibi hastanenin çatıısına gitti burada uzun süre kitabı inceleyip araştırdıktan sonra aradığı ne aradığı yılanı ne de o türe benzeyen bir yılan ilgili bilgi bulamamıştı. Artık Rai sensei'in yanına gidip bunu paylaşması gerektiğini hissediyordu. Ertesi sabah olduğunu şans eseri Hokage binasının önünde rai ile denk geldi. Ona durumdan bahsetti ardından Rai onunla sohbete başladı. Rai-sensei ona daha önce hayvanlarla ilgili duymadığı çok önemli bilgiler verdi, yılanlarla fazla haşır neşir olmanın sonuçlarının ölüme kadar gideceğini ama aynı zamanda onlarla bir şekilde bağ kurmanın yolları olduğu üstü kapalı olsa da söyledi. Ardından Kagamiyi inanılmaz şaşırtacak bir şekilde bir anda Rai sensei büyük bir örümcek çağırdı kagami bu durum karşısında dona kalmıştı. Rai sensei doğdaki hayvanlarla bir şekilde bağ kurmanın yolları olduğunu söylemekle kalmayıp kanıtlamıştı. Bu olay kagaminin ilgisini çok daha net bir şekilde bu duruma çekti. Köye döndüğünde B görevi için genin arayan arkadaşı @Toshihiko Wakusaki ve beraber chunin olan @Junichi Kaori ile birlikte B seviye bir göreve çıktılar. Bu görevin zor olacağını biliyordu, görev esnasında elinden geleni yaptı ama çok kötü ve aşılamaz bir durumun içinde buldular bir anda kendilerini tam bu esnada Junichi sensei bir anda 3 kuyruklu olarak adlandırılan canavarı içinden serbest bırakarak bu durumdan kurtardı öğrencilerini.Kagami zaten yakın bir zamanda Rai sensei'nin doğadaki yaratıklar hakkında onlara söylediklerini ve gösterdiklerini aklından çıkaramazken ardından bir de bu durumu yaşadı. Görev bittikten sonra Junichi sensei onlara durumu açıkladı, kendisinin içine kuyruklu bir canavar mühürlendiği ve bu canavarla anlaşmak için ve onu zapt etmek için neler yaptığını paylaştı ve bu bilginin aralarında sır olarak kalacağına dair söz istedi.
+                  Kısa sürede çok büyük bilgi seline maruz kalan Kagami Ren'in kafası çok karışıktı, ama köyündeki insanlara her anlamda yardım etmek için güçlenmesi gerektiğini farkındaydı ve bu yaşananlar shinobi dünyasında güç dengelerinin ne denli karmaşık olduğunu ona bir kere daha göstermiş oldu.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-manga-3" src="assets/image_baace1.jpg" alt="Doğa, Turnuva ve 3 Kuyruklu Manga Sayfası" class="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>MANGA SAYFASI · DOĞA, TURNUVALAR &amp; 3 KUYRUKLU</span>
+                    <span class="text-primary">MANGA #03</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 4. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">4. KARAKTER GELİŞİMİ · MADEN KEŞFİ &amp; SUNA S GÖREVİ</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Maden Bölgesi, Gizli Suna İstihbaratı ve Tokubetsu-Chūnin Reddi</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #04 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Kagami, son aylarda öğrendiği yeni bilgiler ışığında maden bölgesini araştırmaya koyuldu. Konoha’nın ormanlarında gezerken bir yardım çağrısı duydu: @Yabe Bokoji, bir çatının kenarında kıyafeti takılmış halde kalmıştı. Kagami onu kurtarıp inmesine yardımcı oldu. Böyle rastgele zamanlarda yapılan iyiliklerin ve tanışılan insanların bir gün hayatında yeniden karşısına çıkacağına çok inanan bir shinobiydi.
+                </p>
+                <p>
+                  Ormanın derinliklerine ilerleyerek maden bölgesine ulaştı. Madenin içinde ne aradığını bilmeden sağa sola bakınıyordu. Birkaç yılan izine rastlasa da aradığı büyüklükte bir yılanın izine rastlayamadı. Madenden çıkarken Konoha’dan gelen ders zilini duydu ve derse yetişmek için koşmaya başladı. Yine günlük derslerine girdi ve temel shinobi eğitimlerini almaya devam etti.
+                </p>
+                <p>
+                  Sıkıcı derslerden birindeyken Hokage danışmanının gönderdiği, mühürle işaretlenmiş bir karga geldi. Kargadaki mesajda, acilen Hokage binasına gelmesi emrediliyordu. Bir anda inanılmaz heyecanlanan Kagami, sensei’den izin alarak Hokage binasının yolunu tuttu. Neye uğradığını anlamadan kendini @Akio Akasaki, @Gin Aburame, @Arata Fuma ve @Arata Yukira ile birlikte Hokage ofisinde buldu. Orada onlara S rütbesinde, gizli bir görev verildi: Sunagakure’ye gidip Kazekage’yi öğrenmek, köyün siyasi durumunu ve genel havasını değerlendirmek gibi bilgiler içeren bir istihbarat görevi.
+                </p>
+                <p>
+                  Kagami çok şaşırmıştı. Neden bu kadar üst düzey bir görev için seçildiğini anlamamıştı, ancak o ortamda bunu sormaya cesaret edemedi. Tüm dikkatini Hokage danışmanının direktiflerine verdi. Binadan çıktıktan sonra Akio-san, görev hakkında konuşmak için onları ramenciye götürdü. Burada görevle ilgili kısa bilgiler verdi, herkesin birbiriyle tanışmasını sağladı ve görev sırasında birbirlerine nasıl yardımcı olabilecekleri hakkında kısa bir konuşma yaptı.
+                </p>
+                <p>
+                  Ardından sabaha karşı göreve çıkmak üzere Tanrıça Vadisi’ne doğru yola koyuldular. Orada Suna’da tanınmamak için kıyafetlerini değiştirdiler ve Hokage binasında verilen maskeleri taktılar. Sonrasında görev hakkında daha ayrıntılı bir toplantı yaptılar ve Suna’ya gezgin bir tüccar ailesi olarak gitmeye karar verdiler. Kagami’ye burada “Kar” takma adı verildi. Hazırlıklarını tamamlayıp Suna’ya doğru yola çıktılar.
+                </p>
+                <p>
+                  Çimen Ülkesi’ne geldiklerinde, tüccar rolünü sürdürmek amacıyla elindeki iki adet algılama parşömenini Akio’ya verdi ve orada ticaret yaptılar. Suna’ya vardıklarında gözlerine inanamadı: burası Konohagakure gibi sakin ve düzenli değil, tam tersine kaos ve karmaşa içinde bir köydü. Köyün içinde, güvenliği “Kuklacı” adındaki birinin sağladığını gördü. Ardından Akio-san ile birlikte polis eşliğinde Kazekage binasına alındılar. Gerekli istihbaratı edindikten sonra Konoha’ya dönüş yoluna koyuldular.
+                </p>
+                <p>
+                  Dönüş yolunda, Çimen Ülkesi’ndeyken, ticaret sırasında Suna’nın üst düzey yöneticilerinden biri onlara bir eser vermişti ve bu eserin suya atılması gerekiyordu. Akio eseri suya attıktan sonra yola devam ederlerken Kagami hızlıca o eseri alıp çantasına koydu. Bu, ilk defa bir emre karşı gelişiydi. Nedeni, eser üzerinde bir çakra izi veya araştırılabilecek başka bir iz olabileceğini düşünüp onu mühür birimine teslim etmekti. Ancak bunu yaparken çok yanlış bir şey yaptığını fark etti; çünkü bir genin aklına gelen bu fikir, takımındaki chunin komutan yardımcısı Akio Akasaki’nin zaten çoktan düşündüğü bir şey olmalıydı.
+                </p>
+                <p>
+                  Başlarına bir olay gelmeden ve kayıp vermeden kervana kadar ulaştılar ve güvenli bir şekilde Konoha topraklarına girdiler. Çantasında Akio'nun attığı eser olduğu için kendini çok gergin hissetmeye başladı ve kampa döndüklerinde yaptığı şeyin yanlış olduğunu düşünerek Akio-san'a bu durumu söyledi. Emrine itaatsizlik yaptığını duyan akio o an çok sinirlendi ve Kagamiye ufak bir ders vermek için sadece tek bir hafif vuruşla Kagamiyi metrelerce geriye fırlattı. Bu vuruş canını acıtmak için değil yaptığı itaatsizliğin ileriki rütbelerde ona ne kadar sıkıntı verebileceğini hatırlatmak amaçlıydı.
+                </p>
+                <p>
+                  Kampta üstlerini değiştirdikten sonra hiç vakit kaybetmeden Konoha hokage binasına gittiler. Görevlerini başarılı bir şekilde gerçekleştirdiğini bildirmek üzere Hokage ofisine çıktılar. Burada görev raporunu kimin verileceğini soruldu. Kagami sıraya geçmeye çalışırken öne çıktığı zannedilerek raporu onun sunmasını istediler. Şaşkın ve heyecanlı bir şekilde kalan Kagami raporu sunmaya başladı ama daha en başında Kazagake demesi lazımken Hokage dedi ve Hokage danışman yardımıcısı onu uyurarak geriye çekilmesini istedi raporu Akio'ya sundurttular. Akio-san görev raporunu başarılı ile sunduktan sonra sıra ödüllere geçti. Hiç beklemediği bir şekilde Tokubetsu-Chuninliğe terfi edildi. Bu duruma inanılmaz şaşırmıştı çünkü bu tahmin bile edemeyeceği bir ödüldü daha 12 yaşında olmasına rağmen böyle bir rütbenin altında ezilmek istemiyordu. Hokage binasından çıktıktan sonra Akio-san'ın yanına giderek bu rütbe için gereksinimlerine ne olduğunu ve nasıl altından kalkabileceği yönünde sorular sordu. Akio ile sohbetlerinden sonra chunin kıyafeti almak için terzinin yanına gitti tam bu sırada arkasında Hokage Danışmanı belirdi ve kendisiyle konuşmak istediğini söyledi. Konuşma esnasında bu rütbenin altından kalkıp kalkmayacağı hakkında soru sordu, Kagami bu rütbe için kendisini hazır hissetmediğini ve arkadaşlarının arasında farklı bir gözle bakılabileceğinden korktu ve rütbesini Onaylı Genin seviyesine düşürülmesini istedi. Bu hareket anlayışla karşılandı ve rütbesi düşürüldü.
+                </p>
+                <p>
+                  Bu zorlu rütbede böyle bir zorlu görevi başarılı ile tamamlayan Kagami artık kendine daha çok güveniyor ve yoluna çok daha emin adımlarla devam etmeye başlamıştır.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-suna-4" src="assets/image_baad40.jpg" alt="Suna İstihbarat Görevi Maskeli Shinobi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>SUNA İSTİHBARAT GÖREVİ · "KAR" TAKMA ADI</span>
+                    <span class="text-primary">GÖRSEL #04</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 5. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">5. KARAKTER GELİŞİMİ · ÜÇLÜ TAKIM, MADEN GENJUTSU'SU &amp; HAFIZA KAYBI</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Kenjutsu-Raiton Üçlüsü, Gece Madeni ve Satomi'nin Kurtarışı</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #05 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Kagami son yaşananlardan sonra çok etkilense de shinobi hayatına düzgün bir şekilde devam etmek için elinden geleni yapmaktadır. Görevlerini en kısa sürede bitiyor, derslerine oldukça yoğun ilgiyle takip edip derste de söz alarak sorulan soruları cevaplıyordur. Derslerden sonra Kota ile antrenman sahasında antrenman yapmak için gittiklerinde sahada başklarının olduğunu fark ettiler ve kimin sahayı kullanacağına dair ufak bir tartışma yaşadılar, bunu kısa bir antrenman dövüşü ile çözmeye karar verdiler. Tam bu sırada orada olan @Raku Teki de bu sohbete kulak misafiri olup bu antrenman maçına katılmayı teklif eder. Üçe üç bir antrenman maçına başlarlar, Raku'nun katon elementine hakimliği, Kota'nın suiton ile yatkınlığı ve Kagami'nin kejutsu raiton karışımı dövüş stiline karşı koyamazlar ve karşı takım antrenmanı kaybeder. Bu üçlü birliktelikten çok etkilenirler ve bundan sonra bu takım işini sık sık yapmaya karar verirler. Havanın kararmasına yakın Kagami, maden bölgesinin yakınlarındaki tepelik bir alanda meditasyon yapmayı sürdürmek üzere köyün dışına çıkar. Burada zamanın nasıl geçtiğini fark etmez ve meditasyonu bittikten sonra kapıların kapanma saatinin geçtiğini fark eder. Ardından hazır maden bölgesine yakın olduğu için gece geç saatlerde madene girmeye karar verir. Tam madene girdiği esnada karşısına maskeli bir adam çıkıp çok kalın ve sert bir ses tonuyla ona "çabuk içeri geçip yüzünü duvara daya" der. Karşındaki adamdan son derece korkan Kagami adeta büyülenmiş bir şekilde adamın dediğini yapar ve madenin derinliklerine doğru ilerler, madenin derinlerine geldiği sırada bir sürü maskeli adamla karşılaşır ve onlar Kagami gördüğü gibi kılıçlarını çekip Kagami doğrultup onun neden bu saatte burada olduğunu sorgulamaya başlar. Kagami klasik yılan hikayesini anlatır, maskeli adamlar ona pek inanmasa da madenin dışarısını çıkartır ve bir maskeli adam Kagami üzerinden çok güçlü genjutsu uygular.
+                </p>
+                <p>
+                  Bunun ardından Kagami o bir kaç saatte yaşadığı her şeyi unutarak köyüne doğru yola çıkar ama başı çok dönmektedir ve orada nasıl olduğunu hatırlayamaz, tam köyün girişine gelirken yığılıp kalır. Ardından sabah kapılar açana kadar hareketsiz bir şekilde baygın halde yatar. Sabah olduğunda @Satomi Sugino onu köyün girişinde bulup sırtına alıp hastaneye yetiştirir. Burada tedavisini olduktan sonra bilinci kendine gelir ama hiçbir şey hatırlamaz. Bir kaç saat sonra fiziksel olarak bir sorunu olmadan normal bir şekilde eğitimlerine devam eder.
+                </p>
+                <p>
+                  Kota ile birlikte B seviye göreve çıkmayı beklerken görevci ablanın orada, @Misaki Tanaki ve @Sakai Gondo ile karşılaşırlar, onlar da B seviye görev için senseilerini beklemektedirler. Uzun bekleyişlerin ardından sıkılan ekip Sakai'nin önerisi üzerine köyün içerisinde sessiz sakin ama doğayla iç içe bir yer meditasyon mekanına bakmaya doğru yola çıkarlar. Burada güzel bir sohbet geçirdikten sonra arkadaşlıklarının pekiştiğini hisseder.
+                </p>
+                <p>
+                  Uzun ve yorucu bir ayın ardından Kagami ile Kota her zaman buluştukları Kage binasının karşısındaki evin çatısında hoş bir sohbet edip gelecek hakkında konuşurlar.
+                </p>
+              </div>
+            </article>
+
+            <!-- 6. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">6. KARAKTER GELİŞİMİ · HOKAGE İNDRA'NIN KAYBI &amp; ÇAKRA EMİLİMİ</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Konoha Çanları, Kenjutsu Dojosu Hedefi ve Kuşun Çakrasının Tükenişi</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #06 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Kagami güne çok yoğun antrenmanlar ve sıkı derslerle başladı. Tempolu bir şekilde shinobi eğitimini sürdürdüğü esnada Konoha'nın çanları çalmaya başladı ve herkesi ivedi bir şekilde mezarlık alanına gelmesi istendi. Oraya gittiğinde gözlerine inanamadı çünkü karşısında Indra Uchiha'nın naaşı duruyordu, evet Hokage Indra ölmüştü! Bu olayın şokunu atlatamayan Kagami cenaze töreni sırasındaki konuşmalardan da etkilenerek kendisinin nasıl acımasız ve beklenmedik bir dünyada olduğunu tekrardan hatırladı, bu ölüm onu o kadar yıkmıştı ki o ilahi gücü ve asla yenilmeyecek gibi gözüne gelen Indra Uchiha'nın da bir ölümlü olduğunu en acı şekilde anladı.
+                </p>
+                <p>
+                  Sıradan geçen eğitim günlerinin ardından Hokage binasını orada karşılaştığı @Kuroame Hoshigaki ile sohbetinde kendisinin yeni bir kenjutsu dojosu kurduğunu ve buna katılmak isteyip istemediğini sordu. Bu haberi alan Kagami çok heyecanlandı çünkü kendisi katanasına çok bağlı ve kenjutsu üzerinde ustalaşmak isteyen bir genindi ama şöyle bir engel vardı önünde bu dojoya seçimler yapılarak sınırlı kişi alınacaktı, işte karşısında aşması gereken gerçek bir engel burada artık takılmaması ve ilerlemesi gerekiyordu tüm odağını bunun üzerine vermeye başladı.
+                </p>
+                <p>
+                  Dojo alımları haberinden sonra istikrarlı kenjutsu antrenmanlarını yaptıktan sonra her zaman meditasyon yaptığı yere giderek burada yine kendi kendine çakra hakimiyeti ve meditasyon üzerine çalışmaya başladı. Tam bu esnada omzuna bir kuş konuda ve meditasyon halinde olduğu için o kuşun çakrasını hissetmeye başladı. Gözlerini açıp kuşu elini alıp severken çok tuhaf ve acı dolu bir şey yaşadı. Kuşun içindeki çakrayı parmaklarından kendisine aktığını hissetti ve bir süre sonra kuşun içindeki tüm çakrayı emerek kuşun ölümüne yol açtı. Bu duruma çok şaşırdı ve ne yapacağını bilemeyerek olduğu yerden uzaklaştı. Belki de Kagami Ren'in içinde yeni bir şeyler doğuyordu.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-nature-6" src="assets/image_bab02c.jpg" alt="Hokage Kayalıkları Karşısında Doğa ve Çakra Meditasyonu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>DOĞA &amp; ÇAKRA HAKİMİYETİ · KONOHAGAKURE</span>
+                    <span class="text-primary">GÖRSEL #06</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 7. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">7. KARAKTER GELİŞİMİ · CHŪNİNSİZ B GÖREVİ &amp; ÖZGÜVEN</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Kaçak Shinobilere Karşı Kenjutsu-Raiton Saldırısı ve Dönüm Noktası</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #07 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Bugün Kagami için çok sıradan bir gün olarak geçiyordu. D ve C seviye görevlerini yapıyor, gündelik derslerine katılıyor, arkadaşlarıyla sosyalleşiyor ve köyde daha iyi bir shinobi olmak için senseilerine ve köy halkına karşı her zaman güvenilir olmaya çalışıyordu. Genzo-sensei önderliğinde  @Akayama Nagagumi ve @Toshihiko Wakusaki beraber B seviye bir göreve çıkmak için Konoha köy kapısının önünde beklerken Genzo-san'ın aniden ortaya kaybolması ile birlikte 2 tane genin arkadaşıyla elinde bir görev kartı varken ortada kalmıştı.
+                </p>
+                <p>
+                  Bir süre Genzo-san'ın ortaya çıkmasını beklerken görev yerine doğru da yola çıktılar, görev bölgesine geldikten sonra ise aralarında ufak bir tartışma yaşandı. Bu tartışma B seviye bir görevin yanlarında chunin olmadan yapmanın ne kadar tehlikeli ve yasak olduğu hakkındaydı ama Kagami kendisine güveniyordu ve arkadaşlarını bir şekilde ikna etmeyi başardı. İlk defa yanlarında üst rütbe bir shinobi olmadan bu derece tehlikeli bir göreve girişiler. Ardından kaçak ninjalar belirmeye başladı ve Kagami hiç tereddüt etmeden katanasını kınından çıkartıp çakrasını yoğunlaştırdığı gibi raiton tekniklerine kullanarak bu gruba saldırdı arkasından da Toshihiko'da katıldı ve ninjaları bir anda alt ettiler. Bu olanlara çok şaşırmıştı çünkü kendi gücünün arttığını ve de bu seviye bir görevi tek başına yapabileceğini öğrenmişti. Bugün onun için büyük bir dönüm noktası niteliğindeydi bundan sonra artık omuz omuza savaştığı arkadaşları ve kendine olan kocaman güveni ile shinobi yoluna devam edecekti.
+                </p>
+              </div>
+            </article>
+
+            <!-- 8. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">8. KARAKTER GELİŞİMİ · ŞELALE DENGE TESTİ &amp; İÇSEL YOLCULUK</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Kütük Üzerinde Tek Ayak, "En Yakın Arkadaş" Sorusu ve Çakra Emilimi İtirafı</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #08 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Genzo-san tüm öğrencilerine birer karga yollayarak onları köyün dışında şelalenin oraya bir düşünce denge eğitimine çağırdı. Burada fiziksel açıda zorlanırken zihinsel bir testten geçmeleri istendi. Şelalenin ortasına dikilen uzun ve ince kütüklerin üzerinde tek ayak üzerinde durmaları istendi burada tek ayağının üzerinde gözleri kapalı aşırı dengeli bir şekilde duran Kagami testin fiziksel kısmını geçtiğini düşünüyordu ama tam bu sırada Kawanari-san gelerek ona bir soru sordu.
+                </p>
+                <p>
+                  "Bir görev sırasında köyün için en yakın arkadaşını öldürür müsün?"
+                </p>
+                <p>
+                  Bu soruya cevap vermekte zorlansa da Kagami net bir şekilde "Öldürürüm." cevabını verdi. Kawanari-san sorusunu tekrar etse de Kagami aynı cevabı tekrarladı. Kawanari bir sonraki öğrenciye doğru ilerlerken arkasından @Yura Hanakai geldi ve onu tek ayak üzerinden düşürmek için bir anda Raiton tekneği kullandı buna rağmen dengesini koruyan Kagami testi kendi içinde başarılı bir şekilde geçti fakat kendisine iletilen o soruya takılı kalmıştı. Gerçekten köy içinde sevdiklerini öldürebilir miydi? Sanırım evet çünkü Kagami için köy ve içindeki sivillerin korunması en önemli şeydi. Onun için Konohagakure bir evdi ve köy için hem ölür hem öldürür yine bu sorunun cevabını verirken kalbinin derinliklerinde bir yerde bir şey acıdı.
+                </p>
+                <p>
+                  Eğitim ardından Genzo-san öğrencileri etrafına toplayıp konuşma yapmak istedi ama Kagami, Genzo'ya anlatacağı özel bir konu için kendisini kenara çağırdı ve geçen gün meditasyon sırasında başına gelen olayı anlattı. Kuşun eline konduğunu ve çakrasını emerek onun canını aldığı o hadiseyi anlattı. Genzo-san bu konu hakkında bir bilgiye sahip olmadığını ama köy kütüphanesinde bu konu hakkında bir şeyler olabileceğini sordu ve önümüzdeki günlerde de bu konu hakkında bilgi sahibi olan birisi varsa kendisine yönlendireceğini söyledi.
+                </p>
+                <p>
+                  Şu sıralar çok sakin ve içsel yolculuğuna çıktığı dönemlere girdiğini hisseden Kagami eğitimlerine de ara vermeden shinobi yolu hakkında kafasında soru işaretleri oluşmaya başladığını hissetti.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-waterfall-8" src="assets/image_bab4fd.jpg" alt="Yağmurlu Şelale Üzerinde Tek Ayak Denge ve Düşünce Eğitimi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>ŞELALE DÜŞÜNCE &amp; DENGE EĞİTİMİ</span>
+                    <span class="text-primary">GÖRSEL #08</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 9. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">9. KARAKTER GELİŞİMİ · KENJUTSU MASTER</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Mesafe, Denge, Zamanlama · 35 KG Doton Kılıç ve Riki'nin Dersleri</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #09 · 剣術
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Köydeki derslerime girmiş gündelik D ve C seviye görevlerimi yaptıktan sonra köyde aylak aylak gezerken @Kazuma Senju  B seviye görev yapmayan geninler ararken bana denk geldi ve göreve katılmak isteyip istemediğimi sordu. Bir senju klan üyesini bu teklifini asla reddedemezdim ve can atarak göreve katıldım. Basit geçen B seviye görevin ardından Kenzuma-sanla muhabbet ettikten sonra @Kuroame Hoshigaki 'nin yaptığı kenjutsu dojosu seçmesine katılmam gerektiğini ileterek yanından ayrılmam gerektiğini söyledim ama şansa bak ki Kenzuma-san'da o dojodaki sensilerden biriymiş ve oraya beraber gidebileceğimizi söyledi.
+                </p>
+                <p>
+                  Köy arenasında toplandıktan sonra kenjutsu dojosunun yolunu tutmak üzere ben ve aşağı yukarı 15 genin denizin arasına gizlenmiş bir mağarada bulunan kenjutsu dojosuna vardık burada ilk öğrendiğim şey Kenjutsu'nun 3 temel ülkesi oldu.
+                </p>
+                <p>
+                  Mesafe<br>
+                  Denge<br>
+                  ve Zamanlama
+                </p>
+                <p>
+                  Bu basit ilkeler üzerine biraz konuşma yaptıktan sonra hemen ardından fiziksel antrenmana geçmeden önce elimize @Ryuma Senju 'nun bize yapmış olduğu dotondan yapılmış 35KG'luk bir kılıç verildi ve basit vuruşlar yapmamız istendi. Bu antrenmanda çok zorlandım çünkü daha önce bu kadar ağır bir kılıç kullanmamıştım kollarım ve omuzlarım bitkin haldeydi, hiç hız kesmeden  mekik ve şınav egzersizlerine geçtik. Burada adete tüm kas dokularım yanıyor ve fiziksel anlamda kendimi çok zorlanmış hissediyordum, buna rağmen antrenmanı yarıda kesmeden devam edebildim. Antrenmanın sonlarına doğru gelirken dojodaki diğer geninlerle herkesin tek olduğu eleme usulü mini bir turnuva yapıldı. Taktiksel üstünlüğümü kullanarak bu turnuvada 5. oldum. Elenmiş yerime geçerken orada uzun zamandır görmediğim eski bir dost @Riki Homichi ile karşılaştım ve kendisinin de Raiton-Kenjutsu konusunda ilerlemesi hakkında sohbet ettik.
+                </p>
+                <p>
+                  Antrenmanın sonunda köye döndüğümüzde Riki'ye bana kenjutsu konusunda Riki'ye bana yardım edip edemeyeceğini sordum çünkü o mini turnuvada kendisi 1. olmuştu. Bu teklifimi kırmadan hemen beni arenaya getirip kenjutsu konusunda bir sürü teknik ve taktik gösterdi. Adete hiçbir şey bilmediği fark ettim ama bu kenjutsu eğitimi ve Riki'nin yardımları sayesinde çok ilerlediğimi de hissedebiliyordum.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-dojo-9" src="assets/image_bab7ad.jpg" alt="Kenjutsu Master Dojo Kılıç Eğitimi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>KENJUTSU MASTER · DOJO ANTRENMANI</span>
+                    <span class="text-primary">GÖRSEL #09</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 10. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">10. KARAKTER GELİŞİMİ · ÖFKE - KEDER - BUHRAN</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Orman Suyu, Hamam Ruhu ve Yorin Mugen İhaneti Sarsıntısı</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #10 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  @Kazuma Senju tekardan beni @Genjiro Tsuranagi ve @Akayama Nagagumi 'yi B seviye göreve çıkardı. Artık B seviye görevler görece basit gelmeye başlamıştı, buradaki kaçak shonibileri adete biçebiliyordum. Görev bittikten sonra savaş yeteneklerimizi test atmak amacıyla sırayla Kazuma-san'a saldırdık ve bize nerelerde eksik kaldığımızı söyledi. Kenjutsu konusunda ilerlediğimi söyledi ve gayet başarılı olduğumu belirtti ama Raiton konusunda geri kaldığımı ve gelişmem gerektiğini belirtti.
+                </p>
+                <p>
+                  Görevin ardından ninja yolumuz hakkında sohbet ederek köye geri döndük. Köye döndüğümüzde bize senju klan evini gösterdi sonrasında köy hamamına ilerledik. Burada uzun süredir duymadığım hisleri duydum tüm shinobi dünyasının ağırlığı ve kasvetini arkada bırakarak gönlümüzce dans edip eğlendik. Görev sonrası hamama girip temizlenirken Kazuma-san bize kendi yaptığı Orman Suyu  adlı içkiden ikram edip içerken bir anda yokluktan bir ses geldi " BURADAN ÇIKIIIN " hamam'ın hayaleti bize seslendi ve buradan acilen çıkmamız gerektiğini söyledi, Kazuma-san hamam ruhuyla konuşarak onun kim olduğunu öğrenmeye çalıştı ama bir anda karga gelerek acilen çağırıldı ve bu görevi bize devretti. Ardından tam ruhla konuşurken @Kesshin Hagame geldi ve bize bu ruhun büyük dedesi olduğunu söyledi. Biraz konuşup ruhu tanımaya başladıktan sonra onu sinirlendirmemek için hamamdan çıktık. Görevin ardından yaralarımı iyileştirmek için medikal birimlerin yanına uğrayıp tedavi olurken bir anda gördüğüm şeyler karşısında gözlerime inanamadım. Akuma-san gelmişti ve göğsünde pençe şeklinde derin bir yara vardı. Genjiro dizlerinin üzerine çökmüş ağlıyordu ona olan biteni sordum o da tam bilmiyordu. Akayama bana bir karga gönderdi ve köy kapısına çağırdı. Öğrendiklerim karşısında tekrardan şok geçirmiştim. Yorin mugen köye ihanet edip Hokage-Sama'yı öldürmeye çalışmış ve kendisine maskeli özel bir birim kurmuş aynı zamanda Sunagakure ajani olduğu hakkında biilgiler edindim. Hem bu olaya çok sinirlenmiş hem de çok kafam karışmıştı. Sürekli köyde büyük klanların siyasi oyunları yüzünden Konoha zayıflıyor ve iç çatışmalarından dolayı düzen sağlanamıyordu.
+                </p>
+                <p>
+                  Hiçbir chunin olan biten hakkında geninlere açıklama yapmıyordu aksine bizi salak yerine koyup bir şey yok bir şey yok diyerek geçiştirmeye çalışıyordu. Daha olayların şokunu atlatamamışken ders zili çanları çaldı. Bize derste bir açıklanır umudu ile derse koştum ama çocuk uyutur gibi bize giriş seviyesi çakra dersi verildi. Bu duruma çok sinirlendim bizler konohanın birer genini olsak da aynı zaman da askerleriyiz de dersin teorik kısmı bittikten sonra pratik kısmına geçerken ilk defa asla yapmayacağım bir şey yaptım ve dersten kaçtım. Konoha'nın iç yönetiminde iyi şeyler olmadığına artık emindim ve bir şeylerin de düzelmesi lazımdı.
+                </p>
+              </div>
+            </article>
+
+            <!-- 11. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">11. KARAKTER GELİŞİMİ · GÖLGE KAGE · ÇELİĞİN İRADESİ · GENİN BİRLİĞİ</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Siyasi Gölge, 3'e 3 Takım Uyumu ve Raiton: Jinrai Senbon</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #11 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p class="font-mono text-xs text-secondary uppercase tracking-wider">Gölge Kage</p>
+                <p>
+                  Uzun arada sonra @Genzo Kagetsu sensei ve @Akayama Nagagumi ile B seviye görev çıktık. Her geçen gün bu B seviye görevler daha da kolaylaşıyor benim için. Görevi başarıyla tamamladıktan sonra köyü tepeden gören bir yükseklikte Genzo-san ile köyün son olan biten olayları hakkında konuştuk. Öğrendiğim şeyler beni pek de şaşırtmadı @Yorin Mugen-sama ile Hokage sama aslında Kagelik için bir duelloya tutuşmuşlar ama işin sonunda bir şekilde Yorin-san hain ve suna ajanı ilan edilmiş. Köyün içerisinde dönen siyasi oyunlardan sıkılmış olsam da mevcut köy idaresinin daha güçlü bir shinobide olmaası fikri aklıma daha çok yatmıştı ve bir noktada Yorin-san'ın hakkının yendiğini düşünüyorum. Bu koşullarda fikrimi açıkça dile getiremesem de olan olayları gözlemleyip köyün gidişatına göre bir pozisyon almam sanırım en doğrusu olacaktır. Bu yaşımda bu kadar köy siyasetini bilmem ve istikrarsız bir konohada yaşamak içimi oldukça huzursuz ediyor.
+                </p>
+
+                <p class="font-mono text-xs text-secondary uppercase tracking-wider pt-2">Çeliğin İradesi</p>
+                <p>
+                  Köye döndükten sonra antrenman alanında @Toshihiko Wakusaki ile karşılaştık, antrenman sahası oldukça kalabalıktı. Bu sırayı beklemeye hiç niyetim yoktu aklıma bir fikir geldi karşıda sohbet eden 3 tane yeşil taytlı genin vardı onlara 3 e 3 antrenman yapmayı teklif ettik, başta birazcık yanaşmasalar da bu teklife sonrasında teklifimizi kabul ettiler. İnsanlar sürekli 1 e 1 antrenman yapıyor ama gerçek bir savaş durumunda takım halinde hareket edip uyum yakalamak bence en önemli şeylerden biridir. Belki de bu köy için ileride @Akayama Nagagumi ve @Toshihiko Wakusaki ile sırt sırta dövüşeceğim için onların stilini de kavramak ve savaşımızı bir ahenk içerisinde uygulamamız lazımdı. Antrenman başladı, ben ve Akayama kenjutsu stillerimiz benzer olduğu için doğal bir uyumumuz vardı ama bizim stilimizi tamamlayan Toshihiko-kun oldu. Karşımızdaki rakipleri basit bir şekilde yendikten sonra antrenman alanından gururlu bir şekilde uzaklaştık. Artık genin rütbesini fazlasıyla taşıyıp sonlarına doğru geldiğimizi hissetmeye başlamıştım.
+                </p>
+
+                <p class="font-mono text-xs text-primary uppercase tracking-wider pt-2">Genin Birliği</p>
+                <p>
+                  Son yaşanan olaylardan sonra köyde geninlerin eğitimleri aksamaya başlamıştı bunu herkes farkındaydı. Köyde gezinirken köy kapısının yakınlarında geninler arasında bir antrenman kulübü kurulacağı tarzında haberler duydum. Kapıya gittiğimde @Riki Homichi ve @Gintaro Fukami önderliğinde taijutsu ve kenjutsu antrenmanı yapmak için bir ekip kurduklarını gördüm. Riki zaten tanıdığım bir kenjutsucuydu ve nasıl genin olduğunu hala anlamadığım biriydi çünkü dövüş kabiliyeti çok ileri düzeydedi bence. Köyün dışarısında ufak bir antrenman alanında kenjutsucular ve taijutsucular olarak ikiye ayrılıp antrenman yapmaya başladık. Riki raiton ve kenjutsu konusunda ustalıklarını yeni katana kullanmaya başlamış kişilere öğretti, bu temel seviye bilgileri ben zaten biliyordum. Rikiye raiton üzerinde bir kaç soru sordum ve bana katanamı sallarken nasıl Raiton: Jinrai Senbon kullanabileceğimi gösterdi, kendime yeni bir teknik daha katmıştım artık kenjutscum konusunda çoğu kişiden daha ileri seviyeye geldiğimi hissetmeye başlamıştım.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-outline-variant hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-cliff-11a" src="assets/image_bab845.jpg" alt="Uçurum Kenarında Takım Sohbeti" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-3 py-2 text-xs font-mono text-on-surface-variant flex items-center justify-between">
+                    <span>GÖLGE KAGE · BAKIŞ</span>
+                    <span class="text-primary">GÖRSEL #11A</span>
+                  </figcaption>
+                </figure>
+
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-outline-variant hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-arena-11b" src="assets/image_bab867.jpg" alt="Arenada Karşılaşma ve Takım Dizilimi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-3 py-2 text-xs font-mono text-on-surface-variant flex items-center justify-between">
+                    <span>ÇELİĞİN İRADESİ · ARENA</span>
+                    <span class="text-primary">GÖRSEL #11B</span>
+                  </figcaption>
+                </figure>
+
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-outline-variant hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-water-11c" src="assets/image_bab8a1.jpg" alt="Su Kenarında Sessiz Durum Değerlendirmesi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-3 py-2 text-xs font-mono text-on-surface-variant flex items-center justify-between">
+                    <span>GENİN BİRLİĞİ · KEŞİF</span>
+                    <span class="text-primary">GÖRSEL #11C</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 12. KARAKTER GELİŞİMİ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">12. KARAKTER GELİŞİMİ · ÇAKRA GİZLEME, KAPI NÖBETİ &amp; CHŪNİN ADAYLIĞI</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">10 KG Ağırlıklar, Suna'ya Karşı Kapı Savunması ve Genzo'nun Varlık Silme Tekniği</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #12 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Haftaya her zamanki gibi arkadaşlarımla antrenman yapıp gelişimimi sürdürmek amacıyla köyün dışında yüksek bir tepede antrenman yapmak üzere köyden ayrıldık. Köyden ayrılırken Genzo-san'ın ben istirahat ederken çakra gizleme konusunda Akayama ve Toshihikoya teorik olarak öğrettiği teknikten bahsettiler. Çok ilgimi çekmişti çünkü bugüne kadar her zaman çakramı yaymak için meditasyonlar yapmıştım, bu sefer bunun tam tersi bastırmak ve varlığımı gizlemek için çalışmam gerektiğini öğrendim. Tepeye vardığımızda hep beraber meditasyon yaparak çakramızı bastırmaya ve sönümlemeye çalıştık. Bu antrenmanda ilk denememde başarılı olamadım aşırı derece mide bulantısı ve soğuk terleme etkisi yarattı, ben de meditasyonumu yarıda keserek fiziksel antrenmanımı ve kenjutsu becerilerimi geliştirmek üzere bölgede çalışmaya başladım. Kenjutsu dojosunda olduğumdan dolayı bunları yaparken bileklerim 10'ar kiloluk ağırlıklar takılıydı. Artık kendimi eskisine göre daha kuvvetli hissetmeye başlamıştım ve vuruşlarım çok daha keskinleşmeye başladı.
+                </p>
+                <p>
+                  Ardından köye döndüğümüzde kapıda Konoha'nın tüm rütbelilerinin ve büyüklerinin olduğu bir topluluk gördük. Suna ile olan savaşımızda ard arda aldığımız mağlubiyetlerden sonra Sunagakure jonin ve chuninleri Tanrıça Vadesine kadar gelmişlerdi ve topraklarımızı savunmak için köyümüzde büyük bir güç toplanmıştı. İvedilik bir şekilde köyden çıkan üst rütbelilerimizin ardından köyde sadece bir kaç chunin kalmıştı. Bu durum beni çok rahatsız etti ve hemen @Riki Homichi-kun'a karga yolladım "Toplayabildiğin kadar bileğine güvendiğim tüm adamları topla".
+                </p>
+                <p>
+                  Çok vakit geçmeden Riki-kun ve arkadaşları köy kapısının etrafında toplanıp köyümüze gelecek olası tehditlere karşı savunma yapmak maksadıyla nöbet tutmaya başladık. Bizi gören diğer geninler de yanlarımızda saf tutmaya başladı. Kapıdaki diğer chuninler bizi görüp yanımıza geldi ve dağılmamızı söyledi ama biz reddettik ardından madem bu kadar durmak istiyorsunuz durun bakalım bu kapıdan içeri kuş uçmasın dendi. Uzun bir nöbetin ardından çevre yerleşkelerden gelen haberlere göre Konoha kuvvetleri Sunagakureli askerleri ezici bir üstünlükle yendiğini haberini aldık. Bu sevinçli haberle beraber tüm geninler olarak kahraman Konoha joninlerimizi karşılamak için köyün girişinde şaşalı bir giriş düzeni aldık. Aldığımız haberlere göre @Makumo Aksaki-san suna birliklerinin çoğunu tarumar ederek bu zafere önderlik etmiş. Köye geldiği gibi "Akio-samaaaaa" diye bağırarak tüm geninlerin coşkunu ateşledik ve Akio samanın etrafına toplanarak kutlamara başladık.
+                </p>
+                <p>
+                  Büyük bir kutlamanın ardından @Kuroame Hoshigaki -san ile kenjutsu dojosunda az kişiyle eğitim yapmaya gittik. Buradaki eğitimde ikişerli gruplar halinde Kuroame-san'a karşı hünerlerimizi gösterdik. İlk aşamayı geçtikten sonra kazananlar arasında mini bir turnuva düzenlendi bu turnuvada elendik maalesef. Hala kendimden çok daha güçlü geninlerin olduğunu farkındaydım ama çalışmalarıma asla ara vermeden güçlü bir Kenjutsu Usta olmak için emin adımlarla çalışmalarıma devam etme isteği içimdeki ateşte daha da harlandı.
+                </p>
+                <p>
+                  Köye dönmemizin ardından artık bitkin haldeydim biraz yıkanıp kendime gelmek için Akayama ve Toshihiko ile hamama gittik. Hamamdan çıktıktan sonra görevi ablanın önünde @Genzo Kagetsu-san ile karşılaştık ve ben yokken olan eğitim hakkında konuştuk. Beni Köyün ilerisindeki şelalelere getirip tekniğini gerçek manada gösterdi. Sanki karşımda olan Genzo-san bir anda buhar olup uçmuştu normalde çakraları hissetme konusunda kendime güvenirdim ama orada adete varlığını silmişti Genzo-san. Bu tekniğin karşısında çok etkilendim öğrenmek için yanıp tutuşmaya başladım. Genzo-san yakında bir chunin sınavı olacağını ve orada beni aday göstereceğini söyledi hemen akabinde. Bu beni çok heyecanlandırdı ama acaba başarılı olabilecek nitelikte miydim kafamda hala soru işaretiydi.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-dojo-group-12" src="assets/image_bab8bf.jpg" alt="Dojo İçinde Shinobi Ekibi ve Sensei Karşısında Duruş" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>DOJO TOPLULUK KAYDI · KONOHAGAKURE</span>
+                    <span class="text-primary">GÖRSEL #12</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 13. KARAKTER GELİŞİMİ: ÇÖKÜŞ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">13. KARAKTER GELİŞİMİ · ÇÖKÜŞ</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">10 Ham Çelik, Devasa Kartal Saldırısı ve Bel Kırığı Ameliyatı</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #13 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Haftaya iyi başlayamamıştım. Hem dersleri kaçırdım hem de eğitimleri. kendi başıma haftalık görevleri tamamlamaya çalışırken, kenjutsu antrenmanı, çevre yerleşkelere parşomen teslim etme, kedi yakalama gibi rutin işler oldukça tatsız bir zaman içerisindeyim. Köy kapısının önünde tüccarlar olduğu haberi geldi. Henüz daha genin seviyesi gerekli ekipmanlarımı tamamlayamamıştım ve tüccarlar benim için fırsattı koşarak yanlarına gidip genin ekipmanları olup olmadığını sordum ama maalesef ekipmanlar yoktu onun yerine onları yaptırabileceğim ham madde olup olmadığını sordum. Çok şanslıydım tanesi 100 RYO'dan 10 adet ham çelik aldım.
+                </p>
+                <p>
+                  Tüccarlarla sohbet ederken köy kapısının hemen dışında büyük bir kartal görüldüğü haberi geldi ama ben pek ciddiye almadım sanırım. Bazı insanlar korku içinde ondan kaçıyordu bazılarıysa onu yakalamaya çalışıyordu. Tam köye döneceğim esnada ufuktan karga belirdi devasa boyutlarda olan çok sivri gagalı bir kartaldı onu görür görmez köye doğru hızlı adımlarla uzaklaşmaya başladım ama üzerime geldi. Ben de bir anlık panikle çöküp onunla konuşmaya çalıştım, tüm ilgisini yanlışlıkla üzerine çektim. Tam onunla konuşup sakinleştiriyormuş gibi olsam da beni tuttuğu gibi göğe yükselmeye başladı.
+                </p>
+                <p>
+                  Gözlerime açtığımda yüzüstü hastanede yatıyordum. Belim kırılmıştı ve ciddi ağrılarım vardı @Kagami Tsukumo-san yanıma gelerek o kartalın beni çok yükseklerden yere doğru sertçe bıraktığını öğrendim ve çok ciddi bir ameliyat geçirdiğimin haberini aldım. Neyse ki kalıcı bir hasar olmamıştı belli bir süre yürüme zorluğu ve bi ihtimalde olsa kalıcı ağrılar olabileceği de söylendi. Korktuğum başıma gelmişti daha büyük bir shinobi olmadan fiziksel olarak kısıtlanmış olabilirdim. Ahmakça davrandım...
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-hospital-13" src="assets/image_bac30e.jpg" alt="Hastanede Yüzüstü Tedavi Süreci ve Ziyaret" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>ÇÖKÜŞ · HASTANE TEDAVİ KAYDI</span>
+                    <span class="text-primary">GÖRSEL #13</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 14. KARAKTER GELİŞİMİ: MENTAL KALKIŞ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">14. KARAKTER GELİŞİMİ · MENTAL KALKIŞ</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Setomi'nin Balıkları, Daigo Moriyama'nın Taijutsu Daveti ve Genjiro'nun Özverisi</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #14 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Hastaneden taburcu olduktan sonra @Setomi Aoyama ile beraber köyde yürürken Setomi bana balık tuttuğunu ve bunları yemek isteyip istemeyeceğimi sordu. Ben de beraber yemeyelim antrenman sahasının oraya gidelim belki aç olan geninler vardır onlarla beraber yiyebiliriz diye konuşurken karşıdan @Daigo Moriyama ile beraber öğrencileri geliyordu, yürüyüşümdeki aksamayı gören Daigo-san bu durumun nasıl olduğunu sordu. Durumu anlattıktan sonra antrenman yapmaya gideceklerini ve onunla gelip gelmeyeceğimi sordu ben de setomiyle beraber Daigo-san'a eşlik ettim Konoha antrenman sahasının yukarısındaki yeşillik alanda antrenman yapmak üzere vardık. Daigo-san öğrencilerine antrenmanı anlatırken setomi de balıkları hazırlamak için çalışmalara başladı. Ben de uzun süredir Daigo-san ile konuşamadığım için orada biraz sohbet ettik, kendisi bana fiziksel gücümü arttırarak kenjutsu üzerindeki hakimiyetimi arttırabileceğimi söyledi ve iyileştikten sonra kendisinin yanına gidip onunla beraber taijutsu antrenmanı yapmamı istedi. Bu teklif beni çok mutlu etmişti çünkü Daigo-san gibi büyük bir shinobi ve savaş kahramanının bana taijutsu eğitimi vermesi beni gerçekten çok mutlu ederdi ve onun sert antrenmanları beni saf güç konusunda çokça güçlendirebilirdi.
+                </p>
+                <p>
+                  Bir süre Daigo-san'ın öğrencilerini izledikten sonra cuhnin sınavı varken geninler için de ufak bir genin turnuvası olacağı haberi kargalarla bize iletildi. Daigo-san'ın öğrencileri turnuvaya katılmak üzere sınavdan ayrıldı biz de setomi ve Daigo-san ile beraber balıkları pişirip afiyetle yedik. Daigo-san ile böyle uzun süreli zaman geçirmek beni mental olarak çok yükseltti, çünkü belimin durumu canımı gerçekten sıkıyordu.
+                </p>
+                <p>
+                  Yemeği afiyetle yedikten sonra chunin sınavının final etabını izlemek üzere Ölüm ormanına yola çıktık. Belimden dolayı çok uzun mesafeler yürüyemiyordum, ölüm ormanına giderken @Genjiro Tsuranagi ile karşılaştık kendisi chunin sınavından elenmişti onun adına çok üzüldüm ama ben de bu sınavlara katılacaktım böyle bir talihsizlik başıma gelmeseydi o yüzden bu beni çok daha derinden yaralıyordu. Genjiro beni sırtına alıp ölüm ormanına sınavın son etabını izlemeye getirdi. Bu benim için bir yandan iyi olmuştu çünkü kendi seviyemdeki insanların bu sınavın son etabında ne kadar özverili olabileceği görmüş oldum.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-meadow-14" src="assets/image_bac346.jpg" alt="Yeşillik Alanda Setomi ve Daigo ile Sohbet ve Balık Hazırlığı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>MENTAL KALKIŞ · YEŞİLLİK ALAN BULUŞMASI</span>
+                    <span class="text-primary">GÖRSEL #14</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 15. KARAKTER GELİŞİMİ: ÇELİĞİN HÜKMÜ -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">15. KARAKTER GELİŞİMİ · ÇELİĞİN HÜKMÜ</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Kenjutsu Turnuvasında Riki Homichi ve Genzo Kagetsu Düellosu</h3>
+                </div>
+                <span class="font-mono text-xs text-secondary bg-secondary/10 border border-secondary/40 px-3 py-1 rounded">
+                  KAYIT #15 · 剣術
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Sınavları izleyip köye döndük. Tam köye döndüğümüz esnada kenjutsu kullanıcıları için büyük ödülü olan bir turnuva olduğuna dair haber aldık onu izlemek üzere köy arenasına doğru yola çıktım. Yavaş da olsa arenaya vardım, ilk eşleşme @Riki Homichi ile @Genzo Kagetsu oldu. Riki çok sevdiğim ve bana katana hakimiyetim üzerinden bolca eğitimler verip çok yardımcı olmuş bir arkadaşımdı hem de kendisi yeni chunin olmuştu ama karşısında benim senseim vardı gönlüm senseimden yanaydı ve onun kazanacağını da düşünüyordum açıkçası. Heyecanlı bir şekilde maçlarını izlemeye başladım, çok çekişmeli ve kafa kafaya giden bir duelloydu ama Genzo-san beni şok edecek bir şey yaptı ve duelloyu kaybetti gözlerime inanamıyordum Genzo-san gibi tecrübeli bir chunin nasıl olurdu Tokubetsu bir chunine kaybederdi. Bu olay bana shinobi dünyasının gerçekten ön görülemez olduğunu anlamama yardımcı olmuştu. Genzo-san'ın kaybıyla beraber çok moralim bozuldu ve arenadan ayrıldım.
+                </p>
+              </div>
+            </article>
+
+            <!-- 16. KARAKTER GELİŞİMİ: BEKLENMEDİK ZİYARET -->
+            <article class="raiton-card bg-surface-container-lowest/95 border border-primary/50 rounded-md p-6 sm:p-8 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-xs font-semibold text-primary">16. KARAKTER GELİŞİMİ · BEKLENMEDİK ZİYARET</span>
+                  <h3 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Bitki Toplama Görevi ve Yorin Mugen'in Çağrısı</h3>
+                </div>
+                <span class="font-mono text-xs text-primary bg-primary/10 border border-primary/40 px-3 py-1 rounded">
+                  KAYIT #16 · 雷遁
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-4 text-on-surface/95 text-sm sm:text-base leading-relaxed">
+                <p>
+                  Hastaneden çıktığımdan beri görev yapabilecek durumda değildim ama yürüyüşüm artık daha sağlıklı bir haldeydi basit görevleri tamamlayabilirdim artık. Görevci abladan bitki toplama görevi aldım ve yavaş yavaş köyün dışarısına çıkıp benden istediği bitkileri toplamaya başladım. Zar zor da olsa istediği bitkileri bulup topladım ardından köyü yolunu tuttum. Derin düşüncelere dalmış köye doğru giderken @Yorin Mugen-san bir anda yanımda belirdi ve neden böyle güçlükle yürüdüğünü sordu. Ben de başımdan geçen olayları anlattım sonra tekrardan bir soru yöneletti. "Sen Akio ile beraber Suna'ya göreve giden genindin değil mi?" O an çok heyecanlandım çünkü Yorin-san gibi güçlü ve büyük bir shinobinin hatrında kalmak beni çok mutlu etmişti, ben de evet efendim diyerek cevapladım "Evet efendim bilgi edinme görevine gitmiştik" Kendisi o zaman bana Tokubetsu chuninlik verildiğini bunu neden reddettiğimi sordu ben de kendimce durumu açıkladım peşine neden hala genin rütbesinde kaldığımı sordu ben de durumu anlattım sıranın bana gelmediğini bu chunin sınavlara aslında gireceğimi ama bel sakatlığım yüzünden bunu da kaçırdığımı söyledim. Beni anlayıp kafa salladıktan sonra iyileşmem tamamlandıktan sonra kendisine karga yollayıp ulaşmamı emretti. Bu durum beni heyecanlandırsa da Yorin-san gibi bir shinobinin benimle temas kurması ve kendisine ulaşmamı istemesi kafamda bir sürü soru işaretleri de uyandırdı
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant/70">
+                <figure role="button" tabindex="0" class="dev-img-trigger bg-surface-container-low border border-primary/40 hover:border-primary rounded-md overflow-hidden flex flex-col cursor-pointer group">
+                  <div class="aspect-video w-full bg-surface-container overflow-hidden">
+                    <img id="dev-img-visit-16" src="assets/image_bac3c2.jpg" alt="Açık Alanda Siyah Pelerinli Figür ile Karşılaşma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  </div>
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-on-surface-variant flex items-center justify-between border-t border-outline-variant">
+                    <span>BEKLENMEDİK ZİYARET · KÖY YOLU KARŞILAŞMASI</span>
+                    <span class="text-primary">GÖRSEL #16</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface-container-lowest border-t border-primary/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-title font-semibold text-sm text-on-surface">Kagami Ren</span>
+          <span class="font-body text-sm text-on-surface-variant">· Konohagakure Shinobi Arşivi</span>
+        </div>
+        <span class="font-mono text-xs text-primary">Artline RP · 木ノ葉 · 雷遁</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- TAM EKRAN GÖRSEL İNCELEME (LIGHTBOX) -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm p-4 sm:p-6 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="max-w-4xl w-full bg-surface-container-low border border-primary/60 rounded-md overflow-hidden flex flex-col shadow-[0_0_40px_rgba(56,189,248,0.35)]">
+      <div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between gap-4">
+        <h3 id="lightbox-title" class="font-title font-semibold text-base text-on-surface">Görsel</h3>
+        <button id="lightbox-close" type="button" aria-label="Kapat" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-sm hover:border-primary hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div class="bg-surface-container-lowest flex items-center justify-center max-h-[78vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto object-contain">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.gallery-filter');
+      const items = document.querySelectorAll('.gallery-item');
+
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          filters.forEach(function (other) {
+            const isSelected = other === btn;
+            other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              other.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant');
+              other.classList.add('bg-primary-container', 'text-on-primary', 'font-semibold', 'border-primary', 'shadow-[0_0_12px_rgba(56,189,248,0.35)]');
+            } else {
+              other.classList.remove('bg-primary-container', 'text-on-primary', 'font-semibold', 'border-primary', 'shadow-[0_0_12px_rgba(56,189,248,0.35)]');
+              other.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant');
+            }
+          });
+
+          items.forEach(function (item) {
+            const cat = item.getAttribute('data-category');
+            if (target === 'all' || cat === target) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, title) {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = title || 'Görsel';
+        lightboxTitle.textContent = title || 'Görsel';
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      document.querySelectorAll('[data-lightbox-src]').forEach(function (card) {
+        function handleOpen() {
+          openLightbox(card.getAttribute('data-lightbox-src'), card.getAttribute('data-lightbox-title'));
+        }
+        card.addEventListener('click', handleOpen);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleOpen();
+          }
+        });
+      });
+
+      document.querySelectorAll('.dev-img-trigger').forEach(function (fig) {
+        const img = fig.querySelector('img');
+        const caption = fig.querySelector('figcaption span');
+        function handleOpen() {
+          if (img && img.src) {
+            openLightbox(img.src, caption ? caption.textContent : img.alt);
+          }
+        }
+        fig.addEventListener('click', handleOpen);
+        fig.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleOpen();
+          }
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+KAGAMI REN — KONOHAGAKURE SHİNOBİ ARŞİVİ GÖRSEL KAYNAK LİSTESİ
+====================================================================
+
+Yerel 'assets/' klasörüne koymanız gereken görsel dosyaları:
+
+- image_baa507.jpg  -->  2. Karakter Gelişimi — Manga Sayfası (2. Gün Günlüğü)
+- image_baace1.jpg  -->  3. Karakter Gelişimi — Manga Sayfası (Doğa, Turnuvalar & 3 Kuyruklu)
+- image_baad40.jpg  -->  4. Karakter Gelişimi — Suna İstihbarat Görevi (Kar Takma Adı)
+- image_bab02c.jpg  -->  6. Karakter Gelişimi — Doğa & Çakra Hakimiyeti
+- image_bab4fd.jpg  -->  8. Karakter Gelişimi — Şelale Düşünce & Denge Eğitimi
+- image_bab7ad.jpg  -->  9. Karakter Gelişimi — Kenjutsu Master Dojo Antrenmanı
+- image_bab845.jpg  -->  11. Karakter Gelişimi — Gölge Kage Bakış
+- image_bab867.jpg  -->  11. Karakter Gelişimi — Çeliğin İradesi Arena
+- image_bab8a1.jpg  -->  11. Karakter Gelişimi — Genin Birliği Keşif
+- image_bab8bf.jpg  -->  12. Karakter Gelişimi — Dojo Topluluk Kaydı
+- image_bac30e.jpg  -->  13. Karakter Gelişimi — Çöküş Hastane Tedavi Kaydı
+- image_bac346.jpg  -->  14. Karakter Gelişimi — Mental Kalkış Yeşillik Alan Buluşması
+- image_bac3c2.jpg  -->  16. Karakter Gelişimi — Beklenmedik Ziyaret Köy Yolu Karşılaşması
+
+Galeri / Hero harici görseller:
+- Hero & Alçak Saldırı Duruşu: https://lh3.googleusercontent.com/aida/ALJJyrDae0jSo1tdJ8VM_kK2jIO9bs3VFz7PHcBvTZMMFjvOFa0714zi3wDarx8FgV3BVoIz4sgvS2F-p6bNMewulkQ3NqTQNHr-oWdJuutczBY-64a0C-VE9t4_awgY17_qvztCR95_RAs4w4kXIgV3DyPvm4GIvas_6SEL4YOk09Raib7Lfr4O5dOtfSVssCVPrB4jrTDKtDS0weqld91D7OeYhqvAMPl_xehS-6RYHFk6WwufhfdtevflqRc
+- Gece Yıldırımı: https://lh3.googleusercontent.com/aida/ALJJyrB8xZBNeWHEMo6DVW-agKyebUExaF37wvI3Zy87qE5I7sB9nX76cHRX5UK8HiQeKJz_RfQWcYgPwFnv-1UHlsy6CZa0uUG5YVXY9hHBMzf4hkSN2EN782P7hQSuWMJs60YuWlWBuMgVfD3wZi2QzDsolFxxVO_UcTliq7qdNnphfCQ5t5DbkrGPB1FaAcykM3qfNmhoD5eoAF8Hfa8A-4PKi3QzPAp-dlz0snToMHKGpRzjwl5alxyblMw
+- Dojo Antrenmanı: https://lh3.googleusercontent.com/aida/ALJJyrCKBo-bofbsq4VYQXUjNzAamCYriJzKG68odBMqHoICMqFKeU4BmbrTZfeG1axA3GJptdH7eeeiMUvFcpdh9ldi3PlnsKvufZB42WDVGj4-hFLCenqVpWNkyznoMBh9m8uX5gkiMp-Te1Su9virn3LEg9AdZThJ-XikBbePIj0fl1zwFZJjp1M705V-1mLthTLFoFJMNfdK1juFDpwmrc3TiKAEHqTJDFzEjtndjaS1vWuyZFVE0i5q_Rs
+- Kayalık Orman Karşılaşması: https://lh3.googleusercontent.com/aida/ALJJyrCXVXRTSZr0jJuUtf2aVOfBWBGumdhEm7oYmYNCYkjMDN_smldVOhYeND9RWtxr4x95yWwD8eMprqLx59WgvsfvsiYFxYE9McdyAsd-YjRAx3zhEDvEdMeuBSxgLs0DOKNpzuG-Xf6fOB-dsYKnj2HfmMSkOzXf40mCrPhpBkzgxQMi6gQue0ieMdBw9BzeHYb0anRQIKFQVsWKH2RBQl31Gr2xc8UmmcB53ktvJO5y_e8s5EI3tb1gXU4
