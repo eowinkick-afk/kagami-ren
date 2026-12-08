@@ -1809,18 +1809,19 @@ function wrapTexture() {
   for (let i = -128; i < 256; i += 32) { g.beginPath(); g.moveTo(i + 3, 0); g.lineTo(i + 131, 128); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 5); return t;
 }
-/* şimşek şeridi: kalın, parlayan, dallı yıldırım */
-const BOLT_MAXV = 900;
+/* gerçekçi yıldırım: öncü kanal + dönüş vuruşları */
+const BOLT_MAXV = 1600;
 function makeBoltMesh() {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(BOLT_MAXV * 3), 3));
   g.setAttribute('side', new THREE.BufferAttribute(new Float32Array(BOLT_MAXV), 1));
   g.setAttribute('wt', new THREE.BufferAttribute(new Float32Array(BOLT_MAXV), 1));
+  g.setAttribute('pr', new THREE.BufferAttribute(new Float32Array(BOLT_MAXV), 1));
   g.setIndex(new THREE.BufferAttribute(new Uint16Array(BOLT_MAXV * 3), 1)); g.setDrawRange(0, 0);
   const m = new THREE.ShaderMaterial({
-    ...ADD, side: THREE.DoubleSide, uniforms: { op: { value: 0 } },
-    vertexShader: 'attribute float side, wt; varying float vS, vW; void main(){ vS = side; vW = wt; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-    fragmentShader: 'varying float vS, vW; uniform float op; void main(){ float d = abs(vS); float core = smoothstep(.34, .0, d); float glow = pow(max(0., 1. - d), 2.3); vec3 c = vec3(.25,.62,1.) * glow * 1.25 + vec3(1.) * core * 1.7; c *= vW * op; gl_FragColor = vec4(c, clamp(max(c.r, max(c.g, c.b)), 0., 1.)); }'
+    ...ADD, side: THREE.DoubleSide, uniforms: { op: { value: 0 }, bf: { value: 1 }, reveal: { value: 1 } },
+    vertexShader: 'attribute float side, wt, pr; varying float vS, vW, vP; void main(){ vS = side; vW = wt; vP = pr; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: 'varying float vS, vW, vP; uniform float op, bf, reveal; void main(){ if (vP > reveal) discard; float d = abs(vS); float core = smoothstep(.2, .0, d); float glow = pow(max(0., 1. - d), 3.); float head = smoothstep(reveal - .07, reveal, vP) * step(reveal, .999); float k = (vW > .95 ? 1. : bf) * op; vec3 c = (vec3(.2,.48,1.) * glow * 1.15 + vec3(.93,.97,1.) * core * 2.1) * vW * k + vec3(.75,.9,1.) * head * glow * 2.2; gl_FragColor = vec4(c, clamp(max(c.r, max(c.g, c.b)), 0., 1.)); }'
   });
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 5; return { mesh, g, m };
 }
@@ -1839,35 +1840,81 @@ function jag(a, b, disp, iters) {
   return pts;
 }
 function buildBolt(bolt, start, end) {
-  const P = bolt.g.attributes.position.array, S = bolt.g.attributes.side.array, Wt = bolt.g.attributes.wt.array, I = bolt.g.index.array;
+  const P = bolt.g.attributes.position.array, S = bolt.g.attributes.side.array, Wt = bolt.g.attributes.wt.array, Pr = bolt.g.attributes.pr.array, I = bolt.g.index.array;
   let v = 0, ii = 0;
-  const strip = (pts, width, weight) => {
-    const base = v;
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i], q = pts[Math.min(i + 1, pts.length - 1)], r = pts[Math.max(i - 1, 0)];
+  const strip = (pts, width, weight, p0, p1) => {
+    const base = v, n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], q = pts[Math.min(i + 1, n - 1)], r = pts[Math.max(i - 1, 0)];
       let tx = q.x - r.x, ty = q.y - r.y; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
-      const taper = Math.min(1, .35 + 1.4 * Math.min(i, pts.length - 1 - i) / pts.length), w = width * taper;
+      const taper = Math.min(1, .3 + 1.5 * Math.min(i, n - 1 - i) / n), w = width * taper;
       for (let sd = -1; sd <= 1; sd += 2) {
         if (v >= BOLT_MAXV - 2) return;
-        P[v * 3] = p.x + (-ty) * w * sd; P[v * 3 + 1] = p.y + tx * w * sd; P[v * 3 + 2] = p.z; S[v] = sd; Wt[v] = weight; v++;
+        P[v * 3] = p.x + (-ty) * w * sd; P[v * 3 + 1] = p.y + tx * w * sd; P[v * 3 + 2] = p.z; S[v] = sd; Wt[v] = weight; Pr[v] = p0 + (p1 - p0) * i / (n - 1); v++;
       }
     }
-    for (let i = 0; i < pts.length - 1; i++) {
+    for (let i = 0; i < n - 1; i++) {
       const a = base + i * 2; if (a + 3 >= v) break;
       I[ii++] = a; I[ii++] = a + 1; I[ii++] = a + 2; I[ii++] = a + 1; I[ii++] = a + 3; I[ii++] = a + 2;
     }
   };
-  const main = jag(start, end, 1.0, 6); strip(main, .27, 1);
-  const nb = 2 + Math.floor(Math.random() * 3);
+  const main = jag(start, end, 1.05, 6); strip(main, .34, 1, 0, 1);
+  const nb = 3 + Math.floor(Math.random() * 4);
   for (let k = 0; k < nb; k++) {
-    const i0 = 4 + Math.floor(Math.random() * (main.length - 12)), o = main[i0];
-    const dir = new THREE.Vector3((Math.random() < .5 ? -1 : 1) * (.6 + Math.random() * 1.4), -(.8 + Math.random() * 1.6), (Math.random() - .5) * .4);
-    strip(jag(o, o.clone().add(dir), .45, 4), .09, .7);
+    const i0 = 3 + Math.floor(Math.random() * main.length * .72), o = main[i0], pr0 = i0 / (main.length - 1), sg = Math.random() < .5 ? -1 : 1;
+    const dir = new THREE.Vector3(sg * (.5 + Math.random() * 1.6), -(.6 + Math.random() * 1.8), (Math.random() - .5) * .5);
+    const br = jag(o, o.clone().add(dir), .42, 4); strip(br, .13, .5 + Math.random() * .3, pr0, Math.min(1, pr0 + .22));
+    if (Math.random() < .55) {
+      const j = Math.floor(br.length * (.3 + Math.random() * .4)), o2 = br[j];
+      const d2 = new THREE.Vector3(sg * (.3 + Math.random() * .7), -(.3 + Math.random() * .8), 0);
+      strip(jag(o2, o2.clone().add(d2), .2, 3), .06, .38, Math.min(1, pr0 + .1), Math.min(1, pr0 + .3));
+    }
   }
-  bolt.g.attributes.position.needsUpdate = true; bolt.g.attributes.side.needsUpdate = true; bolt.g.attributes.wt.needsUpdate = true;
+  for (const nm of ['position', 'side', 'wt', 'pr']) bolt.g.attributes[nm].needsUpdate = true;
   bolt.g.index.needsUpdate = true; bolt.g.setDrawRange(0, ii);
-  return main;
 }
+
+/* bıçağı saran Raiton çakra aurası (çapraz iki şerit = hacim hissi) */
+function auraRibbon(L, plane) {
+  const N = 110, pos = [], uv = [], bh = [], idx = [];
+  for (let i = 0; i <= N; i++) {
+    const s = -.03 + i / N * 1.09, sc = Math.min(1, Math.max(0, s)), x = s * L, yc = -.30 * sc * sc;
+    const bw = (.27 - .05 * sc) * .5 * (sc > .93 ? Math.max(.12, (1 - sc) / .07) : 1), hw = bw + .62;
+    for (const v of [-1, 1]) {
+      if (plane === 'xy') pos.push(x, yc + v * hw, 0); else pos.push(x, yc, v * hw);
+      uv.push(s, v); bh.push(plane === 'xy' ? bw / hw : .035 / hw);
+    }
+  }
+  for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('bh', new THREE.Float32BufferAttribute(bh, 1)); g.setIndex(idx);
+  return g;
+}
+const AURA_MAT = (seed) => new THREE.ShaderMaterial({
+  ...ADD, side: THREE.DoubleSide, uniforms: { time: { value: 0 }, power: { value: 1 }, hitS: { value: .5 }, hitT: { value: 9 }, seed: { value: seed } },
+  vertexShader: 'attribute float bh; varying vec2 vUv; varying float vB; void main(){ vUv = uv; vB = bh; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: NOISE + `varying vec2 vUv; varying float vB; uniform float time, power, hitS, hitT, seed;
+    void main(){
+      float s = vUv.x, v = abs(vUv.y);
+      float d = max(0., v - vB) / (1. - vB);
+      float inside = step(v, vB);
+      float fade = smoothstep(-.03, .05, s) * smoothstep(1.06, .95, s);
+      float T = time + seed * 10.;
+      float n1 = vn3(vec3(s * 7. - T * 2.6, vUv.y * 2.3, T * .9));
+      float n2 = vn3(vec3(s * 19. - T * 5.5, vUv.y * 5.2, T * 2.1));
+      float n = n1 * .62 + n2 * .38;
+      float ridge = pow(1. - abs(n * 2. - 1.), 11.) * smoothstep(.9, .0, d);
+      float n3 = vn3(vec3(s * 31. + T * 3., vUv.y * 9., T * 4.));
+      float ridge2 = pow(1. - abs(n3 * 2. - 1.), 16.) * smoothstep(.45, .0, d);
+      float glow = exp(-d * 5.) * .55;
+      float edge = exp(-d * 24.) * .95;
+      float flick = .78 + .22 * sin(T * 37. + s * 41.) * sin(T * 13.1);
+      float wv = exp(-pow(abs(s - hitS) - hitT * 2.6, 2.) * 140.) * exp(-hitT * 3.2) * exp(-d * 3.);
+      float I = (glow + edge + ridge * 1.5 * (.55 + .45 * sin(T * 3. + s * 8.)) + ridge2 * .9) * power * flick + wv * 2.4;
+      I *= mix(1., .28, inside);
+      vec3 c = mix(vec3(.1, .4, 1.), vec3(.88, .97, 1.), clamp(edge * .7 + ridge * .7 + ridge2 * .5 + wv * .7, 0., 1.)) * I * fade;
+      gl_FragColor = vec4(c, clamp(max(c.r, max(c.g, c.b)), 0., 1.)); }`
+});
 
 function initKatana() {
   const cv = document.getElementById('katana'); if (!cv) return;
@@ -1878,7 +1925,7 @@ function initKatana() {
   const L = 5.1, model = new THREE.Group(), pivot = new THREE.Group(); pivot.add(model); scene.add(pivot);
   model.position.x = -(L - 1.65) / 2;
 
-  const steel = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 1, roughness: .2, envMapIntensity: 1.5, emissive: new THREE.Color(0, 0, 0) });
+  const steel = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 1, roughness: .18, envMapIntensity: 1.5, emissive: new THREE.Color(0, 0, 0) });
   model.add(new THREE.Mesh(bladeGeometry(L, 90), steel));
   const dark = new THREE.MeshStandardMaterial({ color: 0x23202c, metalness: .9, roughness: .35, envMapIntensity: 1.2 });
   const gold = new THREE.MeshStandardMaterial({ color: 0xb8923a, metalness: 1, roughness: .3, envMapIntensity: 1.3 });
@@ -1890,14 +1937,15 @@ function initKatana() {
   const fg = new THREE.CylinderGeometry(.15, .15, .1, 24); fg.rotateZ(Math.PI / 2); const fuchi = new THREE.Mesh(fg, gold); fuchi.position.x = -.11; fuchi.scale.set(1, 1, .8); model.add(fuchi);
   const kashira = new THREE.Mesh(new THREE.SphereGeometry(.15, 20, 14), gold); kashira.position.x = -1.58; kashira.scale.set(.7, 1, .8); model.add(kashira);
 
-  scene.add(new THREE.AmbientLight(0x30406a, .8));
-  const key = new THREE.DirectionalLight(0xffd9a8, 2.4); key.position.set(-3, 4, 5); scene.add(key);
+  scene.add(new THREE.AmbientLight(0x30406a, .7));
+  const key = new THREE.DirectionalLight(0xffd9a8, 2.0); key.position.set(-3, 4, 5); scene.add(key);
   const rimL = new THREE.DirectionalLight(0x4aa8ff, 1.3); rimL.position.set(4, -2, -3); scene.add(rimL);
-  const flashL = new THREE.PointLight(0x9fd8ff, 0, 14, 1.4); scene.add(flashL);
+  const flashL = new THREE.PointLight(0xbfe4ff, 0, 16, 1.4); scene.add(flashL);
+  const chakraL = new THREE.PointLight(0x4fb0ff, 4, 7, 1.6); chakraL.position.set(L * .45, -.1, .6); model.add(chakraL);
 
   /* fırtına arka planı */
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(46, 26), new THREE.ShaderMaterial({
-    uniforms: { time: { value: 0 }, flash: { value: 0 }, fx: { value: 0 } },
+    uniforms: { time: { value: 0 }, flash: { value: 0 }, fx: { value: .5 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
     fragmentShader: NOISE + `varying vec2 vUv; uniform float time, flash, fx;
       float fbm(vec3 p){ return vn3(p) * .55 + vn3(p * 2.1) * .3 + vn3(p * 4.3) * .15; }
@@ -1905,71 +1953,74 @@ function initKatana() {
         vec3 q = vec3(vUv * vec2(4.2, 2.4), time * .05);
         float cl = fbm(q + vec3(time * .06, 0., 0.)); cl = smoothstep(.3, .85, cl);
         vec3 base = mix(vec3(.012,.02,.045), vec3(.045,.07,.13), vUv.y * .8 + cl * .5);
-        float lit = flash * (.35 + cl * 1.3) * (.6 + .6 * smoothstep(0., 1., vUv.y)) * (1. - abs(vUv.x - fx) * .9);
+        float lit = flash * (.3 + cl * 1.4) * (.55 + .6 * smoothstep(0., 1., vUv.y)) * (1. - abs(vUv.x - fx) * 1.1);
         vec3 c = base + vec3(.32, .6, 1.) * max(lit, 0.);
         float v = 1. - dot(vUv - .5, vUv - .5) * 1.2;
         gl_FragColor = vec4(c * v, 1.); }`
   }));
   sky.position.z = -9; sky.renderOrder = -10; scene.add(sky);
-  const halo = glowPlane(9, 0x2a8bff, .0); halo.position.z = -1.2; scene.add(halo);
+  const halo = glowPlane(9, 0x2a8bff, 0); halo.position.z = -1.2; scene.add(halo);
+  const flare = glowPlane(2.8, 0xe8f6ff, 0); flare.renderOrder = 6; scene.add(flare);
 
-  /* bıçak boyunca akan akım */
-  const bw = (s) => .27 - .05 * s;
-  function currentLine(off, seed) {
-    const n = 70, pp = new Float32Array((n + 1) * 3), tt = new Float32Array(n + 1);
-    for (let i = 0; i <= n; i++) { const s = i / n, x = s * L; pp[i * 3] = x; pp[i * 3 + 1] = -.30 * s * s + off * bw(s); pp[i * 3 + 2] = .045 * (1 - s * .8); tt[i] = s; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pp, 3)); g.setAttribute('t', new THREE.BufferAttribute(tt, 1));
-    const m = new THREE.ShaderMaterial({ ...ADD, uniforms: { time: { value: 0 }, seed: { value: seed }, amp: { value: .35 } },
-      vertexShader: 'attribute float t; varying float vT; void main(){ vT = t; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-      fragmentShader: 'varying float vT; uniform float time, seed, amp; float h(float x){ return fract(sin(x * 91.7) * 4375.5); }' +
-        'void main(){ float p = fract(time * 1.1 + seed), p2 = fract(time * .7 + seed + .5); float g = exp(-pow((vT - p) * 9., 2.)) + exp(-pow((vT - p2) * 12., 2.)) * .7; float fl = step(.82, h(floor(time * 28.) + vT * 17.)); vec3 c = vec3(.45,.8,1.) * (amp * .35 + g * 1.7 + fl * 1.2) * amp * 2.2; gl_FragColor = vec4(c, clamp(max(c.r, max(c.g, c.b)), 0., 1.)); }' });
-    const ln = new THREE.Line(g, m); ln.frustumCulled = false; model.add(ln); return m;
-  }
-  const curMats = [currentLine(-.5, 0), currentLine(.5, .37), currentLine(0, .71)];
+  /* çakra aurası */
+  const auraMats = [AURA_MAT(0), AURA_MAT(.37)];
+  const auraA = new THREE.Mesh(auraRibbon(L, 'xy'), auraMats[0]); auraA.renderOrder = 3;
+  const auraB = new THREE.Mesh(auraRibbon(L, 'xz'), auraMats[1]); auraB.renderOrder = 3;
+  model.add(auraA, auraB);
 
-  /* bıçak yüzeyinde sürünen kısa arklar */
+  /* bıçak kenarından fırlayan kısa arklar */
   const arcs = [];
-  for (let i = 0; i < 10; i++) {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(16 * 3), 3));
-    const m = new THREE.LineBasicMaterial({ color: i % 2 ? 0xaee4ff : 0xffffff, ...ADD, opacity: 1 });
+  for (let i = 0; i < 12; i++) {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12 * 3), 3));
+    const m = new THREE.LineBasicMaterial({ color: i % 3 ? 0xbfe8ff : 0xffffff, ...ADD, opacity: 1 });
     const ln = new THREE.Line(g, m); ln.frustumCulled = false; model.add(ln); arcs.push({ ln, g, m, life: 0 });
   }
   function arc(a, atX) {
-    const P = a.g.attributes.position.array, n = 16;
-    const sx = atX !== undefined ? atX : .3 + Math.random() * (L - .5), sy = -.3 * Math.pow(sx / L, 2);
-    let ang = (Math.random() < .5 ? 1 : -1) * (.5 + Math.random() * 1.1), len = .35 + Math.random() * .9, x = sx, y = sy, z = .03;
-    const dz = (Math.random() - .3) * 1.2;
-    for (let k = 0; k < n; k++) { P[k * 3] = x; P[k * 3 + 1] = y; P[k * 3 + 2] = z; const st = len / n; x += Math.cos(ang) * st + (Math.random() - .5) * .1; y += Math.sin(ang) * st + (Math.random() - .5) * .1; z += dz * st; }
-    a.g.attributes.position.needsUpdate = true; a.life = .07 + Math.random() * .12;
+    const P = a.g.attributes.position.array, n = 12;
+    const sx = atX !== undefined ? atX : .25 + Math.random() * (L - .45), sc = sx / L, sg = Math.random() < .5 ? 1 : -1;
+    const bw = (.27 - .05 * sc) * .5;
+    let x = sx, y = -.3 * sc * sc + sg * bw, z = (Math.random() - .5) * .06;
+    let ang = sg * (Math.PI / 2) + (Math.random() - .5) * 1.4; const len = .18 + Math.random() * .5, dz = (Math.random() - .5) * 1.2;
+    for (let k = 0; k < n; k++) { P[k * 3] = x; P[k * 3 + 1] = y; P[k * 3 + 2] = z; const st = len / n; ang += (Math.random() - .5) * 1.1; x += Math.cos(ang) * st; y += Math.sin(ang) * st; z += dz * st; }
+    a.g.attributes.position.needsUpdate = true; a.life = .05 + Math.random() * .09;
   }
 
-  /* kıvılcımlar */
-  const SN = 90, sp = new Float32Array(SN * 3), sv = new Float32Array(SN * 3), sl = new Float32Array(SN), sc = new Float32Array(SN * 3), sz = new Float32Array(SN);
-  const sg = new THREE.BufferGeometry();
-  sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc, 3)); sg.setAttribute('size', new THREE.BufferAttribute(sz, 1));
+  /* kıvılcımlar: erimiş metal (turuncu-beyaz) + ark kıvılcımı (mavi-beyaz) */
+  const SN = 140, sp = new Float32Array(SN * 3), sv = new Float32Array(SN * 3), sl = new Float32Array(SN), sl0 = new Float32Array(SN), sty = new Float32Array(SN), sc = new Float32Array(SN * 3), sz = new Float32Array(SN);
+  const sgeo = new THREE.BufferGeometry();
+  sgeo.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sgeo.setAttribute('color', new THREE.BufferAttribute(sc, 3)); sgeo.setAttribute('size', new THREE.BufferAttribute(sz, 1));
   const spm = new THREE.ShaderMaterial({ ...ADD, uniforms: { dpr: { value: renderer.getPixelRatio() } },
     vertexShader: 'attribute vec3 color; attribute float size; varying vec3 vC; uniform float dpr; void main(){ vC = color; gl_PointSize = size * dpr; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-    fragmentShader: 'varying vec3 vC; void main(){ float d = length(gl_PointCoord - .5) * 2.; vec3 o = vC * pow(max(0., 1. - d), 2.); gl_FragColor = vec4(o, clamp(max(o.r, max(o.g, o.b)), 0., 1.)); }' });
-  const sparks = new THREE.Points(sg, spm); sparks.frustumCulled = false; scene.add(sparks);
-  let sc0 = 0;
-  function emitW(p, n, spd) { for (let k = 0; k < n; k++) { const j = sc0++ % SN; sp[j * 3] = p.x; sp[j * 3 + 1] = p.y; sp[j * 3 + 2] = p.z; const a = Math.random() * 6.283, r = Math.random() * spd; sv[j * 3] = Math.cos(a) * r; sv[j * 3 + 1] = Math.sin(a) * r * .8 + spd * .25; sv[j * 3 + 2] = (Math.random() - .5) * spd * .6; sl[j] = .35 + Math.random() * .7; } }
+    fragmentShader: 'varying vec3 vC; void main(){ float d = length(gl_PointCoord - .5) * 2.; vec3 o = vC * pow(max(0., 1. - d), 2.2); gl_FragColor = vec4(o, clamp(max(o.r, max(o.g, o.b)), 0., 1.)); }' });
+  const sparks = new THREE.Points(sgeo, spm); sparks.frustumCulled = false; scene.add(sparks);
+  let si = 0;
+  function emitW(p, n, spd) {
+    for (let k = 0; k < n; k++) {
+      const j = si++ % SN; sp[j * 3] = p.x; sp[j * 3 + 1] = p.y; sp[j * 3 + 2] = p.z;
+      const a = Math.random() * 6.283, r = (.3 + Math.random() * .7) * spd;
+      sv[j * 3] = Math.cos(a) * r; sv[j * 3 + 1] = Math.abs(Math.sin(a)) * r * .9 + spd * .2; sv[j * 3 + 2] = (Math.random() - .5) * spd * .7;
+      sty[j] = Math.random() < .55 ? 1 : 0; sl[j] = sl0[j] = sty[j] ? .6 + Math.random() * .9 : .2 + Math.random() * .3;
+    }
+  }
 
-  /* yıldırım çarpması */
+  /* yıldırım */
   const bolt = makeBoltMesh(); scene.add(bolt.mesh);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(.97, 1, 64), new THREE.MeshBasicMaterial({ color: 0xbfe6ff, ...ADD, opacity: 0, side: THREE.DoubleSide }));
-  ring.visible = false; scene.add(ring);
-  const S = { on: false, u: 1, start: new THREE.Vector3(), end: new THREE.Vector3(), flash: 0, shake: 0, rejit: 0 };
-  const tmpV = new THREE.Vector3();
+  const S = { on: false, t: 0, hit: false, start: new THREE.Vector3(), end: new THREE.Vector3(), restr: [], ri: 0, flash: 0, shake: 0, boost: 0, hitS: .5, hitT: 9, sx: 0 };
+  const LEADER = .085, tmpV = new THREE.Vector3();
   function strike(ratio) {
-    const sx = .35 + (ratio !== undefined ? ratio : (.25 + Math.random() * .7)) * (L - .6);
-    const sy = -.30 * Math.pow(sx / L, 2);
+    const sx = .35 + (ratio !== undefined ? ratio : (.2 + Math.random() * .75)) * (L - .6);
     model.updateWorldMatrix(true, false);
-    tmpV.set(sx, sy, 0.02); model.localToWorld(tmpV); S.end.copy(tmpV);
-    S.start.set(S.end.x + (Math.random() - .5) * 2.4, S.end.y + 6.2, S.end.z + (Math.random() - .5) * .6);
-    buildBolt(bolt, S.start, S.end); S.on = true; S.u = 0; S.rejit = 1; S.flash = 1; S.shake = 1;
-    sky.material.uniforms.fx.value = THREE.MathUtils.clamp(.5 + S.end.x / 12, 0, 1);
-    emitW(S.end, 38, 3.6); ring.position.copy(S.end); ring.position.z += .1; ring.scale.setScalar(.2); ring.visible = true; ring.userData.t = 0;
-    for (let k = 0; k < 4; k++) arc(arcs[k], Math.max(.2, Math.min(L - .2, sx + (Math.random() - .5) * 1.4)));
+    tmpV.set(sx, -.30 * Math.pow(sx / L, 2), .02); model.localToWorld(tmpV); S.end.copy(tmpV);
+    S.start.set(S.end.x + (Math.random() - .5) * 5, S.end.y + 6.8, S.end.z + (Math.random() - .5) * .6);
+    buildBolt(bolt, S.start, S.end);
+    S.on = true; S.t = 0; S.hit = false; S.sx = sx; S.ri = 0; S.restr = [];
+    let r = LEADER; const n = Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) { r += .04 + Math.random() * .07; S.restr.push(r); }
+    sky.material.uniforms.fx.value = THREE.MathUtils.clamp(.5 + S.end.x / 14, 0, 1);
+  }
+  function impact(strength) {
+    emitW(S.end, Math.round(52 * strength), 4.6 * strength);
+    S.shake = Math.min(1.2, S.shake + strength); S.boost = Math.min(1.6, S.boost + strength); S.hitS = S.sx / L; S.hitT = 0;
+    for (let k = 0; k < 5; k++) arc(arcs[k], Math.max(.2, Math.min(L - .2, S.sx + (Math.random() - .5) * 1.6)));
   }
 
   let W = 1, H = 1;
@@ -1980,47 +2031,69 @@ function initKatana() {
   cv.style.touchAction = 'pan-y';
   cv.addEventListener('pointerdown', (e) => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; idle = 0; cv.setPointerCapture(e.pointerId); wrap.classList.add('grab'); });
   cv.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; rotY += dx * .008; vY = dx * .008; rotX = Math.max(-.7, Math.min(.7, rotX + dy * .005)); idle = 0; });
-  const up = () => { if (dragging && moved < 6 && !reduce) strike(); dragging = false; wrap.classList.remove('grab'); };
+  const up = () => { if (dragging && moved < 6 && !reduce && !S.on) strike(); dragging = false; wrap.classList.remove('grab'); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { dragging = false; wrap.classList.remove('grab'); });
 
   const isOn = watch(cv);
-  let t = 0, last = performance.now(), nextStrike = .6, nextArc = 0;
+  let t = 0, last = performance.now(), nextStrike = .8, nextArc = 0;
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (!isOn()) return;
     t += dt; idle += dt;
-    if (!dragging) { if (!reduce && idle > 1.2) rotY += dt * .3; rotY += vY; vY *= .93; }
+    if (!dragging) { if (!reduce && idle > 1.2) rotY += dt * .28; rotY += vY; vY *= .93; }
     const sh = S.shake * S.shake;
-    pivot.rotation.y = rotY + Math.sin(t * 40) * .01 * sh; pivot.rotation.x = rotX + Math.sin(t * 33) * .012 * sh;
-    pivot.rotation.z = -.22 + Math.sin(t * .8) * .06 + Math.sin(t * 2.1) * .015; pivot.position.y = Math.sin(t * 1.3) * .1;
-    cam.position.x = (Math.random() - .5) * .16 * sh; cam.position.y = (Math.random() - .5) * .12 * sh;
+    pivot.rotation.y = rotY + Math.sin(t * 41) * .012 * sh; pivot.rotation.x = rotX + Math.sin(t * 33) * .014 * sh;
+    pivot.rotation.z = -.22 + Math.sin(t * .8) * .05 + Math.sin(t * 2.1) * .012; pivot.position.y = Math.sin(t * 1.3) * .09;
+    cam.position.x = (Math.random() - .5) * .14 * sh; cam.position.y = (Math.random() - .5) * .1 * sh;
 
-    if (!reduce) { nextStrike -= dt; if (nextStrike <= 0) { strike(); nextStrike = 1.1 + Math.random() * 1.9; if (Math.random() < .3) nextStrike = .25 + Math.random() * .3; } }
-    nextArc -= dt; if (nextArc <= 0 && !reduce) { const a = arcs[Math.floor(Math.random() * arcs.length)]; if (a.life <= 0) arc(a); nextArc = .035 + Math.random() * .07; }
+    if (!reduce && !S.on) { nextStrike -= dt; if (nextStrike <= 0) { strike(); nextStrike = 1.4 + Math.random() * 2.2; if (Math.random() < .25) nextStrike = .35 + Math.random() * .3; } }
 
-    // yıldırım yaşam döngüsü
+    let op = 0, bf = 1;
     if (S.on) {
-      S.u += dt / .55;
-      if (S.rejit && S.u > .2) { S.rejit = 0; buildBolt(bolt, S.start, S.end); }
-      const f = S.u >= 1 ? 0 : Math.exp(-S.u * 2.6) * (.62 + .38 * Math.sin(S.u * 90 + 1.3));
-      bolt.m.uniforms.op.value = Math.max(0, f) * 1.15; S.flash = Math.max(0, f);
-      if (S.u >= 1) { S.on = false; bolt.g.setDrawRange(0, 0); S.flash = 0; }
+      S.t += dt;
+      if (S.t < LEADER) { bolt.m.uniforms.reveal.value = Math.pow(S.t / LEADER, .75); op = .3; }
+      else {
+        if (!S.hit) { S.hit = true; impact(1); }
+        bolt.m.uniforms.reveal.value = 1;
+        const u = S.t - LEADER;
+        op = 1.75 * Math.exp(-u * 15) + .22 * Math.exp(-u * 4.5);
+        while (S.ri < S.restr.length && S.t >= S.restr[S.ri]) { impact(.28); S.ri++; }
+        for (const r of S.restr) { const du = S.t - r; if (du >= 0) op = Math.max(op, 1.35 * Math.exp(-du * 20)); }
+        bf = Math.exp(-u * 8);
+        const endT = (S.restr.length ? S.restr[S.restr.length - 1] : LEADER) + .42;
+        if (S.t > endT) { S.on = false; bolt.g.setDrawRange(0, 0); op = 0; }
+      }
     }
-    S.shake = Math.max(0, S.shake - dt * 3.2);
-    flashL.position.set(S.end.x, S.end.y + .4, 2.2); flashL.intensity = S.flash * 38;
-    const e = S.flash;
-    steel.emissive.setRGB(.22 * e, .55 * e, 1 * e);
-    sky.material.uniforms.time.value = t; sky.material.uniforms.flash.value = e * .95 + .06 * (.5 + .5 * Math.sin(t * 9) * Math.sin(t * 3.7));
-    halo.material.uniforms.k.value = e * 1.6; halo.material.uniforms.time.value = t; halo.position.x = S.end.x; halo.position.y = S.end.y;
-    curMats.forEach((m) => { m.uniforms.time.value = t; m.uniforms.amp.value = .45 + e * 1.4; });
-    arcs.forEach((a) => { a.life -= dt; a.m.opacity = Math.max(0, a.life / .12) * 1.4; a.ln.visible = a.life > 0; });
-    if (ring.visible) { ring.userData.t += dt; const u = ring.userData.t / .5; ring.scale.setScalar(.15 + u * 1.15); ring.material.opacity = Math.max(0, 1 - u) * .55; if (u >= 1) ring.visible = false; }
+    bolt.m.uniforms.op.value = op; bolt.m.uniforms.bf.value = bf;
+    S.flash = Math.min(1.3, op);
+    S.shake = Math.max(0, S.shake - dt * 3.4); S.boost = Math.max(0, S.boost - dt * 1.5); S.hitT += dt;
+
+    const e = S.flash, pulse = .5 + .5 * Math.sin(t * 3.1) * Math.sin(t * 1.7);
+    flashL.position.set(S.end.x, S.end.y + .5, 2.3); flashL.intensity = e * 42;
+    chakraL.intensity = 3 + pulse * 2 + Math.random() * .8 + S.boost * 8;
+    const E = .06 + pulse * .05 + S.boost * .25 + e * .8;
+    steel.emissive.setRGB(.14 * E, .42 * E, 1 * E);
+    sky.material.uniforms.time.value = t; sky.material.uniforms.flash.value = e * .95 + .05 * (.5 + .5 * Math.sin(t * 9) * Math.sin(t * 3.7));
+    halo.material.uniforms.k.value = e * 1.3 + S.boost * .12; halo.material.uniforms.time.value = t; halo.position.x = S.end.x; halo.position.y = S.end.y;
+    flare.material.uniforms.k.value = e * 2.6; flare.material.uniforms.time.value = t; flare.position.copy(S.end); flare.position.z += .3;
+    auraMats.forEach((m) => { m.uniforms.time.value = t; m.uniforms.power.value = .72 + pulse * .18 + S.boost * 1.1 + e * .4; m.uniforms.hitS.value = S.hitS; m.uniforms.hitT.value = S.hitT; });
+
+    nextArc -= dt;
+    if (nextArc <= 0 && !reduce) { const a = arcs[Math.floor(Math.random() * arcs.length)]; if (a.life <= 0) arc(a); nextArc = (.05 + Math.random() * .12) / (1 + S.boost * 2); }
+    arcs.forEach((a) => { a.life -= dt; a.m.opacity = Math.max(0, a.life / .09) * 1.3; a.ln.visible = a.life > 0; });
+
     for (let j = 0; j < SN; j++) {
-      if (sl[j] > 0) { sl[j] -= dt; sv[j * 3 + 1] -= 3.2 * dt; sp[j * 3] += sv[j * 3] * dt; sp[j * 3 + 1] += sv[j * 3 + 1] * dt; sp[j * 3 + 2] += sv[j * 3 + 2] * dt; const k = Math.max(0, sl[j]); sc[j * 3] = .75 * k; sc[j * 3 + 1] = .92 * k; sc[j * 3 + 2] = k; sz[j] = 8 * k + 1.5; }
-      else { sc[j * 3] = sc[j * 3 + 1] = sc[j * 3 + 2] = 0; sz[j] = 0; }
+      if (sl[j] > 0) {
+        sl[j] -= dt; const drag = sty[j] ? .985 : .95;
+        sv[j * 3] *= drag; sv[j * 3 + 2] *= drag; sv[j * 3 + 1] = sv[j * 3 + 1] * drag - (sty[j] ? 7.5 : 1.5) * dt;
+        sp[j * 3] += sv[j * 3] * dt; sp[j * 3 + 1] += sv[j * 3 + 1] * dt; sp[j * 3 + 2] += sv[j * 3 + 2] * dt;
+        const k = Math.max(0, sl[j] / sl0[j]);
+        if (sty[j]) { sc[j * 3] = 1 * k + .1; sc[j * 3 + 1] = (.35 + .6 * k * k) * k; sc[j * 3 + 2] = (.08 + .8 * k * k * k) * k; sz[j] = 4.5 * k + 1.2; }
+        else { sc[j * 3] = .7 * k; sc[j * 3 + 1] = .9 * k; sc[j * 3 + 2] = 1.1 * k; sz[j] = 7 * k + 1; }
+      } else { sc[j * 3] = sc[j * 3 + 1] = sc[j * 3 + 2] = 0; sz[j] = 0; }
     }
-    sg.attributes.position.needsUpdate = true; sg.attributes.color.needsUpdate = true; sg.attributes.size.needsUpdate = true;
+    sgeo.attributes.position.needsUpdate = true; sgeo.attributes.color.needsUpdate = true; sgeo.attributes.size.needsUpdate = true;
     renderer.render(scene, cam);
   }
   requestAnimationFrame(frame);
