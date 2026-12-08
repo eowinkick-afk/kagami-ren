@@ -446,7 +446,7 @@ html { scroll-padding-top: 70px; }
 <!-- GENEL BAKIŞ -->
 <section id="genel-bakis" class="hero3">
   <div class="h3-stage" id="stage">
-    <img class="h3-img" src="assets/hero-katana-ustasi.jpg" alt="Kagami Ren dojo içinde katana duruşunda" fetchpriority="high">
+    <img class="h3-img" src="assets/hero-katana-2048.jpg" alt="Kagami Ren dojo içinde katana duruşunda" fetchpriority="high">
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="h3-shade"></div>
   </div>
@@ -1058,7 +1058,7 @@ function start() {
   /* ---- Karakter görseli: derinlik-paralaks düzlemi ---- */
   const FOCUS = { x: 0.04, y: 0.42 };
   const narrow = () => window.innerWidth <= 860;   // object-position ile aynı
-  const SWORD = { u: 0.722, v: 0.172 };  // katana ucu (görsel uv, üstten)
+  const SWORD = { u: 0.725, v: 0.165 };  // katana ucu (görsel uv, üstten)
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, mouse: { value: new THREE.Vector2() }, flash: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -1080,7 +1080,7 @@ function start() {
   let imgW = 1024, imgH = 576, ready = false;
   let rect = { x: 0, y: 0, w: 1, h: 1 };
 
-  new THREE.TextureLoader().load(img ? img.currentSrc || img.src : 'assets/hero-katana-ustasi.jpg', (tex) => {
+  new THREE.TextureLoader().load(img ? img.currentSrc || img.src : 'assets/hero-katana-2048.jpg', (tex) => {
     tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
     imgW = tex.image.width; imgH = tex.image.height; mat.uniforms.map.value = tex; ready = true;
     layout(); draw(0);
