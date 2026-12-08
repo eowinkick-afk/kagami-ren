@@ -121,20 +121,6 @@ kagami-ren/
 
 ---
 
-## ✏️ Düzenleme
-
-Yazıları değiştirmek için GitHub'da `index.html` dosyasını açıp kalem ✏️ simgesine tıklamak yeterlidir. Yaygın değişiklikler:
-
-- **Karakter ilişkileri notları** → `index.html` içinde `Karakter İlişkileri` bölümündeki kartların `r-note` metinleri
-- **Özlü söz** → `class="motto"` bloğu
-- **Yeni galeri görseli** → görseli `assets/` klasörüne yükleyip galerideki bir kart bloğunu kopyalayın
-
-Değişiklik kaydedildikten (commit) bir iki dakika sonra canlı site güncellenir.
-
-> ⚠️ `index.html` büyük bir dosyadır; düzenlerken yalnızca ilgili metni değiştirin, etiketleri silmemeye dikkat edin.
-
----
-
 ## 💬 Yorum yapmak
 
 Sitenin en altındaki **Ziyaretçi Notları** bölümünden GitHub hesabınla giriş yapıp yorum bırakabilirsin. Yorumlar [Discussions](https://github.com/eowinkick-afk/kagami-ren/discussions) sekmesinde de görünür.
