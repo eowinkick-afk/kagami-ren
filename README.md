@@ -50,7 +50,7 @@ Bu site onun **dijital arşivi**: görselleri, özgeçmişi, adım adım kaydedi
 | 🖼️ **Galeri** | Karakter görselleri ve savaş kayıtları; **Dojo & Kılıç · Raiton · Anlar & Manzara · Saha & Video** filtreleri, tıklayınca büyüyen görüntüleyici ve video kaydı |
 | 📖 **Özgeçmiş** | Kökeninden akademiye uzanan yaşam öyküsü; **bölüm bölüm** anlatım ve ailenin etkisini özetleyen mühür kartları |
 | 📈 **Karakter Gelişimi** | **16 kayıtlık** kaydırılabilir gelişim günlüğü; manga sayfaları, görev notları ve **arama** — kayıtlarda isim, görev ve yere göre süz |
-| 🤝 **Karakter İlişkileri** | Ortada Raiton küresi, etrafında dönen **3B bağ haritası**; **13 shinobi**, her biri portre, etiket ve notla. Etikete göre filtrelenir, portreye tıklayınca kartına gidilir |
+| 🤝 **Karakter İlişkileri** | Gece gökyüzünde **3B takımyıldızı**: ortada Kagami Ren, etrafında etiket renginde yıldızlar; **13 shinobi**, her biri portre, etiket ve notla. Etikete göre filtrelenir, portreye tıklayınca kartına gidilir |
 | 💬 **Ziyaretçi Notları** | GitHub hesabıyla yazılan yorumlar (**giscus**) |
 
 ### 🔗 Kayıt bağlantıları
@@ -75,6 +75,8 @@ https://eowinkick-afk.github.io/kagami-ren/#shinobi-5
 - 🔪 **Kılıç çizgisi başlıkları** — Her bölüm başlığı çapraz bir kılıç darbesiyle açılır
 - 🎴 **Kartlarda şimşek** — Karta gelince yıldırım çatlakları, 3B eğim ve parlama
 - 🔢 **Sayaçlar** — Kayıt, bağ ve görsel sayıları görününce sayarak yükselir
+- 🌌 **Sinematik sunum** — Tam genişlik galeri mozaiği, sinema şeritli görüntüleyici, şimşekli özgeçmiş zaman çizgisi, manga paneli kayıtlar, kılıç darbesiyle bölüm geçişi
+- 🔊 **Ses** — İsteğe bağlı yağmur ve gök gürültüsü (tarayıcıda üretilir); yıldırım çaktığında gürler
 - 🪶 **Otomatik hafif mod** — Donanım hızlandırması kapalı ya da zayıf cihazlarda site kendini algılayıp 3B sahneleri kapatır, sabit görselle akıcı kalır
 - 🌀 **Açılış ekranı** — Parlayan 雷 işareti ve kılıç çizgisi
 
