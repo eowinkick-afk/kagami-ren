@@ -13,10 +13,13 @@
 
 [![Canlı Site](https://img.shields.io/badge/CANLI%20S%C4%B0TE-A%C3%87-43c6ff?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=050813)](https://eowinkick-afk.github.io/kagami-ren/)
 [![Artline RP](https://img.shields.io/badge/ARTLINE-RP-e0303f?style=for-the-badge&labelColor=050813)](https://www.artlinerp.com)
+[![Kick](https://img.shields.io/badge/KICK-eowinn-53fc18?style=for-the-badge&logo=kick&logoColor=black&labelColor=050813)](https://www.kick.com/eowinn)
 [![Raiton](https://img.shields.io/badge/%E9%9B%B7%E9%81%81-RAITON-aebbd6?style=for-the-badge&labelColor=050813)](#-karakter)
 [![Three.js](https://img.shields.io/badge/Three.js-0.187-ffffff?style=for-the-badge&logo=threedotjs&logoColor=white&labelColor=050813)](https://threejs.org)
 
 **[▶ Siteyi aç → eowinkick-afk.github.io/kagami-ren](https://eowinkick-afk.github.io/kagami-ren/)**
+
+🔴 **Canlı yayınlar:** Kagami Ren'in maceralarını **[kick.com/eowinn](https://www.kick.com/eowinn)** kanalında izleyebilirsin.
 
 </div>
 
