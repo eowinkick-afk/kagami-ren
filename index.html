@@ -660,6 +660,14 @@ html { scroll-padding-top: 70px; }
 .cn-tx p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: #c3cee6; }
 .cn-tx i { display: block; margin-top: 6px; font: 500 9.5px var(--f-mono); letter-spacing: .16em; color: rgba(174,187,214,.6); font-style: normal; text-transform: uppercase; }
 @media (max-width: 640px) { .cn-card { width: 230px; } .cn-av { width: 52px; height: 52px; } .cn-tx p { display: none; } .cn-lbl { font-size: 9px; letter-spacing: .08em; } }
+/* ---- Hero: yeni görsel, metin sağda ---- */
+@media (min-width: 861px) {
+  .h3-copy { margin-left: auto; }
+  .h3-shade { background: linear-gradient(270deg, rgba(2,4,10,.86) 0%, rgba(2,4,10,.5) 24%, rgba(2,4,10,0) 46%), linear-gradient(0deg, rgba(2,4,10,.9) 0%, rgba(2,4,10,.35) 18%, rgba(2,4,10,0) 38%), linear-gradient(180deg, rgba(2,4,10,.5) 0%, transparent 14%); }
+  .h3-side { right: auto; left: clamp(14px, 3vw, 44px); }
+}
+.h3-img { object-position: 10% 42%; }
+@media (max-width: 860px) { .h3-img { object-position: 36% 40%; } }
 
 </style>
 </head>
@@ -692,7 +700,7 @@ html { scroll-padding-top: 70px; }
 <!-- GENEL BAKIŞ -->
 <section id="genel-bakis" class="hero3">
   <div class="h3-stage" id="stage">
-    <img class="h3-img" src="assets/hero-katana-2048.webp" alt="Kagami Ren dojo içinde katana duruşunda" fetchpriority="high">
+    <img class="h3-img" src="assets/hero-raiton-tapinak.webp" alt="Kagami Ren yağmurlu gecede Konoha tapınağı önünde Raiton yüklü katanasıyla duruşta" fetchpriority="high">
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="h3-shade"></div>
   </div>
@@ -713,7 +721,7 @@ html { scroll-padding-top: 70px; }
     </div>
   </div>
   <div class="h3-side" aria-hidden="true"><span class="hanko">剣</span><span class="line"></span><span class="vt">雷遁剣術</span></div>
-  <div class="h3-cap"><span>Dojo Kenjutsu Çalışması · Konohagakure</span><b>KAYIT #01 · 雷遁</b></div>
+  <div class="h3-cap"><span>Yağmurda Raiton Kenjutsu · Hokage Kayası Önü</span><b>KAYIT #01 · 雷遁</b></div>
   <a class="h3-scroll" href="#galeri" aria-label="Aşağı kaydır"><span>SCROLL</span><i></i></a>
 </section>
 <div class="marq" aria-hidden="true"><div><span>雷遁</span><span>✦</span><span>RAITON</span><span>✦</span><span>剣術</span><span>✦</span><span>KENJUTSU</span><span>✦</span><span>木ノ葉</span><span>✦</span><span>KONOHAGAKURE</span><span>✦</span><span>雷遁</span><span>✦</span><span>ARTLINE RP</span><span>✦</span><span>雷遁</span><span>✦</span><span>RAITON</span><span>✦</span><span>剣術</span><span>✦</span><span>KENJUTSU</span><span>✦</span><span>木ノ葉</span><span>✦</span><span>KONOHAGAKURE</span><span>✦</span><span>雷遁</span><span>✦</span><span>ARTLINE RP</span><span>✦</span></div></div>
@@ -1366,11 +1374,7 @@ html { scroll-padding-top: 70px; }
   if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   /* hero metni hafif paralaks */
   var hero = document.querySelector('.hero3'), copy = document.getElementById('h3-copy');
-  if (hero && copy) hero.addEventListener('pointermove', function (e) {
-    var r = hero.getBoundingClientRect();
-    copy.style.setProperty('--hx', (-((e.clientX - r.left) / r.width - .5) * 14).toFixed(1) + 'px');
-    copy.style.setProperty('--hy', (-((e.clientY - r.top) / r.height - .5) * 8).toFixed(1) + 'px');
-  }, { passive: true });
+  /* metin paralaksı kapalı */
   /* 3B eğilme + parıltı */
   var raf = 0;
   document.addEventListener('pointermove', function (e) {
@@ -1534,9 +1538,9 @@ function start() {
   let W = 1, H = 1;
 
   /* ---- Karakter görseli: derinlik-paralaks düzlemi ---- */
-  const FOCUS = { x: 0.04, y: 0.42 };
+  const FOCUS = { x: 0.1, y: 0.42 };
   const narrow = () => window.innerWidth <= 860;   // object-position ile aynı
-  const SWORD = { u: 0.725, v: 0.165 };  // katana ucu (görsel uv, üstten)
+  const SWORD = { u: 0.664, v: 0.145 };  // katana ucu (görsel uv, üstten)
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, mouse: { value: new THREE.Vector2() }, flash: { value: 0 }, time: { value: 0 }, zoom: { value: 1 }, dim: { value: 0 }, motion: { value: 1 }, sp: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -1552,12 +1556,13 @@ function start() {
         vec2 z0 = vec2(.48, .5);
         vec2 u = z0 + (vUv - z0) / zoom;
         /* nefes, saç ve kumaş salınımı */
-        float chest = blob(u, vec2(.5,.5), .22);
-        float hair  = blob(u, vec2(.45,.63), .05);
-        float cloth = blob(u, vec2(.52,.34), .13);
-        u.y += sin(T*1.5) * .0014 * chest * motion;
-        u.x += (sin(T*2.1 + u.y*40.) * .0022 + sin(T*3.3 + u.y*70.) * .0009) * hair * motion;
-        u.x += sin(T*1.6 + u.y*22.) * .0016 * cloth * motion;
+        float chest = blob(u, vec2(.4,.66), .2);
+        float hair  = blob(u, vec2(.43,.80), .05);
+        float cloth = blob(u, vec2(.40,.3), .14);
+        /* yalnızca nefes: göğüs ve omuzlar yavaşça kalkıp iner (~4.5 sn döngü) */
+        float br = sin(T * 1.4) * .5 + sin(T * 1.4 - .6) * .5;
+        u.y -= br * .0026 * chest * motion;
+        u.x += br * .0006 * (u.x - .39) * chest * motion;
         vec3 c0 = texture2D(map, u).rgb;
         float l0 = dot(c0, vec3(.299,.587,.114));
         vec2 uv = u + mouse * (l0 - .32) * .022;
@@ -1567,20 +1572,20 @@ function start() {
         /* mum / pencere titremesi */
         float warm = smoothstep(.02, .28, c.r - c.b) * smoothstep(.15, .6, l);
         float fk = .5 + .5 * sin(T*7.3 + sin(T*2.9)*3.) * (.6 + .4 * sin(T*13.1));
-        c *= 1. + warm * (.05 + .10 * blob(uv, vec2(.882,.354), .12)) * (fk - .5) * 2. * motion;
+        c *= 1. + warm * (.05 + .28 * (blob(uv, vec2(.018,.50), .06) + blob(uv, vec2(.136,.373), .05))) * (fk - .5) * 2. * motion;
         /* pencerelerden ışık hüzmeleri */
-        vec2 o = vec2(.02, 1.02), q = uv - o;
+        vec2 o = vec2(.6, 1.06), q = uv - o;
         float ang = atan(q.y, q.x), dist = length(q);
         float beams = pow(.5 + .5 * sin(ang * 34. + T * .12 + sin(ang * 11. - T * .25) * 2.2), 3.);
         float fall = exp(-dist * 1.7) * smoothstep(1.35, .1, dist);
-        c += vec3(1., .66, .30) * beams * fall * (.15 + .05 * sin(T*.5)) * (1. - l * .6);
+        c += vec3(.62, .76, 1.) * beams * fall * (.10 + .04 * sin(T*.5)) * (1. - l * .6);
         /* alçak sis */
         float m = fbm(uv * vec2(3.2, 7.) + vec2(T * .03, T * .01));
         float mist = smoothstep(.48, .0, uv.y) * smoothstep(.25, .75, m);
         c += vec3(.62, .55, .50) * mist * .13;
         /* göz parlaması */
         float pulse = pow(max(0., sin(T * .85)), 14.);
-        c += vec3(.35, .75, 1.) * blob(uv, vec2(.469,.60), .0045) * pulse * .8;
+        c += vec3(.35, .75, 1.) * blob(uv, vec2(.413,.793), .0045) * pulse * .8;
         /* şimşek aydınlatması */
         c += vec3(.30,.62,1.0) * flash * (.22 + pow(l, 1.4) * 1.1);
         /* sinematik cila: sahte bloom, kaydırmayla mavi tonlama, vinyet, film greni */
@@ -1598,7 +1603,7 @@ function start() {
   let imgW = 1024, imgH = 576, ready = false;
   let rect = { x: 0, y: 0, w: 1, h: 1 };
 
-  new THREE.TextureLoader().load(img ? img.currentSrc || img.src : 'assets/hero-katana-2048.webp', (tex) => {
+  new THREE.TextureLoader().load(img ? img.currentSrc || img.src : 'assets/hero-raiton-tapinak.webp', (tex) => {
     tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
     imgW = tex.image.width; imgH = tex.image.height; mat.uniforms.map.value = tex; ready = true;
     layout(); draw(0);
@@ -1705,7 +1710,7 @@ function start() {
     cam.left = 0; cam.right = W; cam.bottom = 0; cam.top = H; cam.updateProjectionMatrix();
     const s = Math.max(W / imgW, H / imgH) * 1.04;
     const w = imgW * s, h = imgH * s;
-    rect = { x: (W - w) * (narrow() ? 0.5 : FOCUS.x), y: (H - h) * FOCUS.y, w, h };
+    rect = { x: (W - w) * (narrow() ? 0.36 : FOCUS.x), y: (H - h) * FOCUS.y, w, h };
     plane.scale.set(w, h, 1);
     for (let i = 0; i < PN; i++) spawn(i, true);
   }
@@ -1756,8 +1761,7 @@ function start() {
   function draw(dt) {
     t += dt;
     if (!reduce) {
-      const sx = hasPtr ? tx : Math.sin(t * 0.25) * 0.55, sy = hasPtr ? ty : Math.cos(t * 0.2) * 0.3;
-      mx += (sx - mx) * Math.min(1, dt * 3); my += (sy - my) * Math.min(1, dt * 3);
+      mx = 0; my = 0; /* fare derinlik efekti kapalı */
     }
     px = -mx * 14 + (shake > 0 ? (Math.random() - 0.5) * 9 * shake : 0); py = my * 9 + (shake > 0 ? (Math.random() - 0.5) * 9 * shake : 0);
     shake = Math.max(0, shake - dt * 5);
