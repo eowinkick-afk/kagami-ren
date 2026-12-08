@@ -416,6 +416,25 @@ html { scroll-padding-top: 70px; }
 .hero3 .chip { background: rgba(3,6,14,.78); }
 @media (max-width: 520px) { .nav a { white-space: nowrap; font-size: 11.5px; padding-left: 2px; padding-right: 2px; } }
 
+/* ===== Karakter İlişkileri ===== */
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.rchip{font:600 .8rem/1 inherit;font-family:inherit;color:#c9d4ea;background:rgba(10,16,32,.7);border:1px solid rgba(174,187,214,.25);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.rchip:hover{border-color:var(--steel)}
+.rchip.on{background:var(--seal);border-color:var(--seal);color:#fff}
+.r-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.r-card{position:relative;background:linear-gradient(160deg,rgba(14,22,42,.92),rgba(6,10,22,.92));border:1px solid rgba(174,187,214,.18);border-radius:14px;padding:20px;overflow:hidden;transition:border-color .25s,transform .25s}
+.r-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--seal),transparent)}
+.r-card:hover{border-color:rgba(224,48,63,.55)}
+.r-card[hidden]{display:none}
+.r-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.r-av{width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid rgba(174,187,214,.4);background:#0b1224;display:grid;place-items:center}
+.r-av img{width:100%;height:100%;object-fit:cover;display:block}
+.r-ini{font-weight:700;font-size:1.3rem;color:var(--steel)}
+.r-tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(224,48,63,.85);padding:5px 10px;border-radius:999px}
+.r-name{margin:0 0 4px;font-size:1.1rem;color:#f2f6ff}
+.r-meta{margin:0 0 12px;font-size:.78rem;color:var(--steel);opacity:.85}
+.r-note{margin:0;padding-top:12px;border-top:1px dashed rgba(174,187,214,.25);font-size:.88rem;line-height:1.55;color:#c9d4ea;min-height:3.2em}
+
 </style>
 </head>
 <body>
@@ -436,7 +455,7 @@ html { scroll-padding-top: 70px; }
       <span class="plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8C17.6 5.6 20.2 11 17.6 16.6c-1.4 2.9-3.7 4.4-5.6 5.1-1.9-.7-4.2-2.2-5.6-5.1C3.8 11 6.4 5.6 12 1.8z"/><path d="M12.6 5 9.9 11.3l3.5 1.3-3.1 6.4" fill="none" stroke="#dff6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span><b lang="en">Kagami Ren</b><small>木ノ葉 · KONOHAGAKURE · ARTLINE RP</small></span>
     </a>
-    <nav class="nav" aria-label="Sayfa bölümleri"><a href="#genel-bakis"><i>概要</i>Genel Bakış</a><a href="#galeri"><i>記録</i>Galeri</a><a href="#ozgecmis"><i>経歴</i>Özgeçmiş</a><a href="#gelisim"><i>成長</i>Gelişim</a><a href="#yorumlar"><i>評</i>Yorumlar</a></nav>
+    <nav class="nav" aria-label="Sayfa bölümleri"><a href="#genel-bakis"><i>概要</i>Genel Bakış</a><a href="#galeri"><i>記録</i>Galeri</a><a href="#ozgecmis"><i>経歴</i>Özgeçmiş</a><a href="#gelisim"><i>成長</i>Gelişim</a><a href="#iliskiler"><i>絆</i>İlişkiler</a><a href="#yorumlar"><i>評</i>Yorumlar</a></nav>
     <span class="lv">⚡ LV. 61</span>
   </div>
   <div class="progress" aria-hidden="true"></div>
@@ -678,6 +697,99 @@ html { scroll-padding-top: 70px; }
 </article>
     </div>
     <div class="dev-hint" aria-hidden="true"><span>SAĞA KAYDIR</span><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></div>
+  </div>
+</section>
+
+<div class="div-wrap"><svg class="slash" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#43c6ff" stop-opacity="0"/><stop offset=".25" stop-color="#bfeaff"/><stop offset=".75" stop-color="#43c6ff"/><stop offset="1" stop-color="#e0303f" stop-opacity="0"/></linearGradient></defs><path class="glow" d="M0 54 L1440 8 L1440 11 L0 56 Z" fill="url(#sl)"/></svg></div>
+<!-- KARAKTER İLİŞKİLERİ -->
+<section id="iliskiler" class="section">
+  <div class="wrap">
+    <div class="s-head" data-k="絆">
+      <div><span class="s-kicker"><svg class="ico " aria-hidden="true"><use href="#i-shuriken"/></svg>BAĞLAR · 絆</span>
+        <h2 class="s-title">Karakter İlişkileri</h2>
+        <p class="s-desc">Kagami Ren'in yolunun kesiştiği shinobiler.</p></div>
+    </div>
+    <div class="rchips" role="group" aria-label="İlişki filtresi"><button type="button" class="rchip on" data-f="*">Tümü</button><button type="button" class="rchip" data-f="Mentor">Mentor</button><button type="button" class="rchip" data-f="Arkadaş">Arkadaş</button><button type="button" class="rchip" data-f="Dost">Dost</button><button type="button" class="rchip" data-f="İdol">İdol</button><button type="button" class="rchip" data-f="Kahraman">Kahraman</button><button type="button" class="rchip" data-f="Kenjutsu Sensei">Kenjutsu Sensei</button><button type="button" class="rchip" data-f="Sensei">Sensei</button><button type="button" class="rchip" data-f="Deli-Dost">Deli-Dost</button></div>
+    <div class="r-grid" id="r-grid">
+      <article class="r-card tilt" data-tag="Mentor">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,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" alt="Genzo Kagetsu" width="64" height="64" loading="lazy"></div><span class="r-tag">Mentor</span></div>
+        <h3 class="r-name">Genzo Kagetsu</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Onu ilk eğiten ve shinobilik dünyasında kucak açan ilk adam. Fikirlerine çok önem veriyor ve çok saygı duyuyor.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Arkadaş">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABQYBAwQAB//EADAQAAIBAwMCBAUCBwAAAAAAAAECAwAEEQUSITFBEyJRYQYUcYGRMsEzUmKh0eHw/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgED/8QAGxEAAwEAAwEAAAAAAAAAAAAAAAERIQIxQXH/2gAMAwEAAhEDEQA/AH66uUExjY4XufSoinUwSBSfKM5Bxx+aG6oVe6lVSY9owf6iT/qt1tdxSKY8AbfLk9xWftJSItRtUjUA5XO0bRnHar7a+Se6MSsSQDuHpwP80FnuLXTNZjgVFnEyGQxlctGQeo7evvxQG9+JLsXd2umxxDxZFQNtySMAH6c5/NKi8GC98PVL8sUJtbQkKD+l5PXHTj1xWcRSyX8XKeeXbz16UUsgthotvAInTag8QN1yev3zWEmaa+tJo1CDdkEjkDgZx9qL70LVZ2qQzG7mAEjK7DDjnHU9un4qsSx2lnJcPMEMUZfD4P0P0rVPM8V/Kxj3QSHGAPNmgHxDcSWOiSKWLCUEKPRfcfvRTrLy4zQXp14zSXVzJPJ8zIisGByAOfvU2Tw2MyuY97uuSF820en7UKsLhlgC7Tufk9ft+BXXk6reRggEbAM9uuaTBR7tLs3cLxTy5KkNH5hnB7Yx0HrmqUu7hteEcETsyjA6EDpkntQ3SJnE0LEsqOmH759qPWEBgu0WFhul5Z8cDPtRdppx6J1xn3uy5jjSTAfO0E456/8AcUq/FNhLLCt9ahXAGJYwdx46H6V6TdgtHtEauT/MOBSf8bXCW+hvAiIJLjy5AwRjnk0ppPog2t+hKD5bMmMgZ4znk4/NUzSNLeQFoHUE9Sc5+tW6fYoCJHwVKhgDxz3xWm+05PD8SIFWGGOT/EJwOnsKWUOBaCa4hsYpIYpJpQ6gKAcMTT3pEbx28CuieOOWCjAUntVeiWrHQLJxtWXw8lVAG7PH2ovZRCNCDt8QHDgHPPb+1SCkP//Z" alt="Riki Homichi" width="64" height="64" loading="lazy"></div><span class="r-tag">Arkadaş</span></div>
+        <h3 class="r-name">Riki Homichi</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Kenjutsu konusunda uzmanlık derecesinde ona eğitim veren ve onu hiçbir zaman geri çevirmeyen arkadaşı.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Dost">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAwQBAgUHAP/EACoQAAIBAwMDAwMFAAAAAAAAAAECAwAEERIhMRMiQQVRYTKBwQYjcZHw/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgED/8QAGhEAAgMBAQAAAAAAAAAAAAAAAAECETEhQf/aAAwDAQACEQMRAD8A50ASdqkLsSeB81ZlI33GeKJblMEPp3HJreugFw5ByAMe1FYKyCRRjwR80/FBbPGVwuT7UtLEIkKgg6mz/H+zVSKysAXWNQyK6T+jLO3Hp73MOBI7aS2NwNu381ziGPO+tQR4rYsvWpbILHBMyop1YHDEHzTjgGZcP70oR+5V84oHqCKk2F2BGcDxTlpFoLE/YYrPvpOpdt7LsMVnPBopDI0UqupIIIOQabhg1sXbujHJzSFO2sjCzuE5XTwfvRi/CtDJFtMCI0JIPK0G5gFtcGMvrA3BAxnNLQ5Cgg4OfFabSs0UcjQLPEgwC2e3PgkYNNdQWRC8SDpGRdfnesq6z1idOPzRrOPr3ZJ+kHUf7oV5IHnYIQUXYEeaMncbKtA7+9N2TnLxlNSspB+MilOKYs5enJjOzbUY6VjkdoiL9Xycivdfphlt9WCdxnapkJI0se2q6o8aRzgitXS4gaf/2Q==" alt="Akayama Nagagumi" width="64" height="64" loading="lazy"></div><span class="r-tag">Dost</span></div>
+        <h3 class="r-name">Akayama Nagagumi</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Sırt sırta verip ölümüne gidebileceği dost.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Dost">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABAECAwUGBwD/xAAwEAACAQMDAgQEBQUAAAAAAAABAgMABBEFEiExQRMiUWEGMoHwFBVCcbFykaHB8f/EABgBAQEBAQEAAAAAAAAAAAAAAAMCAQQA/8QAHBEAAwEAAgMAAAAAAAAAAAAAAAERAgMhEjFR/9oADAMBAAIRAxEAPwDGC3mikKwsHAPAP9RFF2CPqF0looIfO057DPNJa3sYkUttbzZ4475o/STBHqgn27DuLDJ4JodOJi5VZ0DO7YjsXKDjPOO30oW6Hjp4S26yRZ8+VBGPb1qK2nYYj58RiCfb7/1UyC4tLZmd1mkx5UA25PoK485r7HkMprfw/GyrdWKNGhGCoJO05xWegtDcX8Vv5ssSOBzwK6Bc6nFawQPIQNzcpnoQaxsGoDTNbttQMe8RyltvqPs108em0FpJDLyxi3KEjJZuemOx45oXS7OS4uolEuEZvNg8getIdQfKk7ztPBIzgc8f5qVb5jFtRCp7Mf8AtJHIQpezb6UrpALgu0kcblQS2SR0/nNWaXK3Ubi0HiTKPkPBU+pz296xmifEE1oy294xktTkMTyy59+9XrakNHuPxTqs1rMuxHVse4PFE+Npi+dRktXupnugsrHfH5WwMDdnmotSwPCyQOvv6dafq8iXF08yAYY5oW7csE60mV6IbtCLlETfsUKRIMY7dc0NXj4hIL9+fv8AvSDqaTK6IYoPFWEOoN+UT6fIAVJDxk/pIOSP5quB8xFL3rTw6IqJVEnyE4NSTQbmwoYleWGO1QHt+9WUeqWEaHxbJpHPDMzDH049qnX01H//2Q==" alt="Toshihiko Wakusaki" width="64" height="64" loading="lazy"></div><span class="r-tag">Dost</span></div>
+        <h3 class="r-name">Toshihiko Wakusaki</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Kendi devresi ve taijutsu yoluna kendini adamış, sırt sırta verip ölüme gidebileceği dostu.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Arkadaş">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABAUCAwYAAf/EADAQAAICAQMCAwYFBQAAAAAAAAECAxEEABIhBVEiMUETYXGBkbEGMqHh8BQVI8HR/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAECA//EABoRAQEBAAMBAAAAAAAAAAAAAAABEQIhMUH/2gAMAwEAAhEDEQA/AM9g4qwIJJYv89hk3EEV8K0ep8AtAzk8BRQ592g/6oyrDMzMyABWKjsa+Xf560XSunRSSDIO14iNyCvym9Z1UmkTwuFnjjYlyeStgsex7+mkodih/Pdcndx9Na3r0UOCVkk3FZjXBqh6/cfTSnph6c0S+3niRttOHLUe441UFneFOKXSQuCUAU0xGtLLlQr0tlHhk2WpCGyef20v6pJhAqmA6OgFlUJr9dGZ2Sr48WRjxFaUF0HmtD9tFHi1MDHxY6kCQujDb4gS3xo+lV686MhyW9kggJO3giNh4Plf6aznV3WXqkqQgiNGNCvI+uoYmXNjOQr0RyAT5+7TxW478Szzy5wE2QJgFG2hVDsR31xmJcyrHtYQ7BfceZP10P1jMbNyEY7qVaXd51d/71By9mPeQi7gODRP8A08RfRKBkSFGVkZVN7/AAgjvzp2s0P9tniEJmmEZcPtIQ0D6839tIMQe1mUtMCxW+bsUO/y03jnhaB8kZe1oTdAm/l31NOA+pY8seVLIi3HGqqT24++gImJyFYi65P01OTIZ43G9mLyu55sEGv+aGJYE+E89jqhaMghXI2WvIcqKHJsE8/Chq3HihaKZ3IjYsCgbyrnjVOCblj3FkVXs7RZIIIOveottyfYI9rFxyPX+caPoO4cAuY1ZI6cHkKDXv8Ahq/G6Vi4su6SeEuGsBgCK4u9KYetFY9k0G7ig0bbD7r9DotJYhscSiiwNtzx7xp8chWP/9k=" alt="Kota Mizaki" width="64" height="64" loading="lazy"></div><span class="r-tag">Arkadaş</span></div>
+        <h3 class="r-name">Kota Mizaki</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Akademiden mezun olduğu zamanlar haftasının çoğunu kendisiyle geçirdiği eski arkadaşı. Uzun zamandır görmüyor.</p>
+      </article>
+      <article class="r-card tilt" data-tag="İdol">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAABQQGAAIDAQf/xAAqEAACAQMEAQIGAwEAAAAAAAABAgMABBEFEiExUUFhBhMUInGBQpGhwf/EABcBAQEBAQAAAAAAAAAAAAAAAAMCAQT/xAAaEQEBAQEBAQEAAAAAAAAAAAABAAIRIRIx/9oADAMBAAIRAxEAPwCiKNjHcmeDjnGD5rVY8mrpqI0rVrCO6M8KXS5LJHHtypP8h7e3mj7L4cuLtSbaSGUgZ2q/JFPyOrMjpG23s1kcySMFYYzWajaTW19PFIjZRiCcZ/2kb7QfprVJIJTLKCA646z6j90br2sz5QjCefA7NSbaKe9eOygC7eTjhc+ST+K6S27Dsc+tLRaAtvZJdXt2YRNCXRUHJyeifBGaTlHaLHYybQ+07T0aU036izkDQOUJOODjPtSFjp9wrF4VLopwwB4/BxUf4pm0y0sDBLvjv8q8aIudpB4JJ9KrWgLAWnay8FzHBe36wxGM7PuwoY8kd+o5oPUtVit4UktZrabc2ySMEMcYzkH06obXPiO41m3jtmhjihjYMAuSxOMcn+/7omOR4kkVcYcANkemQf8Alc6H10mF5y+hWd/bWVkXitxMbhASWIIA8DjzQd/c3WoTFp5GYL0ueFHgUXY6jcQBU+arRLyI5ASp9vI/Rq7aJY2+s2Ud2Plwxl9skYb7gfXFOaI9ZSGsr42EReJiiqvY4qqSzSXVw89wzPI53Ek5pfUp4Tpz7HKyMQAvnzQy9AYxRL1rC6AL3gZrG+5SCK1BI7H+17v7GK2q5RHI5p3Q7xo45rUMdrH5gx56oBCFbB6qbYTxJexFmABbBJOO+O6wbP0v/9k=" alt="Yorin Mugen" width="64" height="64" loading="lazy"></div><span class="r-tag">İdol</span></div>
+        <h3 class="r-name">Yorin Mugen</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">İnanılmaz derecede saygı duyduğu ve köy için gölge kage diyebilecek kadar sevdiği güçlü bir Konoha shinobisi.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Kahraman">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAABAUGAwEC/8QALBAAAgEDAwMDAwQDAAAAAAAAAQIDAAQREiExBRNRIkFhBiNxFYGRoTKx8f/EABYBAQEBAAAAAAAAAAAAAAAAAAACAf/EABkRAQEBAQEBAAAAAAAAAAAAAAABEUECIf/aAAwDAQACEQMRAD8Ajunh5LtVWFZS5xpb+ab9K6bFdTyTtLaSjWcwu0isu/tilVme3BNKkpWVcaQPff8A5Tb6Ye39cawNJctuX9kWp6ucVluAECCMRqNlGck/NcEcVtrmLFFAycYA2rC1mLKVQaSRhc7n8msepLePK7QkKgVQu/zkn/X90WB67HDPZpdW91EqRZBVgdTFjnAxtSa1aFRdCQrJG0eADzqAJB/mm0JYdHvopIUdQQTk4yfg1ORJrmdcavFMRn1naQzXEscUSlmc7YB5/aqkdH/SrDULuTvYDMuft6vBH9c16+mbLswG5ZlRjgIuBrI8luQOcAc++cVn9RX8WUhEi5BywJppI5bdXCdQt42ibTKB3GAyFYjYD4zzU3Je3FwFMk7vpGBluBR0U2r1IwJB20mgbnSb5WKnBXccE0lLTiaV16LbWqsHMpDMTnKb7ClkBMWSVyT5/NEYUMr911HKg7lcfNCzM0YjGxyCc+dzWkuXarwXsOjhZAe+R3JmJz6iBhR8AYqIkkaaZpHJLE8mrS8nReju7kEKgb0jYA7gDO+ADiohKQr2GKMGQ4bzR6Mlyia4tz5pcx5HuN6OtpCltGxGQOc/mnpkFPYr2nxL91ASqk/5ClrBW0AvjCEn387UzMyDUSpwDwPaltxF27gIDqGOcfvWQr//2Q==" alt="Akio Akasaki" width="64" height="64" loading="lazy"></div><span class="r-tag">Kahraman</span></div>
+        <h3 class="r-name">Akio Akasaki</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Köy dışına çıktığı ilk sensei&#x27;i. Konoha savaş kahramanı.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Kenjutsu Sensei">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGgABAQEAAwEAAAAAAAAAAAAABAUDAAIGAf/EAC4QAAICAQMCBAUDBQAAAAAAAAECAxEEABIhBTETQWFxFCIyUeEjgaEkQpGx8P/EABcBAQEBAQAAAAAAAAAAAAAAAAQDAgH/xAAdEQACAgIDAQAAAAAAAAAAAAAAAQIRITEDQVFh/9oADAMBAAIRAxEAPwDw+TjHHzJoRT+E5U0bBo1rZ2NuFIogMoII5A8hpk8XxX9bixkeIxLL5D8anZMgMYmCDluNJ5IU8EYStZMMgSSqoFWT21riQeDkRlw9XT8cDRWZ5H3KfmrsNN6dK2QxSaMsq+Y7g6lhsppGnU1TwkZGDqW+qqI9NdMDIXFXIVUEu9Rx5Dn860nmh3eEkbFbqj99FkgMcsgjPHIFcj2117tGVqinHJN02KPxJCYZFYilNHmq5Hfj+ffU/qMKxTqV5hcbo/m8jp2Ir5kUvT2Ls6P4iENwq/3Cvaj7j10/quBg4fTcMSws0zBgRG9Hj78HS3C4/CKlTPJgkSmuK403GyzDbxkqx4cLxfrosgjWTs37HXEtd31CxR9RobVMQslNlSFEllcsWawAvf8AfS8doctHhWBXAFb7KkMTxz7/AOtDxE+Mg2LtDoPm5+r20jp64yZW2SOVJgdoBPDeRBoWLuuPzq8HrwjJb9LGDiO2VTY5TJkepC3KFe98fcA6T11g+IMXGigbwiQoYBdg8/P012bIPTVSSBjKJiSjk0tUQQw8mAIFfzzqHkSoonkWcJHL3V1LKx9x56bJ+hkiVOqYz3MqySghlXgrXrWgqykk0R9yNMXCmlk2bS61dx8gDuedfWwf02WKVWkU0V3iiPS6v/GgTjJ9C4yS7OdMjUyPI5bb2tT2J1YgjntW3BSrCttfKo5sevfUWBvhJ9mRFdgcbqAvzNasYYnYSMjfogbggsKT3HtX/d9b4UY5Wf/Z" alt="Kuroame Hoshigaki" width="64" height="64" loading="lazy"></div><span class="r-tag">Kenjutsu Sensei</span></div>
+        <h3 class="r-name">Kuroame Hoshigaki</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Onu kenjutsu dojosuna alan ve ileride onun kadar iyi kenjutsu kullanmak istediği, kendi gözünde efsanevi shinobi.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Dost">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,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" alt="Raku Teki" width="64" height="64" loading="lazy"></div><span class="r-tag">Dost</span></div>
+        <h3 class="r-name">Raku Teki</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Sık sık beraber vakit geçirdiği, yaşça ve tecrübe bakımından kendisinden büyük, kendi devresinden bir arkadaşı.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Sensei">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAABQQDBgL/xAAxEAACAQMCAwYEBgMAAAAAAAABAgMABBESIQUTMRQiQVFhoTJxgbEGJEJSkdHB8PH/xAAZAQADAQEBAAAAAAAAAAAAAAACAwQBAAX/xAAiEQACAgIBAwUAAAAAAAAAAAAAAQIRAxIhBCOBIjEyQVH/2gAMAwEAAhEDEQA/AO0mtjpO+fU1IFj18rUusjOnVg4rFby4QaWbIPnRDXJXiaygt3hg/WoVhkpUz0FOkMy8uAHUoDHOMOd6Gu5JDbsFkVhkDveeT0HqN6S7OzwCZywBJ0gff2oe8jk5rojYVx0IyAfSmJSf3wjto+SLhE88fEHRWToT3jgDep+KH8yZW6ZIx5VoLZ0HNHxDfV49a8T2Uk0oLsWDNtk06K9din8aHbuY9mZ1JMijbepVPOiSYYD+PzoqbjOqNoraJhExyWlOSfoK9I+IQ0UhZ23IAxgetTx2jyxkmpcI6W7kuZLG3aKVFVSOZ5H+uhoXh5uJb9hOwchP07YrNb+Jbns9sz6HgzqPUPq328tulS2vEuyPJb3cYIlXIfT6HI+VFCUldAvWkPTyRLCMrnBx1xUV9emKNTaRxtoGp9fUbgD/ADU6sOSjm5AgkO6qv2FUXcFva8OnFuFlidDh2O/h/VbPO4Ov03Hj38HIxHmKxdsaWAApa1umjtp1iyMx94gdKIiGsjOyj3q+dZrbhsspUAOABnyP/KOatCkyO2uZIbpZJEYGM97P7T5Cqbm9SediACB8P+/zUMgneOCUsHaRTg59t6wbmrktHj5GjXJPK/Ya4PI12jx43U6sUnxKIjhTzQDEUSrrQnxyB75zQn4auDBxGLcANkNk0vxsNDbzIH7rYGM9RnNT5n3Eizp49ptH/9k=" alt="Kazuma Senju" width="64" height="64" loading="lazy"></div><span class="r-tag">Sensei</span></div>
+        <h3 class="r-name">Kazuma Senju</h3>
+        <p class="r-meta">Senju · Rütbe</p>
+        <p class="r-note">Ona kucak açan ilk Senju klan üyesi ve sevdiği bir sensei.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Kahraman">
+        <div class="r-top"><div class="r-av"><img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAwADADASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAABQQDAQYA/8QAMBAAAQMCBAQEBQUBAAAAAAAAAQIDEQAEBRIhMRNBIlEUcYGxIzJhwdEGFUKRoeH/xAAYAQEBAQEBAAAAAAAAAAAAAAACAQMABP/EAB0RAAIDAQADAQAAAAAAAAAAAAABAhEhEiIxUUH/2gAMAwEAAhEDEQA/APPO3BfZRbMshByp0iOklU/WZ7f1WzNg48xwlO8RwSUtknL5g7VMy0oMBYLmdSeaO3SrMMYW4VOArkJ1IURM/avM1Sw1TbaoQwdFvg+JcTiZk8qQoETqDmkDcf8AO1SYiP3G5ubx15zIHClLSJ5UA6bz3OnsIrB3L4ktEKDmaZGwHakWL5htkIcVlcEycsT9anUkvo4x86YCovYc6l+3c5J0B9iIrlzndYbfISlsSEARpqfzW2OKLjSVJSqCrQ7VK26U2RYKpR8+w3rRfQv3R6FltDNgh4NlRLCYGVWhjy1ra0a8NhzbkRnAjQ6/53ou3em+YS9dvt27YTHxPlgRp2/FVfqHFF5AttYClmABrA7UOW8KvHTNd1a53WlrS6pI1WP5eRoy4ubsXKyyVZIGihMdveprJ0JDitp0mSPatkuK5mxJCVSEjyE6UuaYOv0+czONDxT6sqQdtZNRyUnTZWm9XXNupsZrpotgjlKkxr6UYoifWlEjsVvmWktql8F0QMpFZ4bhabxz4j6RGuUfejys6kHeusXDjLiXGllCxsRVp1h1q9GWsL8RiCbVsANDmWodEjQ0kq+ssMVwGGAhW4VErPrRWD4jwVPlx1cuQInca1Dcv8fEnFKJIJhInagk+qZpija9lmJYm5cjKpKchMwev1NEqI4oIAEdKUXhLhBLjyEK6gCY9aOuGF29xkUQdJBHUVYyi8QZxmtZ/9k=" alt="Daigo Moriyama" width="64" height="64" loading="lazy"></div><span class="r-tag">Kahraman</span></div>
+        <h3 class="r-name">Daigo Moriyama</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Kagami&#x27;ye göre Konoha&#x27;nın bileği en güçlü shinobisi ve ona çok iyi davranan bir sensei.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Deli-Dost">
+        <div class="r-top"><div class="r-av"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIiBjeD0iNTAlIiBjeT0iMzUlIiByPSI3NSUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFiMmE0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MGMxYSIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik04IDY0YzItMTQgMTItMjAgMjQtMjBzMjIgNiAyNCAyMHoiIGZpbGw9IiMwMjA0MGEiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIyNyIgcng9IjEwIiByeT0iMTIiIGZpbGw9IiMwMjA0MGEiLz48cGF0aCBkPSJNMjEgMjJoMjJ2NUgyMXoiIGZpbGw9IiNhZWJiZDYiLz48cGF0aCBkPSJNMjkuNSAyMi41aDV2NGgtNXoiIGZpbGw9IiM2ZjdmOWUiLz48cGF0aCBkPSJNNDMgMjRsNyAzLTcgMnoiIGZpbGw9IiNhZWJiZDYiLz48L3N2Zz4=" alt="Genjiro Tsuranagi" width="64" height="64" loading="lazy"></div><span class="r-tag">Deli-Dost</span></div>
+        <h3 class="r-name">Genjiro Tsuranagi</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Çakra sıçramasını ona öğrettiği günden itibaren zaman zaman Kagami ile vakit geçiren, Kagami&#x27;nin alt devresinden bir shinobi.</p>
+      </article>
+      <article class="r-card tilt" data-tag="Arkadaş">
+        <div class="r-top"><div class="r-av"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIiBjeD0iNTAlIiBjeT0iMzUlIiByPSI3NSUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFiMmE0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MGMxYSIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik04IDY0YzItMTQgMTItMjAgMjQtMjBzMjIgNiAyNCAyMHoiIGZpbGw9IiMwMjA0MGEiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIyNyIgcng9IjEwIiByeT0iMTIiIGZpbGw9IiMwMjA0MGEiLz48cGF0aCBkPSJNMjEgMjJoMjJ2NUgyMXoiIGZpbGw9IiNhZWJiZDYiLz48cGF0aCBkPSJNMjkuNSAyMi41aDV2NGgtNXoiIGZpbGw9IiM2ZjdmOWUiLz48cGF0aCBkPSJNNDMgMjRsNyAzLTcgMnoiIGZpbGw9IiNhZWJiZDYiLz48L3N2Zz4=" alt="Setomi Aoyama" width="64" height="64" loading="lazy"></div><span class="r-tag">Arkadaş</span></div>
+        <h3 class="r-name">Setomi Aoyama</h3>
+        <p class="r-meta">Klan · Rütbe</p>
+        <p class="r-note">Onu kartal saldırısında ölümden kurtaran, canını borçlu olduğu shinobi.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -1029,6 +1141,8 @@ html { scroll-padding-top: 70px; }
   }
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '300px' }); io.observe(box); } else load();
 })();
+
+(function(){var c=document.querySelector('.rchips');if(!c)return;c.addEventListener('click',function(ev){var b=ev.target.closest('.rchip');if(!b)return;c.querySelectorAll('.rchip').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;document.querySelectorAll('.r-card').forEach(function(k){k.hidden=!(f==='*'||k.dataset.tag===f)})})})();
 
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
