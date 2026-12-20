@@ -49,8 +49,8 @@ Bu site onun **dijital arşivi**: görselleri, özgeçmişi, adım adım kaydedi
 | ⚔️ **Raiton Katana** | Kodla çizilmiş, sürükleyerek döndürülebilen **3B katana**; bıçağında dolaşan elektrik arkları ve arkasında dönen chakra küresi |
 | 🖼️ **Galeri** | Karakter görselleri ve savaş kayıtları; **Dojo & Kılıç · Raiton · Anlar & Manzara · Saha & Video** filtreleri, tıklayınca büyüyen görüntüleyici ve video kaydı |
 | 📖 **Özgeçmiş** | Kökeninden akademiye uzanan yaşam öyküsü; **bölüm bölüm** anlatım ve ailenin etkisini özetleyen mühür kartları |
-| 📈 **Karakter Gelişimi** | **16 kayıtlık** kaydırılabilir gelişim günlüğü; manga sayfaları, görev notları ve **arama** — kayıtlarda isim, görev ve yere göre süz |
-| 🤝 **Karakter İlişkileri** | Gece gökyüzünde **3B takımyıldızı**: ortada Kagami Ren, etrafında etiket renginde yıldızlar; **13 shinobi**, her biri portre, etiket ve notla. Etikete göre filtrelenir, portreye tıklayınca kartına gidilir |
+| 📈 **Karakter Gelişimi** | **21 kayıtlık** kaydırılabilir gelişim günlüğü; manga sayfaları, görev notları ve **arama** — kayıtlarda isim, görev ve yere göre süz |
+| 🤝 **Karakter İlişkileri** | Gece gökyüzünde **3B takımyıldızı**: ortada Kagami Ren, etrafında etiket renginde yıldızlar; **14 shinobi**, her biri portre, etiket ve notla. Etikete göre filtrelenir, portreye tıklayınca kartına gidilir |
 | 💬 **Ziyaretçi Notları** | GitHub hesabıyla yazılan yorumlar (**giscus**) |
 
 ### 🔗 Kayıt bağlantıları
